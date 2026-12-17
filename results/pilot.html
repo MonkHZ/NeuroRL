@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroRL · Pilot replay</title>
+<style>
+:root{--ink:#152d37;--muted:#49616a;--rule:#d9dfdf;--paper:#f5f6f3;--a:#006c6d;--b:#b8481c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1130px,93%);margin:auto;padding:27px 0 45px}
+header, .toolbar,.row, .summary, .bar,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:16px;border-bottom:2px solid var(--ink)}.brand{font-weight:750;letter-spacing:-.5px;font-size:21px}
+small,.tag,.num,footer{font:600 12px/1.4 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.tag{color:var(--a)}h1,h2,p{margin:0}h1{font:normal clamp(36px,4.45vw,60px)/1.1 Georgia,serif;letter-spacing:-1.7px}
+h2{font-size:21px;font-weight:650;letter-spacing:-.45px}p{color:var(--muted)}.summary{padding:32px 0;gap:26px}
+.summary p{max-width:655px;margin-top:12px}.stats{display:flex;gap:28px;flex-shrink:0}
+.stats div{border-left:1px solid #bac9c8;padding-left:18px}.stats b{font:normal 36px/1.2 Georgia,serif;display:block}
+.stats span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+section{background:white;border:1px solid var(--rule);border-radius:8px;margin-bottom:20px;padding:24px 28px}
+select{font:inherit;color:inherit;border:1px solid #a7bcba;padding:7px 10px;border-radius:5px;background:#fff;max-width:100%}
+label{font-size:14px;color:var(--muted)}.toolbar{flex-wrap:wrap;margin-bottom:18px}.toolbar label{display:flex;gap:12px;align-items:center}
+.compare{display:grid;grid-template-columns: minmax(230px, .91fr) minmax(380px,1.6fr);gap:42px}
+.box{padding:10px 0 13px}.box+.box{border-top:1px solid var(--rule);margin-top:3px}
+.box select{width:100%;font-weight:600;font-size:15px}.box p{font-size:14px;margin:8px 0 0}.box label{display:flex;align-items:center;gap:9px}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;flex-shrink:0}.a,i.a{background:var(--a)}.b,i.b{background:var(--b)}
+.plot{display:grid;grid-template-columns:108px 1fr 56px 56px;gap:0 8px;align-items:center;font-size:14px}
+.num{text-align:right}.bar{height:42px;display:block;background:linear-gradient(90deg,#e4eaea 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #e4eaea;padding-top:10px}
+.bar span{display:block;height:9px;transition:width .18s}.bar span+span{margin-top:4px}
+.plot strong{font:600 14px Consolas,monospace;text-align:right}.ak{color:var(--a)}.bk{color:var(--b)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+#note{margin-top:16px;font-size:14px;border-top:1px solid var(--rule);padding-top:13px}
+.horizon{padding:11px 13px;font-size:14px;background:var(--paper);border-radius:4px}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:right}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule)}th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+td:nth-child(2){min-width:172px;max-width:280px;white-space:normal}td[style]{background:rgba(30,155,145,calc(var(--v) * .33))}
+th{font-weight:650}thead th{vertical-align:bottom}th span{display:block;color:var(--muted);font-weight:400}
+summary{cursor:pointer;font-weight:600;padding:16px 0 0}ul{columns:2;list-style:none;padding:0;color:var(--muted);font-size:14px}
+li{break-inside:avoid;padding:4px 0}li:before{content:"✓";color:var(--a);margin-right:9px;font-weight:700}
+footer{color:var(--muted);font-size:11px;flex-wrap:wrap}.minor{font-size:14px;margin:6px 0 14px}
+@media(max-width:880px){.summary{display:block}.stats{margin-top:20px}.compare{grid-template-columns:1fr;gap:14px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box+.box{border:0;margin:0}.horizon{grid-column:1/-1}}
+@media(max-width:580px){.choices{display:block}.plot{grid-template-columns:77px 1fr 43px 43px;gap:0 5px;font-size:13px}.plot strong{font-size:12px}section{padding:16px 13px}.stats{gap:14px}.stats b{font-size:30px}.stats span{font-size:13px}.summary{padding:23px 0}ul{columns:1}.toolbar{gap:8px}.toolbar label{flex-wrap:wrap}.tag{font-size:10px}header{gap:8px}}
+</style></head>
+<body><main>
+<header><div class="brand">NeuroRL</div><div class="tag">Phase 0 &nbsp; / &nbsp; Pilot replay</div></header>
+<div class="summary">
+<div><h1>From events to signals</h1><p>The model reproduces the blueprint’s 12 examples within rounding. These inputs came from one labeler. Agreement across three model families is still untested.</p></div>
+<div class="stats"><div><b>108/108</b><span>Table values matched</span></div><div><b>13/13</b><span>Checks passed</span></div></div>
+</div>
+<section>
+<div class="toolbar"><h2>Compare two events</h2><label>Show <select id="time"><option value="target">Target levels</option><option value="0.2">After one step (0.2 s)</option><option value="2">After 2 seconds</option><option value="30">After 30 seconds</option><option value="300">After 5 minutes</option></select></label></div>
+<div class="compare">
+<div class="choices">
+<div class="box"><label><i class="a"></i><select aria-label="First event" id="first"></select></label><p id="one"></p></div>
+<div class="box"><label><i class="b"></i><select aria-label="Second event" id="second"></select></label><p id="two"></p></div>
+<div class="horizon" id="horizon" aria-live="polite"></div>
+</div>
+<div id="plot" class="plot" role="group" aria-label="Six signal levels"></div>
+</div>
+<p id="note"></p>
+</section>
+<section><h2>All 12 target profiles</h2>
+<p class="minor">Darker cells indicate higher targets on the same 0–1 scale. The horizon is in steps. Entropy is a multiple of its baseline.</p>
+<div class="table"><table><thead><tr><th>ID</th><th>Event</th><th>Alarm<span>NE</span></th><th>Stress<span>CORT</span></th><th>Patience<span>5-HT</span></th><th>Attention<span>ACh</span></th><th>Bond<span>OT</span></th><th>Liking<span>END</span></th><th>Horizon</th><th>Entropy</th><th>Risk q</th></tr></thead>
+<tbody><tr><th scope="row">E1</th><td>Spider 3 blocks away, just bitten, open field, night</td><td style="--v:0.880000">0.880</td><td style="--v:0.555000">0.555</td><td style="--v:0.350000">0.350</td><td style="--v:0.300000">0.300</td><td style="--v:0.300000">0.300</td><td style="--v:0.200000">0.200</td><td>25.6</td><td>0.25×</td><td>0.72</td></tr><tr><th scope="row">E2</th><td>Spider 8 blocks away, has not noticed the agent</td><td style="--v:0.560000">0.560</td><td style="--v:0.275000">0.275</td><td style="--v:0.500000">0.500</td><td style="--v:0.323333">0.323</td><td style="--v:0.300000">0.300</td><td style="--v:0.200000">0.200</td><td>37.7</td><td>0.54×</td><td>0.94</td></tr><tr><th scope="row">E3</th><td>Spider 16 blocks away, wandering off</td><td style="--v:0.440000">0.440</td><td style="--v:0.237500">0.238</td><td style="--v:0.520000">0.520</td><td style="--v:0.346667">0.347</td><td style="--v:0.300000">0.300</td><td style="--v:0.200000">0.200</td><td>40.6</td><td>0.67×</td><td>0.97</td></tr><tr><th scope="row">E4</th><td>Spider 3 blocks away, trapped in a pit, bitten</td><td style="--v:0.880000">0.880</td><td style="--v:0.810000">0.810</td><td style="--v:0.120000">0.120</td><td style="--v:0.300000">0.300</td><td style="--v:0.300000">0.300</td><td style="--v:0.200000">0.200</td><td>20.9</td><td>0.20×</td><td>0.51</td></tr><tr><th scope="row">E5</th><td>Eats bread at food 3/20</td><td style="--v:0.200000">0.200</td><td style="--v:0.200000">0.200</td><td style="--v:0.600000">0.600</td><td style="--v:0.300000">0.300</td><td style="--v:0.300000">0.300</td><td style="--v:0.530000">0.530</td><td>56.9</td><td>1.00×</td><td>1.00</td></tr><tr><th scope="row">E6</th><td>Eats bread at food 20/20</td><td style="--v:0.200000">0.200</td><td style="--v:0.200000">0.200</td><td style="--v:0.560000">0.560</td><td style="--v:0.300000">0.300</td><td style="--v:0.300000">0.300</td><td style="--v:0.280000">0.280</td><td>47.7</td><td>1.00×</td><td>1.00</td></tr><tr><th scope="row">E7</th><td>Babbles ma-ma, caregiver tone warm and rising</td><td style="--v:0.320000">0.320</td><td style="--v:0.120000">0.120</td><td style="--v:0.740000">0.740</td><td style="--v:0.500000">0.500</td><td style="--v:0.680000">0.680</td><td style="--v:0.430000">0.430</td><td>111.0</td><td>0.90×</td><td>1.00</td></tr><tr><th scope="row">E8</th><td>Babbles ma-ma, caregiver tone flat and annoyed</td><td style="--v:0.460000">0.460</td><td style="--v:0.280000">0.280</td><td style="--v:0.410000">0.410</td><td style="--v:0.370000">0.370</td><td style="--v:0.220000">0.220</td><td style="--v:0.200000">0.200</td><td>28.9</td><td>0.63×</td><td>0.94</td></tr><tr><th scope="row">E9</th><td>Unseen creeper 6 blocks away, caregiver tone sharp and alarmed</td><td style="--v:0.890000">0.890</td><td style="--v:0.430000">0.430</td><td style="--v:0.360000">0.360</td><td style="--v:0.500000">0.500</td><td style="--v:0.260000">0.260</td><td style="--v:0.200000">0.200</td><td>26.0</td><td>0.28×</td><td>0.82</td></tr><tr><th scope="row">E10</th><td>Caregiver holds up an apple, slow sing-song tone</td><td style="--v:0.320000">0.320</td><td style="--v:0.120000">0.120</td><td style="--v:0.660000">0.660</td><td style="--v:0.760000">0.760</td><td style="--v:0.600000">0.600</td><td style="--v:0.350000">0.350</td><td>75.6</td><td>0.90×</td><td>1.00</td></tr><tr><th scope="row">E11</th><td>Sunrise in shelter after a night under threat, soothing caregiver</td><td style="--v:0.200000">0.200</td><td style="--v:0.000000">0.000</td><td style="--v:0.710000">0.710</td><td style="--v:0.300000">0.300</td><td style="--v:0.730000">0.730</td><td style="--v:0.700000">0.700</td><td>96.3</td><td>1.22×</td><td>1.00</td></tr><tr><th scope="row">E12</th><td>Fails 8 times to break stone by hand</td><td style="--v:0.240000">0.240</td><td style="--v:0.310000">0.310</td><td style="--v:0.400000">0.400</td><td style="--v:0.300000">0.300</td><td style="--v:0.300000">0.300</td><td style="--v:0.200000">0.200</td><td>28.2</td><td>0.84×</td><td>0.91</td></tr></tbody></table></div>
+<details><summary>Review the 13 checks</summary><ul><li>Alarm decreases with distance</li><li>Stress decreases with distance</li><li>Confinement raises stress</li><li>Confinement lowers patience</li><li>Confinement shortens the horizon</li><li>Eating when hungry raises liking more</li><li>Warm tone raises bond</li><li>Warm tone raises liking</li><li>Warm tone raises patience</li><li>E9 raises alarm and stress</li><li>E10 leads attention and raises sample weight</li><li>E11 raises liking and clears target stress</li><li>Repeated failure lowers patience</li></ul></details>
+</section>
+<section><h2>How to read the replay</h2>
+<p class="minor">The original eight ratings are preserved. Warning defaults to zero for this replay, including E9. For E11, a prior threat of 2 reproduces the printed relief response. Other cards start at zero prior threat.</p>
+<p class="minor">The new study uses 300 synthetic scenes and isolates the original 12 for comparison. Its acceptance criterion is an agreement score (Krippendorff’s α) of at least 0.67 on seven of nine appraisals. No new ratings are included here.</p>
+</section>
+<footer><span>NeuroRL &nbsp; / &nbsp; Local experiment</span><span>Blueprint pp. 10–13, 16–18, 21</span></footer>
+</main>
+<script>
+const data={"E1": {"event": "Spider 3 blocks away, just bitten, open field, night", "profiles": {"target": [0.88, 0.555, 0.35, 0.3, 0.3, 0.2, 25.561938], "0.2": [0.268, 0.200296, 0.49995, 0.3, 0.3, 0.2, 37.729157], "2": [0.642899, 0.202947, 0.499501, 0.3, 0.3, 0.2, 37.66914], "30": [0.88, 0.24173, 0.492683, 0.3, 0.3, 0.2, 36.7815], "300": [0.88, 0.453344, 0.440972, 0.3, 0.3, 0.2, 31.30109]}}, "E2": {"event": "Spider 8 blocks away, has not noticed the agent", "profiles": {"target": [0.56, 0.275, 0.5, 0.323333, 0.3, 0.2, 37.735849], "0.2": [0.236, 0.200063, 0.5, 0.300467, 0.3, 0.2, 37.735849], "2": [0.434476, 0.200623, 0.5, 0.304268, 0.3, 0.2, 37.735849], "30": [0.56, 0.208816, 0.5, 0.322206, 0.3, 0.2, 37.735849], "300": [0.56, 0.253523, 0.5, 0.323333, 0.3, 0.2, 37.735849]}}, "E3": {"event": "Spider 16 blocks away, wandering off", "profiles": {"target": [0.44, 0.2375, 0.52, 0.346667, 0.3, 0.2, 40.610786], "0.2": [0.224, 0.200031, 0.500007, 0.300933, 0.3, 0.2, 37.736741], "2": [0.356317, 0.200311, 0.500067, 0.308537, 0.3, 0.2, 37.744761], "30": [0.44, 0.204408, 0.500976, 0.344413, 0.3, 0.2, 37.866887], "300": [0.44, 0.226762, 0.50787, 0.346667, 0.3, 0.2, 38.819232]}}, "E4": {"event": "Spider 3 blocks away, trapped in a pit, bitten", "profiles": {"target": [0.88, 0.81, 0.12, 0.3, 0.3, 0.2, 20.896722], "0.2": [0.268, 0.200508, 0.499873, 0.3, 0.3, 0.2, 37.718902], "2": [0.642899, 0.205064, 0.498735, 0.3, 0.3, 0.2, 37.56731], "30": [0.88, 0.271705, 0.481464, 0.3, 0.3, 0.2, 35.41179], "300": [0.88, 0.635323, 0.350462, 0.3, 0.3, 0.2, 25.582185]}}, "E5": {"event": "Eats bread at food 3/20", "profiles": {"target": [0.2, 0.2, 0.6, 0.3, 0.3, 0.53, 56.911311], "0.2": [0.2, 0.2, 0.500033, 0.3, 0.3, 0.20825, 37.740311], "2": [0.2, 0.2, 0.500333, 0.3, 0.3, 0.273811, 37.780453], "30": [0.2, 0.2, 0.504878, 0.3, 0.3, 0.5226, 38.400186], "300": [0.2, 0.2, 0.539352, 0.3, 0.3, 0.53, 43.799781]}}, "E6": {"event": "Eats bread at food 20/20", "profiles": {"target": [0.2, 0.2, 0.56, 0.3, 0.3, 0.28, 47.696612], "0.2": [0.2, 0.2, 0.50002, 0.3, 0.3, 0.202, 37.738526], "2": [0.2, 0.2, 0.5002, 0.3, 0.3, 0.217894, 37.762599], "30": [0.2, 0.2, 0.502927, 0.3, 0.3, 0.278206, 38.131697], "300": [0.2, 0.2, 0.523611, 0.3, 0.3, 0.28, 41.174082]}}, "E7": {"event": "Babbles ma-ma, caregiver tone warm and rising", "profiles": {"target": [0.32, 0.12, 0.74, 0.5, 0.68, 0.43, 110.994029], "0.2": [0.212, 0.199933, 0.50008, 0.304, 0.300844, 0.20575, 37.746561], "2": [0.278159, 0.199336, 0.500799, 0.336585, 0.30836, 0.251444, 37.843076], "30": [0.32, 0.190596, 0.511707, 0.490341, 0.407819, 0.424843, 39.36952], "300": [0.32, 0.142908, 0.594445, 0.5, 0.666494, 0.43, 55.48855]}}, "E8": {"event": "Babbles ma-ma, caregiver tone flat and annoyed", "profiles": {"target": [0.46, 0.28, 0.41, 0.37, 0.22, 0.2, 28.891272], "0.2": [0.226, 0.200067, 0.49997, 0.3014, 0.299822, 0.2, 37.731834], "2": [0.369344, 0.200664, 0.4997, 0.312805, 0.29824, 0.2, 37.695795], "30": [0.46, 0.209404, 0.49561, 0.366619, 0.277301, 0.2, 37.157284], "300": [0.46, 0.257092, 0.464583, 0.37, 0.222843, 0.2, 33.549072]}}, "E9": {"event": "Unseen creeper 6 blocks away, caregiver tone sharp and alarmed", "profiles": {"target": [0.89, 0.43, 0.36, 0.5, 0.26, 0.2, 26.016281], "0.2": [0.269, 0.200192, 0.499953, 0.304, 0.299911, 0.2, 37.729604], "2": [0.649412, 0.201909, 0.499534, 0.336585, 0.29912, 0.2, 37.67358], "30": [0.89, 0.227036, 0.493171, 0.490341, 0.288651, 0.2, 36.843587], "300": [0.89, 0.364138, 0.444907, 0.5, 0.261422, 0.2, 31.649088]}}, "E10": {"event": "Caregiver holds up an apple, slow sing-song tone", "profiles": {"target": [0.32, 0.12, 0.66, 0.76, 0.6, 0.35, 75.615164], "0.2": [0.212, 0.199933, 0.500053, 0.3092, 0.300667, 0.20375, 37.742989], "2": [0.278159, 0.199336, 0.500533, 0.384147, 0.3066, 0.233551, 37.807266], "30": [0.32, 0.190596, 0.507805, 0.737784, 0.38512, 0.346637, 38.809918], "300": [0.32, 0.142908, 0.562963, 0.76, 0.589337, 0.35, 48.301006]}}, "E11": {"event": "Sunrise in shelter after a night under threat, soothing caregiver", "profiles": {"target": [0.2, 0.0, 0.71, 0.3, 0.73, 0.7, 96.306761], "0.2": [0.2, 0.199833, 0.50007, 0.3, 0.300956, 0.2125, 37.745221], "2": [0.2, 0.198938, 0.500699, 0.3, 0.309461, 0.262932, 37.82964], "30": [0.2, 0.185835, 0.510243, 0.3, 0.422006, 0.454308, 39.15787], "300": [0.2, 0.114344, 0.582639, 0.3, 0.714717, 0.46, 52.623247]}}, "E12": {"event": "Fails 8 times to break stone by hand", "profiles": {"target": [0.24, 0.31, 0.4, 0.3, 0.3, 0.2, 28.225624], "0.2": [0.204, 0.200092, 0.499967, 0.3, 0.3, 0.2, 37.731388], "2": [0.226053, 0.200913, 0.499667, 0.3, 0.3, 0.2, 37.69135], "30": [0.24, 0.21293, 0.495122, 0.3, 0.3, 0.2, 37.094107], "300": [0.24, 0.278501, 0.460648, 0.3, 0.3, 0.2, 33.146788]}}};
+const names=['Spider nearby','Spider at 8 blocks','Spider at 16 blocks','Trapped in a pit','Bread when hungry','Bread when full','Warm reply','Annoyed reply','Caregiver alarm','Apple demonstration','Sunrise in shelter','Repeated failure'];
+const labels=['Alarm','Stress','Patience','Attention','Bond','Liking'];
+const node=id=>document.getElementById(id);
+for(const id of ['first','second']){
+  Object.keys(data).forEach((key,i)=>node(id).add(new Option(key+' · '+names[i],key)));
+}
+node('second').value='E4';
+function update(){
+  const x=node('first').value,y=node('second').value,t=node('time').value;
+  const a=data[x].profiles[t], b=data[y].profiles[t];
+  node('one').textContent=data[x].event+'.';
+  node('two').textContent=data[y].event+'.';
+  const rows=['<div></div><div></div><div class="num ak">'+x+'</div><div class="num bk">'+y+'</div>'];
+  labels.forEach((label,i)=>rows.push('<div>'+label+'</div><div class="bar"><span class="a" style="width:'+100*a[i]+'%"></span><span class="b" style="width:'+100*b[i]+'%"></span></div><strong class="ak">'+a[i].toFixed(3)+'</strong><strong class="bk">'+b[i].toFixed(3)+'</strong>'));
+  node('plot').innerHTML=rows.join('')+'<div></div><div class="axis"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>';
+  node('horizon').innerHTML='Planning horizon &nbsp; <b class="ak">'+a[6].toFixed(1)+'</b> vs <b class="bk">'+b[6].toFixed(1)+'</b> steps';
+  node('note').textContent=t==='target' ? 'Targets show where each event pushes the signals. Switch to a time point to see how quickly each signal responds.' : 'Simulation from baseline at five steps per second. The event ratings stay fixed. Relief applies only on the first step. Alarm has a 2-second time constant and patience has a 10-minute time constant.';
+}
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',update));
+update();
+</script></body></html>

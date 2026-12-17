@@ -1,0 +1,13 @@
+id,event,novelty,threat,control,pleasantness,goal_progress,approval,warmth,teaching,confidence,previous_threat,alarm,stress,patience,attention,bond,liking,horizon,entropy_ratio,risk_q
+E1,"Spider 3 blocks away, just bitten, open field, night",2,3,2,-2,-1,0,0,0,0.85,0,0.88,0.56,0.35,0.30,0.30,0.20,26,0.25,0.72
+E2,"Spider 8 blocks away, has not noticed the agent",1,2,3,0,0,0,0,0,0.80,0,0.56,0.28,0.50,0.32,0.30,0.20,38,0.54,0.94
+E3,"Spider 16 blocks away, wandering off",1,1,3,0,0,0,0,0,0.80,0,0.44,0.24,0.52,0.35,0.30,0.20,41,0.67,0.97
+E4,"Spider 3 blocks away, trapped in a pit, bitten",2,3,0,-2,-2,0,0,0,0.85,0,0.88,0.81,0.12,0.30,0.30,0.20,21,0.20,0.51
+E5,Eats bread at food 3/20,0,0,3,3,3,0,0,0,0.90,0,0.20,0.20,0.60,0.30,0.30,0.53,57,1.00,1.00
+E6,Eats bread at food 20/20,0,0,3,1,0,0,0,0,0.75,0,0.20,0.20,0.56,0.30,0.30,0.28,48,1.00,1.00
+E7,"Babbles ma-ma, caregiver tone warm and rising",1,0,3,1,1,3,2,1,0.85,0,0.32,0.12,0.74,0.50,0.68,0.43,111,0.90,1.00
+E8,"Babbles ma-ma, caregiver tone flat and annoyed",1,0,2,-1,-1,-2,0,0,0.75,0,0.46,0.28,0.41,0.37,0.22,0.20,29,0.63,0.94
+E9,"Unseen creeper 6 blocks away, caregiver tone sharp and alarmed",3,2,2,-1,-1,-1,0,1,0.60,0,0.89,0.43,0.36,0.50,0.26,0.20,26,0.28,0.82
+E10,"Caregiver holds up an apple, slow sing-song tone",1,0,3,1,1,1,2,3,0.85,0,0.32,0.12,0.66,0.76,0.60,0.35,76,0.90,1.00
+E11,"Sunrise in shelter after a night under threat, soothing caregiver",0,0,3,2,2,1,3,0,0.80,2,0.20,0.00,0.71,0.30,0.73,0.70,96,1.22,1.00
+E12,Fails 8 times to break stone by hand,0,0,1,-1,-2,0,0,0,0.70,0,0.24,0.31,0.40,0.30,0.30,0.20,28,0.84,0.91
