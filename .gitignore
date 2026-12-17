@@ -3,8 +3,17 @@
 /results/*
 !/results/pilot.csv
 !/results/pilot.html
+!/results/screen.json
+!/results/lake/
+/results/lake/*
+!/results/lake/*.csv
+!/results/lake/comparison.md
+!/results/lake/followup/
+/results/lake/followup/*
+!/results/lake/followup/*.csv
 /models/
 /.runtime/
+/LOCAL.md
 *.gguf
 *.safetensors
 

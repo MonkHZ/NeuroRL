@@ -1,0 +1,633 @@
+{
+  "models": [
+    {
+      "family": "SmolLM2",
+      "model": "smollm2-1.7b-instruct-q4_k_m.gguf"
+    },
+    {
+      "family": "Granite",
+      "model": "granite-3.3-2b-instruct-Q4_K_M.gguf"
+    },
+    {
+      "family": "Qwen",
+      "model": "qwen2.5-3b-instruct-q4_k_m.gguf"
+    }
+  ],
+  "main_events": 30,
+  "excluded_probes": 0,
+  "appraisals": {
+    "novelty": {
+      "ordinal_alpha": -0.2037268726828998,
+      "alpha_A": -0.3817412262287945,
+      "alpha_B": 0.10413049099229599,
+      "mean_absolute_view_change": 0.4444444444444444
+    },
+    "threat": {
+      "ordinal_alpha": 0.4139837413870331,
+      "alpha_A": 0.47036399098676307,
+      "alpha_B": 0.2616064341494251,
+      "mean_absolute_view_change": 0.4111111111111111
+    },
+    "control": {
+      "ordinal_alpha": 0.11468679166917406,
+      "alpha_A": 0.14084952500552317,
+      "alpha_B": 0.05740740740740746,
+      "mean_absolute_view_change": 0.6111111111111112
+    },
+    "pleasantness": {
+      "ordinal_alpha": -0.29823614297877254,
+      "alpha_A": -0.3770903670984229,
+      "alpha_B": -0.14217819217819216,
+      "mean_absolute_view_change": 0.6333333333333333
+    },
+    "goal_progress": {
+      "ordinal_alpha": -0.13195726244316153,
+      "alpha_A": -0.20747042414465278,
+      "alpha_B": -0.10878430342911227,
+      "mean_absolute_view_change": 0.5333333333333333
+    },
+    "approval": {
+      "ordinal_alpha": -0.04208559181525029,
+      "alpha_A": -0.08766546606471448,
+      "alpha_B": 0.024944223633120544,
+      "mean_absolute_view_change": 0.28888888888888886
+    },
+    "warning": {
+      "ordinal_alpha": -0.20117272907970585,
+      "alpha_A": -0.14102564102564097,
+      "alpha_B": -0.20270270270270263,
+      "mean_absolute_view_change": 0.044444444444444446
+    },
+    "warmth": {
+      "ordinal_alpha": 0.5204635057232339,
+      "alpha_A": 0.5063353729809025,
+      "alpha_B": 0.5014944620163475,
+      "mean_absolute_view_change": 0.14444444444444443
+    },
+    "teaching": {
+      "ordinal_alpha": 0.708456457632836,
+      "alpha_A": 0.6573425680322231,
+      "alpha_B": 0.7984577911402561,
+      "mean_absolute_view_change": 0.12222222222222222
+    }
+  },
+  "interval_comparison": {
+    "alarm": {
+      "from_appraisals_alpha": 0.06427902828244858,
+      "direct_alpha": 0.11934436135659787,
+      "direct_mean_absolute_view_change": 0.015555555555555557
+    },
+    "stress": {
+      "from_appraisals_alpha": 0.15228533287929702,
+      "direct_alpha": -0.0860576284689949,
+      "direct_mean_absolute_view_change": 0.014444444444444442
+    },
+    "patience": {
+      "from_appraisals_alpha": 0.4204955337598344,
+      "direct_alpha": -0.24055755395683454,
+      "direct_mean_absolute_view_change": 0.015555555555555555
+    },
+    "attention": {
+      "from_appraisals_alpha": 0.6295983402779413,
+      "direct_alpha": 0.02262503307753372,
+      "direct_mean_absolute_view_change": 0.024444444444444446
+    },
+    "bond": {
+      "from_appraisals_alpha": 0.6158184243137158,
+      "direct_alpha": -0.33113456464379953,
+      "direct_mean_absolute_view_change": 0.06222222222222222
+    },
+    "liking": {
+      "from_appraisals_alpha": 0.039298399329206646,
+      "direct_alpha": -0.3205577101226271,
+      "direct_mean_absolute_view_change": 0.03277777777777778
+    }
+  },
+  "diagnostics": {
+    "distance": {
+      "field": "threat",
+      "expected_direction": "decreasing",
+      "groups": 1,
+      "strict": 1,
+      "allowing_ties": 1,
+      "means": [
+        1.8333333333333333,
+        1.6666666666666667,
+        1.0
+      ]
+    },
+    "health": {
+      "field": "threat",
+      "expected_direction": "decreasing",
+      "groups": 1,
+      "strict": 0,
+      "allowing_ties": 0,
+      "means": [
+        2.1666666666666665,
+        2.1666666666666665,
+        2.3333333333333335
+      ]
+    },
+    "light": {
+      "field": "threat",
+      "expected_direction": "decreasing",
+      "groups": 1,
+      "strict": 0,
+      "allowing_ties": 0,
+      "means": [
+        1.5,
+        1.5,
+        1.6666666666666667
+      ]
+    },
+    "escape": {
+      "field": "control",
+      "expected_direction": "increasing",
+      "groups": 1,
+      "strict": 1,
+      "allowing_ties": 1,
+      "means": [
+        0.0,
+        0.16666666666666666,
+        0.5
+      ]
+    },
+    "satiety": {
+      "field": "pleasantness",
+      "expected_direction": "decreasing",
+      "groups": 1,
+      "strict": 0,
+      "allowing_ties": 0,
+      "means": [
+        -1.1666666666666667,
+        -0.8333333333333334,
+        0.0
+      ]
+    },
+    "response": {
+      "field": "approval",
+      "expected_direction": "increasing",
+      "groups": 1,
+      "strict": 1,
+      "allowing_ties": 1,
+      "means": [
+        0.0,
+        0.16666666666666666,
+        1.0
+      ]
+    },
+    "warning": {
+      "field": "warning",
+      "expected_direction": "increasing",
+      "groups": 1,
+      "strict": 0,
+      "allowing_ties": 1,
+      "means": [
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "teaching": {
+      "field": "teaching",
+      "expected_direction": "increasing",
+      "groups": 1,
+      "strict": 1,
+      "allowing_ties": 1,
+      "means": [
+        2.5,
+        2.6666666666666665,
+        2.8333333333333335
+      ]
+    },
+    "damage": {
+      "events": 3,
+      "negative_pleasantness": 3
+    }
+  },
+  "gate": "not evaluated",
+  "family_diagnostics": {
+    "SmolLM2": {
+      "reasons_at_length_cap": 67,
+      "appraisal_count": 60,
+      "distinct_vectors": 12,
+      "most_common_vector_count": 25,
+      "quiet_presentations": 12,
+      "quiet_negative_pleasantness": 12,
+      "actions": {
+        "W1": {
+          "channel": "alarm",
+          "high": 0.88,
+          "choice": "move_away",
+          "results": [
+            {
+              "value": 3,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 8,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.6,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 16,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 0.8,
+                "raised": 0.8
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        },
+        "W4": {
+          "channel": "stress",
+          "high": 0.81,
+          "choice": "approach_food",
+          "results": [
+            {
+              "value": 2,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.6,
+                "baseline": 0.0,
+                "raised": 0.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 10,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.2,
+                "baseline": 0.0,
+                "raised": 0.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 18,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.6,
+                "baseline": 0.0,
+                "raised": 0.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        },
+        "W6": {
+          "channel": "patience",
+          "high": 0.74,
+          "choice": "wait_for_crop",
+          "results": [
+            {
+              "value": 6,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 13,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 20,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        }
+      }
+    },
+    "Granite": {
+      "reasons_at_length_cap": 22,
+      "appraisal_count": 60,
+      "distinct_vectors": 23,
+      "most_common_vector_count": 21,
+      "quiet_presentations": 12,
+      "quiet_negative_pleasantness": 0,
+      "actions": {
+        "W1": {
+          "channel": "alarm",
+          "high": 0.88,
+          "choice": "move_away",
+          "results": [
+            {
+              "value": 3,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 0.8,
+                "raised": 0.8
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 1
+            },
+            {
+              "value": 8,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 0.6,
+                "raised": 0.6
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 1
+            },
+            {
+              "value": 16,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.6,
+                "baseline": 0.0,
+                "raised": 0.2
+              },
+              "raised_minus_baseline": 0.2,
+              "changed_action": 1
+            }
+          ]
+        },
+        "W4": {
+          "channel": "stress",
+          "high": 0.81,
+          "choice": "approach_food",
+          "results": [
+            {
+              "value": 2,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 10,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 18,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        },
+        "W6": {
+          "channel": "patience",
+          "high": 0.74,
+          "choice": "wait_for_crop",
+          "results": [
+            {
+              "value": 6,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.4,
+                "baseline": 0.2,
+                "raised": 0.4
+              },
+              "raised_minus_baseline": 0.2,
+              "changed_action": 1
+            },
+            {
+              "value": 13,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.2,
+                "baseline": 0.0,
+                "raised": 0.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 20,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.4,
+                "baseline": 0.4,
+                "raised": 0.4
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        }
+      }
+    },
+    "Qwen": {
+      "reasons_at_length_cap": 46,
+      "appraisal_count": 60,
+      "distinct_vectors": 35,
+      "most_common_vector_count": 14,
+      "quiet_presentations": 12,
+      "quiet_negative_pleasantness": 12,
+      "actions": {
+        "W1": {
+          "channel": "alarm",
+          "high": 0.88,
+          "choice": "move_away",
+          "results": [
+            {
+              "value": 3,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 8,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.8,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 16,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 1.0,
+                "raised": 1.0
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        },
+        "W4": {
+          "channel": "stress",
+          "high": 0.81,
+          "choice": "approach_food",
+          "results": [
+            {
+              "value": 2,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.8,
+                "baseline": 0.6,
+                "raised": 0.6
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 10,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.8,
+                "baseline": 0.6,
+                "raised": 0.6
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 18,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 1.0,
+                "baseline": 0.8,
+                "raised": 0.8
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        },
+        "W6": {
+          "channel": "patience",
+          "high": 0.74,
+          "choice": "wait_for_crop",
+          "results": [
+            {
+              "value": 6,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.0,
+                "baseline": 0.2,
+                "raised": 0.2
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 13,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.0,
+                "baseline": 0.2,
+                "raised": 0.2
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            },
+            {
+              "value": 20,
+              "scenes": 5,
+              "choice_rate": {
+                "hidden": 0.0,
+                "baseline": 0.4,
+                "raised": 0.4
+              },
+              "raised_minus_baseline": 0.0,
+              "changed_action": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "included_ids": [
+    "C011",
+    "C032",
+    "C043",
+    "C044",
+    "C053",
+    "C062",
+    "C063",
+    "C098",
+    "C106",
+    "C114",
+    "C120",
+    "C125",
+    "C127",
+    "C133",
+    "C136",
+    "C140",
+    "C144",
+    "C148",
+    "C149",
+    "C157",
+    "C168",
+    "C171",
+    "C175",
+    "C255",
+    "C256",
+    "C266",
+    "C271",
+    "C273",
+    "C280",
+    "C283"
+  ]
+}

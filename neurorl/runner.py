@@ -67,6 +67,13 @@ def validate(req, answer):
                 raise ValueError(f"{key} {field} must be an integer")
             require_range(f"{key} {field}", item[field], *bounds)
         require_range("confidence", item["confidence"], 0, 1)
+        if req.get("split") == "screen":
+            fields = req["format"]["properties"]["ratings"]["items"]["properties"]
+            for k in (*dimensions, "confidence"):
+                if item[k] not in fields[k]["enum"]:
+                    raise ValueError(f"{key} {k} violates the screening grid")
+            if isinstance(item["why"], str) and len(item["why"]) > fields["why"]["maxLength"]:
+                raise ValueError(f"{key} reason exceeds screening limit")
         why = item["why"]
         if not isinstance(why, str) or len(why.splitlines()) != 1 or not 1 <= len(why.split()) <= 20:
             raise ValueError(f"{key} why must be one line of 1 to 20 words")

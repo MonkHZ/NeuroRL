@@ -67,14 +67,19 @@ def load_ratings(paths, plan):
 
 
 def score_labels(paths, plan):
-    runs = load_ratings(paths, plan)
-    cards = main_cards() + probe_cards()
+    return summarize(load_ratings(paths, plan), main_cards() + probe_cards())
+
+
+def summarize(runs, cards, *, exploratory=False):
+    """Keep the primary study decision out of exploratory analyses."""
     expected = {(schema, view, c["id"]) for c in cards
                 for schema in ("appraisal", "direct") for view in "AB"}
     if any(set(rows) != expected for rows in runs.values()):
         raise ValueError("Incomplete or unexpected event and view combinations")
 
     ids = [c["id"] for c in cards if c["split"] == "main"]
+    if len(ids) != 300 and not exploratory:
+        raise ValueError("The primary study requires all 300 main events")
     # Preserve per-card uncertainty and individual view effects.
     summaries, matrices = {}, defaultdict(dict)
     by_view, shifts = defaultdict(list), defaultdict(list)
@@ -121,14 +126,20 @@ def score_labels(paths, plan):
             "direct_mean_absolute_view_change": fmean(shifts["direct", k])}
         for k in CHANNELS
     }
-    passing = sum(d["qualifies"] for d in appraisals.values())
+    if exploratory:
+        for details in appraisals.values():
+            del details["qualifies"]
     summary = {
         "models": [dict(family=f, model=m) for f, m in runs],
         "main_events": len(ids), "excluded_probes": len(cards) - len(ids),
-        "gate": "pass" if passing >= 7 else "fail", "qualifying_dimensions": passing,
         "appraisals": appraisals, "interval_comparison": channels,
         "diagnostics": diagnostics(cards, summaries),
     }
+    if exploratory:
+        summary["gate"] = "not evaluated"
+    else:
+        passing = sum(d["qualifies"] for d in appraisals.values())
+        summary.update(gate="pass" if passing >= 7 else "fail", qualifying_dimensions=passing)
     return summary, summaries
 
 

@@ -1,4 +1,4 @@
-"""Command line entry point. Run from the folder containing the blueprint."""
+"""Command line entry point. Run from the repository root."""
 
 import argparse
 from http.client import HTTPException
@@ -31,6 +31,19 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("pilot", help="replay the 12 historical ratings offline")
     commands.add_parser("prepare", help="rebuild synthetic cards and requests offline")
+    small = commands.add_parser("screen", help="run the 30-card feasibility study with llama.cpp")
+    small.add_argument("--runtime", type=Path, required=True, help="path to llama-server")
+    small.add_argument("--models", type=Path, required=True, help="directory with verified GGUF files")
+    small.add_argument("--device", default="Vulkan0")
+    small.add_argument("--slots", type=int, choices=range(1, 9), default=4)
+    commands.add_parser("score-screen", help="summarize the local 30-card exploratory run")
+    commands.add_parser("compare", help="summarize both benchmark runs")
+    bench = commands.add_parser("benchmark", help="compare reward functions on slippery FrozenLake")
+    bench.add_argument("--stage", choices=("tabular", "heads", "all"), default="all")
+    bench.add_argument("--followup", action="store_true", help="use the fresh seeds and pain controls")
+    bench.add_argument("--runtime", type=Path, help="optional llama-server path to recompute features")
+    bench.add_argument("--models", type=Path, help="directory of GGUF files, used with --runtime")
+    bench.add_argument("--device", default="Vulkan0")
     run = commands.add_parser("run", help="collect or resume requests using local Ollama")
     run.add_argument("experiment", choices=["labels", "actions"])
     run.add_argument("--family", type=slug, required=True)
@@ -49,6 +62,32 @@ def main():
             print(f"Report at {RESULTS / 'pilot.html'}")
         elif args.command == "prepare":
             prepare()
+        elif args.command == "screen":
+            from .screen import run_screen
+            run_screen(args.runtime, args.models, args.device, args.slots)
+        elif args.command == "score-screen":
+            from .screen import score_screen
+            store_report("screen.json", score_screen(RESULTS / "runs" / "screen"))
+        elif args.command == "compare":
+            from .comparison import comparison
+            comparison(RESULTS / "lake")
+            print(f"Report at {RESULTS / 'lake' / 'comparison.md'}")
+        elif args.command == "benchmark":
+            from .features import cached_kernels, extract
+            from .lake import run_benchmark
+            try:
+                import gymnasium
+            except ImportError:
+                parser.error("Install benchmark packages with python -m pip install -r requirements-rl.txt")
+            if bool(args.models) != bool(args.runtime):
+                parser.error("--runtime and --models must be given together")
+            print(f"Gymnasium {gymnasium.__version__}")
+            if args.stage in ("tabular", "all"):
+                run_benchmark(RESULTS / "lake", followup=args.followup)
+            if args.stage in ("heads", "all"):
+                features = (extract(args.runtime, args.models, args.device)
+                            if args.runtime else cached_kernels())
+                run_benchmark(RESULTS / "lake", features, followup=args.followup)
         elif args.command == "run":
             path = RESULTS / "runs" / f"{args.experiment}-{args.family}.jsonl"
             collect(load_plan(args.experiment), path, args.family, args.model, args.limit)
@@ -60,7 +99,7 @@ def main():
         elif args.command == "score-actions":
             report = score_actions(args.file, load_plan("actions"))
             store_report(f"choices-{args.file.stem}.json", report)
-    except (OSError, HTTPException, ValueError, KeyError) as error:
+    except (OSError, HTTPException, ValueError, KeyError, ArithmeticError) as error:
         parser.exit(1, f"Stopped. {error}\n")
 
 
