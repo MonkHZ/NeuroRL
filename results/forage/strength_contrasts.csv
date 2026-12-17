@@ -1,0 +1,1681 @@
+learner,arm,baseline,world,metric,units,difference,low,high
+Q-learning,balanced,balanced,standard,switch_hunger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable1_hunger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable2_hunger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable5_hunger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,switch_health,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable1_health,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable2_health,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable5_health,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,switch_danger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable1_danger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable2_danger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable5_danger,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,switch,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable1,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable2,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,viable5,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,survival,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,starvation,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,injuries,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,turns,count,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,food,count,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,hits,count,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,effective,count,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,gather,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,hunt,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,shelter,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,move,pp,0.0,0.0,0.0
+Q-learning,balanced,balanced,standard,survivor_effective,count,0.0,0.0,0.0
+Q-learning,balanced,tuned,standard,switch_hunger,pp,-5.2083333321,-8.4957587604,-1.9209079037
+Q-learning,balanced,tuned,standard,viable1_hunger,pp,-5.0347222215,-8.7946477003,-1.2747967426
+Q-learning,balanced,tuned,standard,viable2_hunger,pp,-4.947916666,-8.7383493137,-1.1574840184
+Q-learning,balanced,tuned,standard,viable5_hunger,pp,-5.0347222223,-8.6682745462,-1.4011698984
+Q-learning,balanced,tuned,standard,switch_health,pp,2.8211805552,0.4192293762,5.2231317342
+Q-learning,balanced,tuned,standard,viable1_health,pp,1.2152777773,-0.7293224204,3.1598779749
+Q-learning,balanced,tuned,standard,viable2_health,pp,1.2152777779,-0.6475223252,3.078077881
+Q-learning,balanced,tuned,standard,viable5_health,pp,2.3437500002,0.3291714245,4.3583285759
+Q-learning,balanced,tuned,standard,switch_danger,pp,0.4050925921,-1.5334179513,2.3436031355
+Q-learning,balanced,tuned,standard,viable1_danger,pp,-0.2604166665,-1.456356106,0.9355227731
+Q-learning,balanced,tuned,standard,viable2_danger,pp,-0.7812499994,-2.2291515491,0.6666515504
+Q-learning,balanced,tuned,standard,viable5_danger,pp,0.2893518521,-1.3042994182,1.8830031223
+Q-learning,balanced,tuned,standard,switch,pp,-0.6606867279,-2.1839294848,0.862556029
+Q-learning,balanced,tuned,standard,viable1,pp,-1.3599537038,-2.8972443406,0.1773369331
+Q-learning,balanced,tuned,standard,viable2,pp,-1.5046296308,-3.0810881213,0.0718288596
+Q-learning,balanced,tuned,standard,viable5,pp,-0.8005401238,-2.2605623195,0.659482072
+Q-learning,balanced,tuned,standard,survival,pp,1.1019188846,0.1623800758,2.0414576934
+Q-learning,balanced,tuned,standard,starvation,pp,-1.2356538508,-2.1571673691,-0.3141403325
+Q-learning,balanced,tuned,standard,injuries,pp,0.1337349658,0.0620212173,0.2054487144
+Q-learning,balanced,tuned,standard,turns,count,0.3225675765,0.0327515744,0.6123835786
+Q-learning,balanced,tuned,standard,food,count,0.4896683546,0.1225637769,0.8567729323
+Q-learning,balanced,tuned,standard,hits,count,0.3221068342,0.1998780509,0.4443356174
+Q-learning,balanced,tuned,standard,effective,count,-0.0387666999,-0.116893923,0.0393605232
+Q-learning,balanced,tuned,standard,gather,pp,1.6754883196,-0.4632653666,3.8142420057
+Q-learning,balanced,tuned,standard,hunt,pp,0.0372093908,-0.7023915036,0.7768102853
+Q-learning,balanced,tuned,standard,shelter,pp,-1.5561936108,-3.7728943198,0.6605070981
+Q-learning,balanced,tuned,standard,move,pp,-0.1565040998,-1.3537896676,1.040781468
+Q-learning,balanced,tuned,standard,survivor_effective,count,-0.0381068072,-0.1167595907,0.0405459764
+Q-learning,balanced,survival,standard,switch_hunger,pp,-0.17361111,-2.7907106723,2.4434884523
+Q-learning,balanced,survival,standard,viable1_hunger,pp,5.2083333346,2.2817727465,8.1348939227
+Q-learning,balanced,survival,standard,viable2_hunger,pp,1.2152777792,-1.7055126828,4.1360682412
+Q-learning,balanced,survival,standard,viable5_hunger,pp,-1.3020833331,-4.2356194459,1.6314527796
+Q-learning,balanced,survival,standard,switch_health,pp,-9.678819444,-12.1320878819,-7.225551006
+Q-learning,balanced,survival,standard,viable1_health,pp,-9.6354166665,-11.6266708254,-7.6441625075
+Q-learning,balanced,survival,standard,viable2_health,pp,-11.0677083335,-13.1526785366,-8.9827381305
+Q-learning,balanced,survival,standard,viable5_health,pp,-12.1961805565,-14.4388766832,-9.9534844297
+Q-learning,balanced,survival,standard,switch_danger,pp,3.9930555558,2.1692098521,5.8169012596
+Q-learning,balanced,survival,standard,viable1_danger,pp,0.1446759263,-1.055836222,1.3451880745
+Q-learning,balanced,survival,standard,viable2_danger,pp,-0.983796295,-2.414995882,0.447403292
+Q-learning,balanced,survival,standard,viable5_danger,pp,-0.9837962965,-2.7987660148,0.8311734219
+Q-learning,balanced,survival,standard,switch,pp,-1.9531249994,-3.1859728873,-0.7202771114
+Q-learning,balanced,survival,standard,viable1,pp,-1.4274691348,-2.5916157746,-0.263322495
+Q-learning,balanced,survival,standard,viable2,pp,-3.6120756173,-4.9393060685,-2.2848451661
+Q-learning,balanced,survival,standard,viable5,pp,-4.827353395,-6.296042565,-3.358664225
+Q-learning,balanced,survival,standard,survival,pp,1.8082075638,0.6016123009,3.0148028266
+Q-learning,balanced,survival,standard,starvation,pp,-1.1646414392,-2.3242098048,-0.0050730735
+Q-learning,balanced,survival,standard,injuries,pp,-0.643566125,-0.7801012873,-0.5070309627
+Q-learning,balanced,survival,standard,turns,count,0.4578425635,0.0825757555,0.8331093715
+Q-learning,balanced,survival,standard,food,count,0.6198627061,0.1428253941,1.096900018
+Q-learning,balanced,survival,standard,hits,count,-1.8063078206,-2.2033120924,-1.4093035488
+Q-learning,balanced,survival,standard,effective,count,-0.1078144253,-0.2105795313,-0.0050493193
+Q-learning,balanced,survival,standard,gather,pp,-0.2936233844,-3.4601824688,2.8729357
+Q-learning,balanced,survival,standard,hunt,pp,-5.6454980362,-8.2774875066,-3.0135085659
+Q-learning,balanced,survival,standard,shelter,pp,4.6778827996,2.464847263,6.8909183361
+Q-learning,balanced,survival,standard,move,pp,1.2612386206,-0.1473169614,2.6697942026
+Q-learning,balanced,survival,standard,survivor_effective,count,-0.1109543532,-0.2146189884,-0.0072897181
+Q-learning,balanced,injury,standard,switch_hunger,pp,-16.3194444448,-18.6584747732,-13.9804141164
+Q-learning,balanced,injury,standard,viable1_hunger,pp,-12.5868055556,-15.4377850441,-9.7358260671
+Q-learning,balanced,injury,standard,viable2_hunger,pp,-13.45486111,-16.0151898459,-10.8945323741
+Q-learning,balanced,injury,standard,viable5_hunger,pp,-14.149305556,-16.811023222,-11.4875878901
+Q-learning,balanced,injury,standard,switch_health,pp,6.857638889,4.509886746,9.2053910319
+Q-learning,balanced,injury,standard,viable1_health,pp,6.9444444444,4.9504225048,8.9384663839
+Q-learning,balanced,injury,standard,viable2_health,pp,6.6406250002,4.6649502754,8.616299725
+Q-learning,balanced,injury,standard,viable5_health,pp,6.901041666,4.9471626906,8.8549206415
+Q-learning,balanced,injury,standard,switch_danger,pp,1.7071759246,0.0098837653,3.4044680839
+Q-learning,balanced,injury,standard,viable1_danger,pp,1.273148149,0.079592233,2.466704065
+Q-learning,balanced,injury,standard,viable2_danger,pp,-1.8807870358,-3.388593903,-0.3729801687
+Q-learning,balanced,injury,standard,viable5_danger,pp,-1.1574074073,-2.88720097,0.5723861554
+Q-learning,balanced,injury,standard,switch,pp,-2.5848765437,-3.7122769644,-1.4574761231
+Q-learning,balanced,injury,standard,viable1,pp,-1.4564043212,-2.7359341933,-0.1768744492
+Q-learning,balanced,injury,standard,viable2,pp,-2.8983410496,-4.1898373799,-1.6068447192
+Q-learning,balanced,injury,standard,viable5,pp,-2.8018904321,-4.1199272257,-1.4838536384
+Q-learning,balanced,injury,standard,survival,pp,5.8102559994,4.2187014703,7.4018105285
+Q-learning,balanced,injury,standard,starvation,pp,-5.8855103973,-7.4817288325,-4.2892919621
+Q-learning,balanced,injury,standard,injuries,pp,0.0752543973,0.011924882,0.1385839125
+Q-learning,balanced,injury,standard,turns,count,1.5354264207,1.0518105861,2.0190422553
+Q-learning,balanced,injury,standard,food,count,2.5685770615,1.9686136186,3.1685405045
+Q-learning,balanced,injury,standard,hits,count,0.8914847899,0.7824232609,1.0005463189
+Q-learning,balanced,injury,standard,effective,count,-0.0070435921,-0.0762034061,0.062116222
+Q-learning,balanced,injury,standard,gather,pp,4.6174178644,2.7879099761,6.4469257527
+Q-learning,balanced,injury,standard,hunt,pp,1.3149028998,0.7669275818,1.8628782178
+Q-learning,balanced,injury,standard,shelter,pp,-6.5124999946,-8.1961811668,-4.8288188224
+Q-learning,balanced,injury,standard,move,pp,0.580179229,-0.1980638745,1.3584223325
+Q-learning,balanced,injury,standard,survivor_effective,count,-0.0020994595,-0.0712305641,0.0670316451
+Q-learning,25%,balanced,standard,switch_hunger,pp,1.3020833329,-1.5561696543,4.1603363201
+Q-learning,25%,balanced,standard,viable1_hunger,pp,-0.1736111112,-3.5770189371,3.2297967146
+Q-learning,25%,balanced,standard,viable2_hunger,pp,0.3472222213,-2.8570447349,3.5514891774
+Q-learning,25%,balanced,standard,viable5_hunger,pp,0.954861111,-2.2142831153,4.1240053374
+Q-learning,25%,balanced,standard,switch_health,pp,2.8645833337,0.4589544146,5.2702122529
+Q-learning,25%,balanced,standard,viable1_health,pp,2.6909722223,0.6945113102,4.6874331344
+Q-learning,25%,balanced,standard,viable2_health,pp,3.2552083333,1.2164978945,5.2939187722
+Q-learning,25%,balanced,standard,viable5_health,pp,2.9079861115,0.9084806671,4.9074915558
+Q-learning,25%,balanced,standard,switch_danger,pp,-1.1574074071,-2.9051130204,0.5902982062
+Q-learning,25%,balanced,standard,viable1_danger,pp,-0.0289351854,-1.0762693676,1.0183989968
+Q-learning,25%,balanced,standard,viable2_danger,pp,0.4629629625,-0.87675718,1.802683105
+Q-learning,25%,balanced,standard,viable5_danger,pp,-0.115740741,-1.7177842195,1.4863027375
+Q-learning,25%,balanced,standard,switch,pp,1.0030864196,-0.196120542,2.2022933812
+Q-learning,25%,balanced,standard,viable1,pp,0.8294753085,-0.4864881698,2.1454387869
+Q-learning,25%,balanced,standard,viable2,pp,1.3551311721,0.0315087899,2.6787535543
+Q-learning,25%,balanced,standard,viable5,pp,1.2490354927,-0.0218090448,2.5198800302
+Q-learning,25%,balanced,standard,survival,pp,-1.0478931656,-2.0105794327,-0.0852068986
+Q-learning,25%,balanced,standard,starvation,pp,0.9942167715,0.053877495,1.9345560479
+Q-learning,25%,balanced,standard,injuries,pp,0.053676395,-0.0366589326,0.1440117226
+Q-learning,25%,balanced,standard,turns,count,-0.2515093362,-0.5398333643,0.0368146919
+Q-learning,25%,balanced,standard,food,count,-0.4390853937,-0.8235532429,-0.0546175444
+Q-learning,25%,balanced,standard,hits,count,0.2843320199,0.1017024554,0.4669615843
+Q-learning,25%,balanced,standard,effective,count,0.0575393797,-0.041286897,0.1563656564
+Q-learning,25%,balanced,standard,gather,pp,-1.8670086021,-4.363828199,0.6298109948
+Q-learning,25%,balanced,standard,hunt,pp,0.8295105848,-0.6839437896,2.3429649592
+Q-learning,25%,balanced,standard,shelter,pp,-0.0260697229,-2.0681088774,2.0159694316
+Q-learning,25%,balanced,standard,move,pp,1.0635677402,-0.2556807717,2.3828162521
+Q-learning,25%,balanced,standard,survivor_effective,count,0.0584066064,-0.0414798809,0.1582930937
+Q-learning,25%,tuned,standard,switch_hunger,pp,-3.9062499992,-6.9670793148,-0.8454206835
+Q-learning,25%,tuned,standard,viable1_hunger,pp,-5.2083333327,-8.7947950426,-1.6218716228
+Q-learning,25%,tuned,standard,viable2_hunger,pp,-4.6006944448,-7.7796509192,-1.4217379704
+Q-learning,25%,tuned,standard,viable5_hunger,pp,-4.0798611113,-7.0902466609,-1.0694755616
+Q-learning,25%,tuned,standard,switch_health,pp,5.685763889,3.5109260957,7.8606016822
+Q-learning,25%,tuned,standard,viable1_health,pp,3.9062499996,2.1124764811,5.700023518
+Q-learning,25%,tuned,standard,viable2_health,pp,4.4704861113,2.5332823202,6.4076899023
+Q-learning,25%,tuned,standard,viable5_health,pp,5.2517361117,3.4305456927,7.0729265306
+Q-learning,25%,tuned,standard,switch_danger,pp,-0.752314815,-2.4753433526,0.9707137226
+Q-learning,25%,tuned,standard,viable1_danger,pp,-0.2893518519,-1.3610795337,0.78237583
+Q-learning,25%,tuned,standard,viable2_danger,pp,-0.3182870369,-1.5101202336,0.8735461598
+Q-learning,25%,tuned,standard,viable5_danger,pp,0.173611111,-1.1512823174,1.4985045395
+Q-learning,25%,tuned,standard,switch,pp,0.3423996917,-0.8696959401,1.5544953234
+Q-learning,25%,tuned,standard,viable1,pp,-0.5304783952,-1.9737474108,0.9127906204
+Q-learning,25%,tuned,standard,viable2,pp,-0.1494984587,-1.5026041512,1.2036072337
+Q-learning,25%,tuned,standard,viable5,pp,0.448495369,-0.8084055523,1.7053962902
+Q-learning,25%,tuned,standard,survival,pp,0.054025719,-0.9450899547,1.0531413926
+Q-learning,25%,tuned,standard,starvation,pp,-0.2414370794,-1.2256642302,0.7427900714
+Q-learning,25%,tuned,standard,injuries,pp,0.1874113608,0.0987167254,0.2761059963
+Q-learning,25%,tuned,standard,turns,count,0.0710582403,-0.2403811461,0.3824976267
+Q-learning,25%,tuned,standard,food,count,0.0505829609,-0.3469472836,0.4481132054
+Q-learning,25%,tuned,standard,hits,count,0.606438854,0.4051191714,0.8077585367
+Q-learning,25%,tuned,standard,effective,count,0.0187726797,-0.0706435285,0.108188888
+Q-learning,25%,tuned,standard,gather,pp,-0.1915202825,-2.4960105986,2.1129700336
+Q-learning,25%,tuned,standard,hunt,pp,0.8667199756,-0.6621461031,2.3955860544
+Q-learning,25%,tuned,standard,shelter,pp,-1.5822633337,-3.63330353,0.4687768625
+Q-learning,25%,tuned,standard,move,pp,0.9070636404,-0.617405979,2.4315332599
+Q-learning,25%,tuned,standard,survivor_effective,count,0.0202997992,-0.0696874462,0.1102870446
+Q-learning,25%,survival,standard,switch_hunger,pp,1.1284722229,-1.5332454431,3.7901898889
+Q-learning,25%,survival,standard,viable1_hunger,pp,5.0347222233,1.3840673816,8.6853770651
+Q-learning,25%,survival,standard,viable2_hunger,pp,1.5625000004,-1.9371574589,5.0621574597
+Q-learning,25%,survival,standard,viable5_hunger,pp,-0.3472222221,-3.6660769069,2.9716324627
+Q-learning,25%,survival,standard,switch_health,pp,-6.8142361102,-8.8939091641,-4.7345630564
+Q-learning,25%,survival,standard,viable1_health,pp,-6.9444444442,-8.7883394906,-5.1005493977
+Q-learning,25%,survival,standard,viable2_health,pp,-7.8125000002,-9.6486371822,-5.9763628182
+Q-learning,25%,survival,standard,viable5_health,pp,-9.288194445,-11.0483750936,-7.5280137964
+Q-learning,25%,survival,standard,switch_danger,pp,2.8356481488,0.7996226077,4.8716736898
+Q-learning,25%,survival,standard,viable1_danger,pp,0.1157407408,-1.1779873171,1.4094687988
+Q-learning,25%,survival,standard,viable2_danger,pp,-0.5208333325,-1.8741528685,0.8324862035
+Q-learning,25%,survival,standard,viable5_danger,pp,-1.0995370375,-2.9892342896,0.7901602146
+Q-learning,25%,survival,standard,switch,pp,-0.9500385798,-2.0518168269,0.1517396673
+Q-learning,25%,survival,standard,viable1,pp,-0.5979938263,-1.9578559119,0.7618682594
+Q-learning,25%,survival,standard,viable2,pp,-2.2569444452,-3.6496104184,-0.864278472
+Q-learning,25%,survival,standard,viable5,pp,-3.5783179023,-5.0229183525,-2.133717452
+Q-learning,25%,survival,standard,survival,pp,0.7603143981,-0.3673157668,1.887944563
+Q-learning,25%,survival,standard,starvation,pp,-0.1704246677,-1.241939465,0.9010901296
+Q-learning,25%,survival,standard,injuries,pp,-0.58988973,-0.7445049848,-0.4352744752
+Q-learning,25%,survival,standard,turns,count,0.2063332273,-0.1456993512,0.5583658058
+Q-learning,25%,survival,standard,food,count,0.1807773124,-0.2630448037,0.6245994284
+Q-learning,25%,survival,standard,hits,count,-1.5219758008,-1.9523662981,-1.0915853035
+Q-learning,25%,survival,standard,effective,count,-0.0502750456,-0.1554857751,0.054935684
+Q-learning,25%,survival,standard,gather,pp,-2.1606319865,-5.2351540617,0.9138900887
+Q-learning,25%,survival,standard,hunt,pp,-4.8159874515,-7.8457271747,-1.7862477283
+Q-learning,25%,survival,standard,shelter,pp,4.6518130767,2.7481099265,6.5555162268
+Q-learning,25%,survival,standard,move,pp,2.3248063608,0.5438106179,4.1058021037
+Q-learning,25%,survival,standard,survivor_effective,count,-0.0525477469,-0.1592609484,0.0541654547
+Q-learning,25%,injury,standard,switch_hunger,pp,-15.0173611119,-17.7597624176,-12.2749598062
+Q-learning,25%,injury,standard,viable1_hunger,pp,-12.7604166669,-15.8616797424,-9.6591535914
+Q-learning,25%,injury,standard,viable2_hunger,pp,-13.1076388888,-15.9531510525,-10.262126725
+Q-learning,25%,injury,standard,viable5_hunger,pp,-13.194444445,-16.0107334828,-10.3781554072
+Q-learning,25%,injury,standard,switch_health,pp,9.7222222227,7.5062663098,11.9381781357
+Q-learning,25%,injury,standard,viable1_health,pp,9.6354166667,7.632466347,11.6383669863
+Q-learning,25%,injury,standard,viable2_health,pp,9.8958333335,7.8894844778,11.9021821892
+Q-learning,25%,injury,standard,viable5_health,pp,9.8090277775,7.892152594,11.725902961
+Q-learning,25%,injury,standard,switch_danger,pp,0.5497685175,-1.6032010928,2.7027381278
+Q-learning,25%,injury,standard,viable1_danger,pp,1.2442129635,0.1149986161,2.3734273109
+Q-learning,25%,injury,standard,viable2_danger,pp,-1.4178240733,-2.7885843206,-0.0470638261
+Q-learning,25%,injury,standard,viable5_danger,pp,-1.2731481483,-3.031710202,0.4854139054
+Q-learning,25%,injury,standard,switch,pp,-1.5817901242,-2.7215709243,-0.442009324
+Q-learning,25%,injury,standard,viable1,pp,-0.6269290127,-1.8912685069,0.6374104815
+Q-learning,25%,injury,standard,viable2,pp,-1.5432098775,-2.7157485522,-0.3706712028
+Q-learning,25%,injury,standard,viable5,pp,-1.5528549394,-2.7231472482,-0.3825626306
+Q-learning,25%,injury,standard,survival,pp,4.7623628338,3.0454851631,6.4792405044
+Q-learning,25%,injury,standard,starvation,pp,-4.8912936258,-6.5959008081,-3.1866864436
+Q-learning,25%,injury,standard,injuries,pp,0.1289307923,0.0503121891,0.2075493955
+Q-learning,25%,injury,standard,turns,count,1.2839170845,0.7684373561,1.799396813
+Q-learning,25%,injury,standard,food,count,2.1294916678,1.4783734864,2.7806098493
+Q-learning,25%,injury,standard,hits,count,1.1758168098,0.9954200121,1.3562136075
+Q-learning,25%,injury,standard,effective,count,0.0504957876,-0.0238249191,0.1248164943
+Q-learning,25%,injury,standard,gather,pp,2.7504092623,0.6789911979,4.8218273267
+Q-learning,25%,injury,standard,hunt,pp,2.1444134846,0.6975852955,3.5912416737
+Q-learning,25%,injury,standard,shelter,pp,-6.5385697175,-8.1489658582,-4.9281735768
+Q-learning,25%,injury,standard,move,pp,1.6437469692,0.39820079,2.8892931483
+Q-learning,25%,injury,standard,survivor_effective,count,0.0563071469,-0.0181755998,0.1307898936
+Q-learning,50%,balanced,standard,switch_hunger,pp,3.124999999,0.3290588007,5.9209411972
+Q-learning,50%,balanced,standard,viable1_hunger,pp,1.8229166665,-1.9859585254,5.6317918583
+Q-learning,50%,balanced,standard,viable2_hunger,pp,3.0381944444,-0.5762900915,6.6526789802
+Q-learning,50%,balanced,standard,viable5_hunger,pp,3.3854166667,-0.1937104803,6.9645438137
+Q-learning,50%,balanced,standard,switch_health,pp,2.6041666669,0.1989423612,5.0093909726
+Q-learning,50%,balanced,standard,viable1_health,pp,2.3437500004,0.3061139806,4.3813860203
+Q-learning,50%,balanced,standard,viable2_health,pp,2.7343750002,0.7884822797,4.6802677207
+Q-learning,50%,balanced,standard,viable5_health,pp,2.5173611112,0.5843066347,4.4504155878
+Q-learning,50%,balanced,standard,switch_danger,pp,-2.5173611106,-4.4872115328,-0.5475106885
+Q-learning,50%,balanced,standard,viable1_danger,pp,-1.0995370379,-2.327744284,0.1286702081
+Q-learning,50%,balanced,standard,viable2_danger,pp,-0.8391203708,-2.3197147158,0.6414739741
+Q-learning,50%,balanced,standard,viable5_danger,pp,-1.9097222231,-3.7692685253,-0.0501759209
+Q-learning,50%,balanced,standard,switch,pp,1.0706018517,-0.1764883314,2.3176920347
+Q-learning,50%,balanced,standard,viable1,pp,1.0223765429,-0.529861409,2.5746144948
+Q-learning,50%,balanced,standard,viable2,pp,1.6444830242,0.1964079039,3.0925581444
+Q-learning,50%,balanced,standard,viable5,pp,1.3310185181,-0.0437942512,2.7058312874
+Q-learning,50%,balanced,standard,survival,pp,-2.0075939585,-3.1556442787,-0.8595436384
+Q-learning,50%,balanced,standard,starvation,pp,2.0312712165,0.9140344893,3.1485079436
+Q-learning,50%,balanced,standard,injuries,pp,-0.0236772565,-0.1143984048,0.0670438919
+Q-learning,50%,balanced,standard,turns,count,-0.5242782293,-0.8720274701,-0.1765289885
+Q-learning,50%,balanced,standard,food,count,-0.7904494881,-1.2237297038,-0.3571692724
+Q-learning,50%,balanced,standard,hits,count,0.5116652675,0.2220368797,0.8012936552
+Q-learning,50%,balanced,standard,effective,count,0.1856112905,0.0956453102,0.2755772708
+Q-learning,50%,balanced,standard,gather,pp,-5.1387339419,-7.7238099122,-2.5536579716
+Q-learning,50%,balanced,standard,hunt,pp,3.1138532954,0.9167749835,5.3109316074
+Q-learning,50%,balanced,standard,shelter,pp,2.5224607412,0.4906313511,4.5542901314
+Q-learning,50%,balanced,standard,move,pp,-0.4975800933,-1.7988742869,0.8037141003
+Q-learning,50%,balanced,standard,survivor_effective,count,0.1867476855,0.0954590291,0.2780363418
+Q-learning,50%,tuned,standard,switch_hunger,pp,-2.0833333331,-4.8286905137,0.6620238475
+Q-learning,50%,tuned,standard,viable1_hunger,pp,-3.211805555,-6.2607406863,-0.1628704237
+Q-learning,50%,tuned,standard,viable2_hunger,pp,-1.9097222217,-4.7767016805,0.9572572372
+Q-learning,50%,tuned,standard,viable5_hunger,pp,-1.6493055556,-4.4255678525,1.1269567413
+Q-learning,50%,tuned,standard,switch_health,pp,5.4253472221,3.4414790613,7.4092153828
+Q-learning,50%,tuned,standard,viable1_health,pp,3.5590277777,1.5625668658,5.5554886896
+Q-learning,50%,tuned,standard,viable2_health,pp,3.9496527781,1.963823223,5.9354823333
+Q-learning,50%,tuned,standard,viable5_health,pp,4.8611111115,2.8709977453,6.8512244776
+Q-learning,50%,tuned,standard,switch_danger,pp,-2.1122685185,-4.0932136927,-0.1313233444
+Q-learning,50%,tuned,standard,viable1_danger,pp,-1.3599537044,-2.4745164965,-0.2453909123
+Q-learning,50%,tuned,standard,viable2_danger,pp,-1.6203703702,-3.1663514199,-0.0743893205
+Q-learning,50%,tuned,standard,viable5_danger,pp,-1.620370371,-3.2765796594,0.0358389173
+Q-learning,50%,tuned,standard,switch,pp,0.4099151238,-0.8787684356,1.6985986831
+Q-learning,50%,tuned,standard,viable1,pp,-0.3375771608,-1.7455140287,1.070359707
+Q-learning,50%,tuned,standard,viable2,pp,0.1398533933,-1.3536765634,1.63338335
+Q-learning,50%,tuned,standard,viable5,pp,0.5304783944,-0.7231719936,1.7841287823
+Q-learning,50%,tuned,standard,survival,pp,-0.905675074,-2.1106766876,0.2993265397
+Q-learning,50%,tuned,standard,starvation,pp,0.7956173656,-0.390365877,1.9816006083
+Q-learning,50%,tuned,standard,injuries,pp,0.1100577094,0.0368832999,0.1832321189
+Q-learning,50%,tuned,standard,turns,count,-0.2017106528,-0.564960109,0.1615388034
+Q-learning,50%,tuned,standard,food,count,-0.3007811335,-0.7701250066,0.1685627396
+Q-learning,50%,tuned,standard,hits,count,0.8337721016,0.5641067139,1.1034374894
+Q-learning,50%,tuned,standard,effective,count,0.1468445906,0.0455643362,0.2481248449
+Q-learning,50%,tuned,standard,gather,pp,-3.4632456223,-5.8929223917,-1.0335688529
+Q-learning,50%,tuned,standard,hunt,pp,3.1510626862,0.9214290361,5.3806963364
+Q-learning,50%,tuned,standard,shelter,pp,0.9662671304,-0.8649280868,2.7974623476
+Q-learning,50%,tuned,standard,move,pp,-0.6540841931,-2.3705295549,1.0623611686
+Q-learning,50%,tuned,standard,survivor_effective,count,0.1486408783,0.0463668324,0.2509149241
+Q-learning,50%,survival,standard,switch_hunger,pp,2.951388889,-0.032694181,5.935471959
+Q-learning,50%,survival,standard,viable1_hunger,pp,7.031250001,2.7507430095,11.3117569926
+Q-learning,50%,survival,standard,viable2_hunger,pp,4.2534722235,0.1945525489,8.3123918982
+Q-learning,50%,survival,standard,viable5_hunger,pp,2.0833333335,-1.7099227284,5.8765893955
+Q-learning,50%,survival,standard,switch_health,pp,-7.0746527771,-9.3475239598,-4.8017815944
+Q-learning,50%,survival,standard,viable1_health,pp,-7.291666666,-9.2686956471,-5.314637685
+Q-learning,50%,survival,standard,viable2_health,pp,-8.3333333333,-10.3493607253,-6.3173059413
+Q-learning,50%,survival,standard,viable5_health,pp,-9.6788194452,-11.7425194715,-7.615119419
+Q-learning,50%,survival,standard,switch_danger,pp,1.4756944452,-0.1890031025,3.1403919929
+Q-learning,50%,survival,standard,viable1_danger,pp,-0.9548611117,-1.9742892643,0.064567041
+Q-learning,50%,survival,standard,viable2_danger,pp,-1.8229166658,-3.0959441878,-0.5498891439
+Q-learning,50%,survival,standard,viable5_danger,pp,-2.8935185196,-4.3696507733,-1.4173862659
+Q-learning,50%,survival,standard,switch,pp,-0.8825231477,-2.0608128211,0.2957665257
+Q-learning,50%,survival,standard,viable1,pp,-0.4050925919,-2.0356530445,1.2254678608
+Q-learning,50%,survival,standard,viable2,pp,-1.9675925931,-3.5929273974,-0.3422577888
+Q-learning,50%,survival,standard,viable5,pp,-3.4963348769,-4.8995722103,-2.0930975434
+Q-learning,50%,survival,standard,survival,pp,-0.1993863948,-1.389687422,0.9909146324
+Q-learning,50%,survival,standard,starvation,pp,0.8666297773,-0.2604317765,1.9936913311
+Q-learning,50%,survival,standard,injuries,pp,-0.6672433815,-0.8144075005,-0.5200792624
+Q-learning,50%,survival,standard,turns,count,-0.0664356658,-0.4377462404,0.3048749088
+Q-learning,50%,survival,standard,food,count,-0.170586782,-0.6269184248,0.2857448607
+Q-learning,50%,survival,standard,hits,count,-1.2946425532,-1.79251246,-0.7967726463
+Q-learning,50%,survival,standard,effective,count,0.0777968652,-0.0269538309,0.1825475613
+Q-learning,50%,survival,standard,gather,pp,-5.4323573263,-8.4338462062,-2.4308684463
+Q-learning,50%,survival,standard,hunt,pp,-2.5316447408,-5.9849956125,0.9217061309
+Q-learning,50%,survival,standard,shelter,pp,7.2003435408,5.4263181499,8.9743689318
+Q-learning,50%,survival,standard,move,pp,0.7636585273,-0.9094936859,2.4368107405
+Q-learning,50%,survival,standard,survivor_effective,count,0.0757933322,-0.0299317831,0.1815184475
+Q-learning,50%,injury,standard,switch_hunger,pp,-13.1944444458,-15.6055962767,-10.783292615
+Q-learning,50%,injury,standard,viable1_hunger,pp,-10.7638888892,-14.4389891673,-7.088788611
+Q-learning,50%,injury,standard,viable2_hunger,pp,-10.4166666656,-13.7276920053,-7.1056413259
+Q-learning,50%,injury,standard,viable5_hunger,pp,-10.7638888894,-13.849315446,-7.6784623327
+Q-learning,50%,injury,standard,switch_health,pp,9.4618055558,7.3663973408,11.5572137709
+Q-learning,50%,injury,standard,viable1_health,pp,9.2881944448,7.2492851013,11.3271037883
+Q-learning,50%,injury,standard,viable2_health,pp,9.3750000004,7.3245081056,11.4254918953
+Q-learning,50%,injury,standard,viable5_health,pp,9.4184027773,7.5259273107,11.3108782438
+Q-learning,50%,injury,standard,switch_danger,pp,-0.810185186,-2.9983783522,1.3780079801
+Q-learning,50%,injury,standard,viable1_danger,pp,0.173611111,-0.9899711549,1.337193377
+Q-learning,50%,injury,standard,viable2_danger,pp,-2.7199074067,-4.0272721189,-1.4125426944
+Q-learning,50%,injury,standard,viable5_danger,pp,-3.0671296304,-4.7267307441,-1.4075285167
+Q-learning,50%,injury,standard,switch,pp,-1.5142746921,-2.5583302247,-0.4702191595
+Q-learning,50%,injury,standard,viable1,pp,-0.4340277783,-1.9462906787,1.078235122
+Q-learning,50%,injury,standard,viable2,pp,-1.2538580254,-2.584783818,0.0770677671
+Q-learning,50%,injury,standard,viable5,pp,-1.470871914,-2.5333202309,-0.408423597
+Q-learning,50%,injury,standard,survival,pp,3.8026620408,2.1959824096,5.4093416721
+Q-learning,50%,injury,standard,starvation,pp,-3.8542391808,-5.4470282549,-2.2614501067
+Q-learning,50%,injury,standard,injuries,pp,0.0515771408,-0.0191373338,0.1222916155
+Q-learning,50%,injury,standard,turns,count,1.0111481915,0.5364194878,1.4858768951
+Q-learning,50%,injury,standard,food,count,1.7781275734,1.1853763645,2.3708787823
+Q-learning,50%,injury,standard,hits,count,1.4031500574,1.1398889163,1.6664111984
+Q-learning,50%,injury,standard,effective,count,0.1785676984,0.0938303961,0.2633050007
+Q-learning,50%,injury,standard,gather,pp,-0.5213160775,-2.5456026938,1.5029705388
+Q-learning,50%,injury,standard,hunt,pp,4.4287561952,2.270019396,6.5874929944
+Q-learning,50%,injury,standard,shelter,pp,-3.9900392533,-5.2517452471,-2.7283332596
+Q-learning,50%,injury,standard,move,pp,0.0825991356,-1.1831472191,1.3483454903
+Q-learning,50%,injury,standard,survivor_effective,count,0.184648226,0.0998288961,0.2694675559
+Q-learning,75%,balanced,standard,switch_hunger,pp,4.5138888888,1.5626013385,7.465176439
+Q-learning,75%,balanced,standard,viable1_hunger,pp,6.336805555,2.8876640577,9.7859470523
+Q-learning,75%,balanced,standard,viable2_hunger,pp,6.5972222213,3.5320503249,9.6623941176
+Q-learning,75%,balanced,standard,viable5_hunger,pp,6.1631944444,3.0460712295,9.2803176592
+Q-learning,75%,balanced,standard,switch_health,pp,4.296875,1.8919541988,6.7017958012
+Q-learning,75%,balanced,standard,viable1_health,pp,3.0381944448,0.8095378669,5.2668510227
+Q-learning,75%,balanced,standard,viable2_health,pp,3.6892361113,1.5019038492,5.8765683733
+Q-learning,75%,balanced,standard,viable5_health,pp,3.6892361119,1.3405514096,6.0379208141
+Q-learning,75%,balanced,standard,switch_danger,pp,-1.7071759252,-3.721468192,0.3071163416
+Q-learning,75%,balanced,standard,viable1_danger,pp,-0.1736111115,-1.5011138849,1.1538916619
+Q-learning,75%,balanced,standard,viable2_danger,pp,0.1446759252,-1.4033323358,1.6926841862
+Q-learning,75%,balanced,standard,viable5_danger,pp,-0.8969907412,-2.6008962479,0.8069147654
+Q-learning,75%,balanced,standard,switch,pp,2.3678626537,0.9672308326,3.7684944749
+Q-learning,75%,balanced,standard,viable1,pp,3.06712963,1.6501046945,4.4841545655
+Q-learning,75%,balanced,standard,viable2,pp,3.4770447535,2.2467269913,4.7073625158
+Q-learning,75%,balanced,standard,viable5,pp,2.9851466046,1.6970599176,4.2732332915
+Q-learning,75%,balanced,standard,survival,pp,-2.9108677169,-4.0061026701,-1.8156327636
+Q-learning,75%,balanced,standard,starvation,pp,2.8938423375,1.7965824903,3.9911021847
+Q-learning,75%,balanced,standard,injuries,pp,0.01702538,-0.0826389643,0.1166897243
+Q-learning,75%,balanced,standard,turns,count,-0.7394299403,-1.0672179081,-0.4116419726
+Q-learning,75%,balanced,standard,food,count,-1.2065539543,-1.6326749187,-0.7804329898
+Q-learning,75%,balanced,standard,hits,count,0.584107268,0.3207243484,0.8474901876
+Q-learning,75%,balanced,standard,effective,count,0.2422052304,0.1436644723,0.3407459885
+Q-learning,75%,balanced,standard,gather,pp,-6.2850020348,-8.923514585,-3.6464894846
+Q-learning,75%,balanced,standard,hunt,pp,3.0544412558,1.0819037542,5.0269787575
+Q-learning,75%,balanced,standard,shelter,pp,2.9227951696,0.9797194935,4.8658708456
+Q-learning,75%,balanced,standard,move,pp,0.3077656098,-0.831631193,1.4471624126
+Q-learning,75%,balanced,standard,survivor_effective,count,0.2438366904,0.1442044663,0.3434689146
+Q-learning,75%,tuned,standard,switch_hunger,pp,-0.6944444433,-3.7238448395,2.3349559529
+Q-learning,75%,tuned,standard,viable1_hunger,pp,1.3020833335,-1.6944761883,4.2986428554
+Q-learning,75%,tuned,standard,viable2_hunger,pp,1.6493055552,-1.5637578212,4.8623689316
+Q-learning,75%,tuned,standard,viable5_hunger,pp,1.1284722221,-1.9660885821,4.2230330262
+Q-learning,75%,tuned,standard,switch_health,pp,7.1180555552,5.0231118675,9.2129992429
+Q-learning,75%,tuned,standard,viable1_health,pp,4.2534722221,2.428144801,6.0787996431
+Q-learning,75%,tuned,standard,viable2_health,pp,4.9045138892,3.1244021421,6.6846256362
+Q-learning,75%,tuned,standard,viable5_health,pp,6.0329861121,4.1271861964,7.9387860278
+Q-learning,75%,tuned,standard,switch_danger,pp,-1.3020833331,-3.2767588705,0.6725922042
+Q-learning,75%,tuned,standard,viable1_danger,pp,-0.4340277779,-1.9085718859,1.0405163301
+Q-learning,75%,tuned,standard,viable2_danger,pp,-0.6365740742,-2.3373668798,1.0642187315
+Q-learning,75%,tuned,standard,viable5_danger,pp,-0.6076388892,-2.287854811,1.0725770327
+Q-learning,75%,tuned,standard,switch,pp,1.7071759258,0.3644009131,3.0499509386
+Q-learning,75%,tuned,standard,viable1,pp,1.7071759262,0.3429529364,3.0713989161
+Q-learning,75%,tuned,standard,viable2,pp,1.9724151227,0.5620885658,3.3827416796
+Q-learning,75%,tuned,standard,viable5,pp,2.1846064808,0.8511499765,3.5180629852
+Q-learning,75%,tuned,standard,survival,pp,-1.8089488323,-2.8921622422,-0.7257354224
+Q-learning,75%,tuned,standard,starvation,pp,1.6581884867,0.5826950608,2.7336819126
+Q-learning,75%,tuned,standard,injuries,pp,0.1507603458,0.0855249195,0.2159957721
+Q-learning,75%,tuned,standard,turns,count,-0.4168623639,-0.7458191056,-0.0879056221
+Q-learning,75%,tuned,standard,food,count,-0.7168855997,-1.1457303069,-0.2880408925
+Q-learning,75%,tuned,standard,hits,count,0.9062141022,0.6464504705,1.1659777338
+Q-learning,75%,tuned,standard,effective,count,0.2034385304,0.1051394419,0.301737619
+Q-learning,75%,tuned,standard,gather,pp,-4.6095137152,-7.2706331634,-1.948394267
+Q-learning,75%,tuned,standard,hunt,pp,3.0916506467,1.1136189482,5.0696823451
+Q-learning,75%,tuned,standard,shelter,pp,1.3666015588,-0.6283262792,3.3615293967
+Q-learning,75%,tuned,standard,move,pp,0.15126151,-1.0297007776,1.3322237976
+Q-learning,75%,tuned,standard,survivor_effective,count,0.2057298832,0.1062226498,0.3052371167
+Q-learning,75%,survival,standard,switch_hunger,pp,4.3402777787,1.2636962282,7.4168593293
+Q-learning,75%,survival,standard,viable1_hunger,pp,11.5451388896,7.7828844557,15.3073933235
+Q-learning,75%,survival,standard,viable2_hunger,pp,7.8125000004,4.1903942171,11.4346057837
+Q-learning,75%,survival,standard,viable5_hunger,pp,4.8611111113,1.3729675469,8.3492546756
+Q-learning,75%,survival,standard,switch_health,pp,-5.381944444,-7.5784901503,-3.1853987377
+Q-learning,75%,survival,standard,viable1_health,pp,-6.5972222217,-8.3678774937,-4.8265669496
+Q-learning,75%,survival,standard,viable2_health,pp,-7.3784722223,-9.3434856807,-5.4134587639
+Q-learning,75%,survival,standard,viable5_health,pp,-8.5069444446,-10.5719409997,-6.4419478894
+Q-learning,75%,survival,standard,switch_danger,pp,2.2858796306,0.481367017,4.0903922443
+Q-learning,75%,survival,standard,viable1_danger,pp,-0.0289351852,-1.3793482824,1.321477912
+Q-learning,75%,survival,standard,viable2_danger,pp,-0.8391203698,-2.0496793194,0.3714385798
+Q-learning,75%,survival,standard,viable5_danger,pp,-1.8807870377,-3.3229011497,-0.4386729257
+Q-learning,75%,survival,standard,switch,pp,0.4147376544,-0.855669521,1.6851448298
+Q-learning,75%,survival,standard,viable1,pp,1.6396604952,0.1391255733,3.1401954171
+Q-learning,75%,survival,standard,viable2,pp,-0.1350308637,-1.5655810508,1.2955193233
+Q-learning,75%,survival,standard,viable5,pp,-1.8422067904,-3.1833581833,-0.5010553976
+Q-learning,75%,survival,standard,survival,pp,-1.1026601531,-2.20736886,0.0020485537
+Q-learning,75%,survival,standard,starvation,pp,1.7292008983,0.6289476472,2.8294541495
+Q-learning,75%,survival,standard,injuries,pp,-0.626540745,-0.7720560581,-0.4810254319
+Q-learning,75%,survival,standard,turns,count,-0.2815873768,-0.612281645,0.0491068913
+Q-learning,75%,survival,standard,food,count,-0.5866912482,-1.019398939,-0.1539835575
+Q-learning,75%,survival,standard,hits,count,-1.2222005526,-1.5584651295,-0.8859359758
+Q-learning,75%,survival,standard,effective,count,0.1343908051,0.0415498151,0.2272317951
+Q-learning,75%,survival,standard,gather,pp,-6.5786254192,-8.595142055,-4.5621087833
+Q-learning,75%,survival,standard,hunt,pp,-2.5910567804,-4.5613771732,-0.6207363877
+Q-learning,75%,survival,standard,shelter,pp,7.6006779692,5.9007780558,9.3005778825
+Q-learning,75%,survival,standard,move,pp,1.5690042304,0.1093142161,3.0286942448
+Q-learning,75%,survival,standard,survivor_effective,count,0.1328823372,0.0389655419,0.2267991325
+Q-learning,75%,injury,standard,switch_hunger,pp,-11.805555556,-14.379154589,-9.2319565231
+Q-learning,75%,injury,standard,viable1_hunger,pp,-6.2500000006,-9.6262275974,-2.8737724038
+Q-learning,75%,injury,standard,viable2_hunger,pp,-6.8576388888,-9.6756553225,-4.039622455
+Q-learning,75%,injury,standard,viable5_hunger,pp,-7.9861111117,-10.8299125808,-5.1423096425
+Q-learning,75%,injury,standard,switch_health,pp,11.154513889,8.9380090327,13.3710187452
+Q-learning,75%,injury,standard,viable1_health,pp,9.9826388892,7.9822818062,11.9829959721
+Q-learning,75%,injury,standard,viable2_health,pp,10.3298611115,8.3412154413,12.3185067816
+Q-learning,75%,injury,standard,viable5_health,pp,10.5902777779,8.4879139598,12.692641596
+Q-learning,75%,injury,standard,switch_danger,pp,-6e-10,-2.0798160467,2.0798160455
+Q-learning,75%,injury,standard,viable1_danger,pp,1.0995370375,-0.3268185388,2.5258926138
+Q-learning,75%,injury,standard,viable2_danger,pp,-1.7361111106,-3.136863743,-0.3353584782
+Q-learning,75%,injury,standard,viable5_danger,pp,-2.0543981485,-3.8250330629,-0.2837632342
+Q-learning,75%,injury,standard,switch,pp,-0.21701389,-1.4375197158,1.0034919358
+Q-learning,75%,injury,standard,viable1,pp,1.6107253087,0.2180967233,3.0033538942
+Q-learning,75%,injury,standard,viable2,pp,0.578703704,-0.4931585071,1.650565915
+Q-learning,75%,injury,standard,viable5,pp,0.1832561725,-0.9191080994,1.2856204444
+Q-learning,75%,injury,standard,survival,pp,2.8993882825,1.3296478419,4.4691287231
+Q-learning,75%,injury,standard,starvation,pp,-2.9916680598,-4.5619230999,-1.4214130197
+Q-learning,75%,injury,standard,injuries,pp,0.0922797773,0.0314577586,0.153101796
+Q-learning,75%,injury,standard,turns,count,0.7959964804,0.3214418913,1.2705510695
+Q-learning,75%,injury,standard,food,count,1.3620231073,0.7682977963,1.9557484182
+Q-learning,75%,injury,standard,hits,count,1.4755920579,1.2290304174,1.7221536984
+Q-learning,75%,injury,standard,effective,count,0.2351616383,0.1646138701,0.3057094064
+Q-learning,75%,injury,standard,gather,pp,-1.6675841704,-3.4735850079,0.1384166671
+Q-learning,75%,injury,standard,hunt,pp,4.3693441556,2.6015377862,6.1371505251
+Q-learning,75%,injury,standard,shelter,pp,-3.589704825,-4.9175290587,-2.2618805913
+Q-learning,75%,injury,standard,move,pp,0.8879448388,-0.1501420391,1.9260317166
+Q-learning,75%,injury,standard,survivor_effective,count,0.2417372309,0.1699985382,0.3134759237
+Q-learning,adaptive,balanced,standard,switch_hunger,pp,7.2916666658,4.3757675361,10.2075657956
+Q-learning,adaptive,balanced,standard,viable1_hunger,pp,9.0277777775,6.2899940101,11.7655615449
+Q-learning,adaptive,balanced,standard,viable2_hunger,pp,9.1145833321,6.4189539819,11.8102126823
+Q-learning,adaptive,balanced,standard,viable5_hunger,pp,8.9409722221,6.0520111568,11.8299332874
+Q-learning,adaptive,balanced,standard,switch_health,pp,5.3385416667,3.2285147302,7.4485686031
+Q-learning,adaptive,balanced,standard,viable1_health,pp,3.3854166665,1.0288373192,5.7419960137
+Q-learning,adaptive,balanced,standard,viable2_health,pp,4.6006944444,2.3100152269,6.8913736618
+Q-learning,adaptive,balanced,standard,viable5_health,pp,5.859375,3.4568836169,8.2618663831
+Q-learning,adaptive,balanced,standard,switch_danger,pp,-1.0706018508,-2.5915480661,0.4503443645
+Q-learning,adaptive,balanced,standard,viable1_danger,pp,-0.1157407406,-1.2739823116,1.0425008304
+Q-learning,adaptive,balanced,standard,viable2_danger,pp,0.5787037027,-0.7388779558,1.8962853612
+Q-learning,adaptive,balanced,standard,viable5_danger,pp,-0.3472222223,-2.0450452467,1.3506008021
+Q-learning,adaptive,balanced,standard,switch,pp,3.8532021596,2.5359496029,5.1704547162
+Q-learning,adaptive,balanced,standard,viable1,pp,4.0991512337,2.7772025046,5.4210999629
+Q-learning,adaptive,balanced,standard,viable2,pp,4.7646604942,3.4659021354,6.0634188529
+Q-learning,adaptive,balanced,standard,viable5,pp,4.8177083325,3.4382080719,6.1972085931
+Q-learning,adaptive,balanced,standard,survival,pp,-6.3737761317,-7.7917936664,-4.9557585969
+Q-learning,adaptive,balanced,standard,starvation,pp,6.2235355475,4.8291724137,7.6178986813
+Q-learning,adaptive,balanced,standard,injuries,pp,0.150240585,0.021004967,0.279476203
+Q-learning,adaptive,balanced,standard,turns,count,-1.7418123366,-2.1713261603,-1.3122985128
+Q-learning,adaptive,balanced,standard,food,count,-2.5619180825,-3.0826326376,-2.0412035274
+Q-learning,adaptive,balanced,standard,hits,count,1.1809268658,0.8298809312,1.5319728005
+Q-learning,adaptive,balanced,standard,effective,count,0.460563827,0.3416823913,0.5794452627
+Q-learning,adaptive,balanced,standard,gather,pp,-10.6723736923,-13.5671324702,-7.7776149144
+Q-learning,adaptive,balanced,standard,hunt,pp,6.6035656777,4.0852164703,9.1219148851
+Q-learning,adaptive,balanced,standard,shelter,pp,3.2844343033,1.3625726624,5.2062959442
+Q-learning,adaptive,balanced,standard,move,pp,0.7843737113,-0.3687561601,1.9375035826
+Q-learning,adaptive,balanced,standard,survivor_effective,count,0.4647406212,0.3435134598,0.5859677827
+Q-learning,adaptive,tuned,standard,switch_hunger,pp,2.0833333337,-0.9426381983,5.1093048658
+Q-learning,adaptive,tuned,standard,viable1_hunger,pp,3.993055556,0.0314563679,7.9546547442
+Q-learning,adaptive,tuned,standard,viable2_hunger,pp,4.166666666,0.4480393278,7.8852940043
+Q-learning,adaptive,tuned,standard,viable5_hunger,pp,3.9062499998,0.3731022327,7.4393977669
+Q-learning,adaptive,tuned,standard,switch_health,pp,8.1597222219,5.5635319124,10.7559125313
+Q-learning,adaptive,tuned,standard,viable1_health,pp,4.6006944437,2.5694370156,6.6319518719
+Q-learning,adaptive,tuned,standard,viable2_health,pp,5.8159722223,3.5943139288,8.0376305158
+Q-learning,adaptive,tuned,standard,viable5_health,pp,8.2031250002,5.9659326081,10.4403173923
+Q-learning,adaptive,tuned,standard,switch_danger,pp,-0.6655092587,-2.4900465802,1.1590280627
+Q-learning,adaptive,tuned,standard,viable1_danger,pp,-0.3761574071,-1.639863176,0.8875483619
+Q-learning,adaptive,tuned,standard,viable2_danger,pp,-0.2025462967,-1.7410245252,1.3359319319
+Q-learning,adaptive,tuned,standard,viable5_danger,pp,-0.0578703702,-1.7195553202,1.6038145798
+Q-learning,adaptive,tuned,standard,switch,pp,3.1925154317,1.744392601,4.6406382623
+Q-learning,adaptive,tuned,standard,viable1,pp,2.73919753,1.1361143611,4.3422806989
+Q-learning,adaptive,tuned,standard,viable2,pp,3.2600308633,1.6104610363,4.9096006904
+Q-learning,adaptive,tuned,standard,viable5,pp,4.0171682088,2.4550130012,5.5793234163
+Q-learning,adaptive,tuned,standard,survival,pp,-5.2718572471,-6.5388657096,-4.0048487845
+Q-learning,adaptive,tuned,standard,starvation,pp,4.9878816967,3.7491774365,6.2265859569
+Q-learning,adaptive,tuned,standard,injuries,pp,0.2839755508,0.1651730851,0.4027780165
+Q-learning,adaptive,tuned,standard,turns,count,-1.4192447601,-1.8033631405,-1.0351263797
+Q-learning,adaptive,tuned,standard,food,count,-2.0722497279,-2.5540665029,-1.5904329529
+Q-learning,adaptive,tuned,standard,hits,count,1.5030337,1.1584502361,1.8476171639
+Q-learning,adaptive,tuned,standard,effective,count,0.4217971271,0.3144602551,0.5291339991
+Q-learning,adaptive,tuned,standard,gather,pp,-8.9968853727,-11.8432451733,-6.1505255721
+Q-learning,adaptive,tuned,standard,hunt,pp,6.6407750685,4.3015711296,8.9799790075
+Q-learning,adaptive,tuned,standard,shelter,pp,1.7282406925,-0.4519149464,3.9083963314
+Q-learning,adaptive,tuned,standard,move,pp,0.6278696115,-0.7783690305,2.0341082535
+Q-learning,adaptive,tuned,standard,survivor_effective,count,0.4266338141,0.317392918,0.5358747101
+Q-learning,adaptive,survival,standard,switch_hunger,pp,7.1180555558,4.0719947203,10.1641163914
+Q-learning,adaptive,survival,standard,viable1_hunger,pp,14.2361111121,10.6641519349,17.8080702893
+Q-learning,adaptive,survival,standard,viable2_hunger,pp,10.3298611112,6.7565398215,13.903182401
+Q-learning,adaptive,survival,standard,viable5_hunger,pp,7.638888889,4.019291862,11.2584859159
+Q-learning,adaptive,survival,standard,switch_health,pp,-4.3402777773,-6.5544761572,-2.1260793974
+Q-learning,adaptive,survival,standard,viable1_health,pp,-6.25,-8.4329153167,-4.0670846833
+Q-learning,adaptive,survival,standard,viable2_health,pp,-6.4670138892,-8.5745793449,-4.3594484334
+Q-learning,adaptive,survival,standard,viable5_health,pp,-6.3368055565,-8.4470246753,-4.2265864376
+Q-learning,adaptive,survival,standard,switch_danger,pp,2.922453705,0.9323584519,4.9125489581
+Q-learning,adaptive,survival,standard,viable1_danger,pp,0.0289351856,-1.1548864133,1.2127567846
+Q-learning,adaptive,survival,standard,viable2_danger,pp,-0.4050925923,-1.551698278,0.7415130934
+Q-learning,adaptive,survival,standard,viable5_danger,pp,-1.3310185187,-3.0338447536,0.3718077161
+Q-learning,adaptive,survival,standard,switch,pp,1.9000771602,0.5858588006,3.2142955198
+Q-learning,adaptive,survival,standard,viable1,pp,2.671682099,1.1534981662,4.1898660318
+Q-learning,adaptive,survival,standard,viable2,pp,1.1525848769,-0.3135823154,2.6187520692
+Q-learning,adaptive,survival,standard,viable5,pp,-0.0096450625,-1.5051829421,1.4858928171
+Q-learning,adaptive,survival,standard,survival,pp,-4.5655685679,-6.2003222272,-2.9308149086
+Q-learning,adaptive,survival,standard,starvation,pp,5.0588941083,3.4602207539,6.6575674628
+Q-learning,adaptive,survival,standard,injuries,pp,-0.49332554,-0.6543956184,-0.3322554616
+Q-learning,adaptive,survival,standard,turns,count,-1.2839697731,-1.7829458387,-0.7849937074
+Q-learning,adaptive,survival,standard,food,count,-1.9420553764,-2.5556006382,-1.3285101147
+Q-learning,adaptive,survival,standard,hits,count,-0.6253809548,-1.0161935129,-0.2345683967
+Q-learning,adaptive,survival,standard,effective,count,0.3527494017,0.2262344736,0.4792643299
+Q-learning,adaptive,survival,standard,gather,pp,-10.9659970767,-13.8232283396,-8.1087658138
+Q-learning,adaptive,survival,standard,hunt,pp,0.9580676415,-1.8760701945,3.7922054774
+Q-learning,adaptive,survival,standard,shelter,pp,7.9623171029,5.922476975,10.0021572308
+Q-learning,adaptive,survival,standard,move,pp,2.0456123319,0.546884582,3.5443400817
+Q-learning,adaptive,survival,standard,survivor_effective,count,0.353786268,0.2253469652,0.4822255708
+Q-learning,adaptive,injury,standard,switch_hunger,pp,-9.027777779,-11.5026714849,-6.552884073
+Q-learning,adaptive,injury,standard,viable1_hunger,pp,-3.5590277781,-6.6761509929,-0.4419045634
+Q-learning,adaptive,injury,standard,viable2_hunger,pp,-4.3402777779,-6.9692508207,-1.7113047351
+Q-learning,adaptive,injury,standard,viable5_hunger,pp,-5.208333334,-7.8437155096,-2.5729511583
+Q-learning,adaptive,injury,standard,switch_health,pp,12.1961805556,10.4358616789,13.9564994324
+Q-learning,adaptive,injury,standard,viable1_health,pp,10.3298611108,8.462364646,12.1973575756
+Q-learning,adaptive,injury,standard,viable2_health,pp,11.2413194446,9.3539938143,13.1286450748
+Q-learning,adaptive,injury,standard,viable5_health,pp,12.760416666,10.8612245837,14.6596087484
+Q-learning,adaptive,injury,standard,switch_danger,pp,0.6365740738,-1.1954751119,2.4686232594
+Q-learning,adaptive,injury,standard,viable1_danger,pp,1.1574074083,0.0006606646,2.3141541521
+Q-learning,adaptive,injury,standard,viable2_danger,pp,-1.3020833331,-2.6132749835,0.0091083173
+Q-learning,adaptive,injury,standard,viable5_danger,pp,-1.5046296296,-3.2072018187,0.1979425595
+Q-learning,adaptive,injury,standard,switch,pp,1.2683256158,0.2523578101,2.2842934216
+Q-learning,adaptive,injury,standard,viable1,pp,2.6427469125,1.2788615924,4.0066322326
+Q-learning,adaptive,injury,standard,viable2,pp,1.8663194446,0.6451049973,3.0875338918
+Q-learning,adaptive,injury,standard,viable5,pp,2.0158179004,0.738393272,3.2932425288
+Q-learning,adaptive,injury,standard,survival,pp,-0.5635201323,-2.3685361137,1.2414958492
+Q-learning,adaptive,injury,standard,starvation,pp,0.3380251502,-1.4523871276,2.128437428
+Q-learning,adaptive,injury,standard,injuries,pp,0.2254949823,0.1083363036,0.342653661
+Q-learning,adaptive,injury,standard,turns,count,-0.2063859158,-0.7495907502,0.3368189186
+Q-learning,adaptive,injury,standard,food,count,0.006658979,-0.6570336179,0.670351576
+Q-learning,adaptive,injury,standard,hits,count,2.0724116558,1.7439732155,2.400850096
+Q-learning,adaptive,injury,standard,effective,count,0.4535202349,0.3537611176,0.5532793522
+Q-learning,adaptive,injury,standard,gather,pp,-6.0549558279,-8.282669659,-3.8272419968
+Q-learning,adaptive,injury,standard,hunt,pp,7.9184685775,5.6189281834,10.2180089716
+Q-learning,adaptive,injury,standard,shelter,pp,-3.2280656912,-4.678188117,-1.7779432655
+Q-learning,adaptive,injury,standard,move,pp,1.3645529402,0.2290552653,2.5000506151
+Q-learning,adaptive,injury,standard,survivor_effective,count,0.4626411618,0.3616495773,0.5636327462
+SARSA,balanced,balanced,standard,switch_hunger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable1_hunger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable2_hunger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable5_hunger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,switch_health,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable1_health,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable2_health,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable5_health,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,switch_danger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable1_danger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable2_danger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable5_danger,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,switch,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable1,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable2,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,viable5,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,survival,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,starvation,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,injuries,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,turns,count,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,food,count,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,hits,count,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,effective,count,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,gather,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,hunt,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,shelter,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,move,pp,0.0,0.0,0.0
+SARSA,balanced,balanced,standard,survivor_effective,count,0.0,0.0,0.0
+SARSA,balanced,tuned,standard,switch_hunger,pp,-5.3819444444,-8.0578846201,-2.7060042686
+SARSA,balanced,tuned,standard,viable1_hunger,pp,-4.6006944446,-7.8761571105,-1.3252317787
+SARSA,balanced,tuned,standard,viable2_hunger,pp,-3.9930555556,-6.9561913081,-1.0299198031
+SARSA,balanced,tuned,standard,viable5_hunger,pp,-4.2534722221,-7.2534942247,-1.2534502194
+SARSA,balanced,tuned,standard,switch_health,pp,-1.7361111102,-4.0382335524,0.566011332
+SARSA,balanced,tuned,standard,viable1_health,pp,-1.1284722225,-2.9452483849,0.6883039399
+SARSA,balanced,tuned,standard,viable2_health,pp,-1.0850694446,-2.9147904929,0.7446516037
+SARSA,balanced,tuned,standard,viable5_health,pp,-0.3038194437,-2.3198066046,1.7121677171
+SARSA,balanced,tuned,standard,switch_danger,pp,1.5046296292,-0.0887501882,3.0980094465
+SARSA,balanced,tuned,standard,viable1_danger,pp,0.4050925931,-0.7771750537,1.5873602399
+SARSA,balanced,tuned,standard,viable2_danger,pp,0.1446759256,-1.0983223253,1.3876741766
+SARSA,balanced,tuned,standard,viable5_danger,pp,1.67824074,0.0608800682,3.2956014118
+SARSA,balanced,tuned,standard,switch,pp,-1.8711419748,-2.9560923756,-0.786191574
+SARSA,balanced,tuned,standard,viable1,pp,-1.7746913575,-2.9708484628,-0.5785342522
+SARSA,balanced,tuned,standard,viable2,pp,-1.6444830248,-2.7499195106,-0.539046539
+SARSA,balanced,tuned,standard,viable5,pp,-0.9596836417,-2.0195502791,0.1001829958
+SARSA,balanced,tuned,standard,survival,pp,-0.4700627992,-1.6745533569,0.7344277585
+SARSA,balanced,tuned,standard,starvation,pp,0.4047238415,-0.7572278291,1.5666755121
+SARSA,balanced,tuned,standard,injuries,pp,0.065338959,-0.0666283664,0.1973062843
+SARSA,balanced,tuned,standard,turns,count,-0.1492370298,-0.4971558283,0.1986817686
+SARSA,balanced,tuned,standard,food,count,-0.10991383,-0.5761193337,0.3562916736
+SARSA,balanced,tuned,standard,hits,count,0.2046341376,0.0427676695,0.3665006056
+SARSA,balanced,tuned,standard,effective,count,0.0370098179,-0.0366721,0.1106917358
+SARSA,balanced,tuned,standard,gather,pp,-0.5459819402,-2.4973087203,1.4053448399
+SARSA,balanced,tuned,standard,hunt,pp,1.2549083,-0.5041295768,3.0139461768
+SARSA,balanced,tuned,standard,shelter,pp,-0.5645005875,-2.198278593,1.069277418
+SARSA,balanced,tuned,standard,move,pp,-0.1444257715,-1.1782988781,0.8894473352
+SARSA,balanced,tuned,standard,survivor_effective,count,0.037733856,-0.0368924547,0.1123601667
+SARSA,balanced,survival,standard,switch_hunger,pp,0.6944444435,-2.0884706684,3.4773595555
+SARSA,balanced,survival,standard,viable1_hunger,pp,4.3402777781,1.183750071,7.4968054852
+SARSA,balanced,survival,standard,viable2_hunger,pp,1.9097222225,-0.9896636852,4.8091081302
+SARSA,balanced,survival,standard,viable5_hunger,pp,0.6076388894,-2.2920826797,3.5073604584
+SARSA,balanced,survival,standard,switch_health,pp,-8.5937499994,-10.6841979278,-6.503302071
+SARSA,balanced,survival,standard,viable1_health,pp,-9.9392361117,-12.1301251346,-7.7483470887
+SARSA,balanced,survival,standard,viable2_health,pp,-12.1527777785,-14.1700921334,-10.1354634237
+SARSA,balanced,survival,standard,viable5_health,pp,-12.3263888883,-14.4943913693,-10.1583864074
+SARSA,balanced,survival,standard,switch_danger,pp,4.0509259248,2.5561568609,5.5456949887
+SARSA,balanced,survival,standard,viable1_danger,pp,-1.0706018519,-2.2089726567,0.067768953
+SARSA,balanced,survival,standard,viable2_danger,pp,-1.6782407402,-3.0118121286,-0.3446693518
+SARSA,balanced,survival,standard,viable5_danger,pp,1.1863425923,-0.3363090917,2.7089942763
+SARSA,balanced,survival,standard,switch,pp,-1.2827932096,-2.3727930614,-0.1927933578
+SARSA,balanced,survival,standard,viable1,pp,-2.2231867285,-3.4867490726,-0.9596243845
+SARSA,balanced,survival,standard,viable2,pp,-3.9737654321,-5.2776575592,-2.669873305
+SARSA,balanced,survival,standard,viable5,pp,-3.5108024687,-4.7258560369,-2.2957489006
+SARSA,balanced,survival,standard,survival,pp,-1.3081956919,-2.9840774388,0.3676860551
+SARSA,balanced,survival,standard,starvation,pp,1.9467593679,0.3716197984,3.5218989375
+SARSA,balanced,survival,standard,injuries,pp,-0.6385636756,-0.8376016438,-0.4395257074
+SARSA,balanced,survival,standard,turns,count,-0.39397643,-0.8768789374,0.0889260773
+SARSA,balanced,survival,standard,food,count,-0.6401633731,-1.2470118281,-0.0333149181
+SARSA,balanced,survival,standard,hits,count,-1.2369024569,-1.6007319038,-0.87307301
+SARSA,balanced,survival,standard,effective,count,-0.0544434762,-0.1423483675,0.0334614151
+SARSA,balanced,survival,standard,gather,pp,2.1089144765,-1.8073808227,6.0252097756
+SARSA,balanced,survival,standard,hunt,pp,-5.617760516,-9.4270312218,-1.8084898102
+SARSA,balanced,survival,standard,shelter,pp,1.4212941823,-1.1384209819,3.9810093465
+SARSA,balanced,survival,standard,move,pp,2.0875518565,0.0757437257,4.0993599872
+SARSA,balanced,survival,standard,survivor_effective,count,-0.0605106929,-0.149155662,0.0281342762
+SARSA,balanced,injury,standard,switch_hunger,pp,-12.0659722229,-14.5895442575,-9.5424001884
+SARSA,balanced,injury,standard,viable1_hunger,pp,-10.6770833333,-13.6917765128,-7.6623901538
+SARSA,balanced,injury,standard,viable2_hunger,pp,-9.548611111,-12.3273262984,-6.7698959237
+SARSA,balanced,injury,standard,viable5_hunger,pp,-9.8090277777,-12.5936909887,-7.0243645667
+SARSA,balanced,injury,standard,switch_health,pp,3.9930555554,1.7232910237,6.2628200871
+SARSA,balanced,injury,standard,viable1_health,pp,2.4739583335,0.5911072883,4.3568093788
+SARSA,balanced,injury,standard,viable2_health,pp,2.3437499998,0.5155810478,4.1719189518
+SARSA,balanced,injury,standard,viable5_health,pp,2.9947916675,1.1150446513,4.8745386837
+SARSA,balanced,injury,standard,switch_danger,pp,0.9548611106,-1.0123524415,2.9220746627
+SARSA,balanced,injury,standard,viable1_danger,pp,-2.4884259271,-3.6910081064,-1.2858437478
+SARSA,balanced,injury,standard,viable2_danger,pp,-4.0219907388,-5.2566087381,-2.7873727394
+SARSA,balanced,injury,standard,viable5_danger,pp,-0.0289351852,-1.7000299534,1.642159583
+SARSA,balanced,injury,standard,switch,pp,-2.3726851848,-3.400927018,-1.3444433516
+SARSA,balanced,injury,standard,viable1,pp,-3.5638503087,-4.7592361952,-2.3684644223
+SARSA,balanced,injury,standard,viable2,pp,-3.7422839504,-4.7254926111,-2.7590752897
+SARSA,balanced,injury,standard,viable5,pp,-2.2810570988,-3.2910466061,-1.2710675914
+SARSA,balanced,injury,standard,survival,pp,-0.48231449,-1.7716026024,0.8069736224
+SARSA,balanced,injury,standard,starvation,pp,0.459697189,-0.7849870207,1.7043813986
+SARSA,balanced,injury,standard,injuries,pp,0.0226173008,-0.086997387,0.1322319886
+SARSA,balanced,injury,standard,turns,count,-0.2665024037,-0.640193717,0.1071889096
+SARSA,balanced,injury,standard,food,count,0.0176001543,-0.4755548648,0.5107551735
+SARSA,balanced,injury,standard,hits,count,0.7386485453,0.567284215,0.9100128755
+SARSA,balanced,injury,standard,effective,count,0.1438970817,0.0828075358,0.2049866275
+SARSA,balanced,injury,standard,gather,pp,-2.0542511342,-4.16981457,0.0613123016
+SARSA,balanced,injury,standard,hunt,pp,4.3808206527,2.3513949849,6.4102463206
+SARSA,balanced,injury,standard,shelter,pp,-1.01842075,-2.4793587253,0.4425172253
+SARSA,balanced,injury,standard,move,pp,-1.3081487675,-2.4239897594,-0.1923077756
+SARSA,balanced,injury,standard,survivor_effective,count,0.1435170933,0.0819604833,0.2050737033
+SARSA,25%,balanced,standard,switch_hunger,pp,1.4756944446,-1.7252296148,4.676618504
+SARSA,25%,balanced,standard,viable1_hunger,pp,1.6493055562,-2.117085687,5.4156967995
+SARSA,25%,balanced,standard,viable2_hunger,pp,1.4756944442,-2.0932662548,5.0446551432
+SARSA,25%,balanced,standard,viable5_hunger,pp,1.5624999998,-1.9989079125,5.1239079121
+SARSA,25%,balanced,standard,switch_health,pp,-0.2604166669,-2.2399055579,1.7190722241
+SARSA,25%,balanced,standard,viable1_health,pp,-0.9982638885,-2.6724350654,0.6759072883
+SARSA,25%,balanced,standard,viable2_health,pp,-0.4340277771,-2.0270229581,1.158967404
+SARSA,25%,balanced,standard,viable5_health,pp,-0.7812500002,-2.3429827472,0.7804827468
+SARSA,25%,balanced,standard,switch_danger,pp,-0.4050925925,-1.9658325243,1.1556473393
+SARSA,25%,balanced,standard,viable1_danger,pp,-0.5497685192,-1.7430525922,0.6435155538
+SARSA,25%,balanced,standard,viable2_danger,pp,-0.3182870367,-1.5996686627,0.9630945894
+SARSA,25%,balanced,standard,viable5_danger,pp,-0.9837962962,-2.2617130852,0.2941204927
+SARSA,25%,balanced,standard,switch,pp,0.2700617277,-0.8270909767,1.3672144321
+SARSA,25%,balanced,standard,viable1,pp,0.0337577165,-1.3024412906,1.3699567235
+SARSA,25%,balanced,standard,viable2,pp,0.2411265431,-0.9396325953,1.4218856816
+SARSA,25%,balanced,standard,viable5,pp,-0.0675154323,-1.3112352517,1.1762043871
+SARSA,25%,balanced,standard,survival,pp,-1.2018859504,-2.8268176329,0.4230457321
+SARSA,25%,balanced,standard,starvation,pp,1.2427997327,-0.3403697659,2.8259692313
+SARSA,25%,balanced,standard,injuries,pp,-0.0409137825,-0.1738153742,0.0919878092
+SARSA,25%,balanced,standard,turns,count,-0.3617346403,-0.8287136092,0.1052443287
+SARSA,25%,balanced,standard,food,count,-0.4503014022,-1.0573384181,0.1567356137
+SARSA,25%,balanced,standard,hits,count,0.1866410192,-0.0657125319,0.4389945703
+SARSA,25%,balanced,standard,effective,count,0.0287676884,-0.0524471972,0.109982574
+SARSA,25%,balanced,standard,gather,pp,-2.7868163533,-5.9334617654,0.3598290587
+SARSA,25%,balanced,standard,hunt,pp,2.0347768777,-0.9152475304,4.9848012858
+SARSA,25%,balanced,standard,shelter,pp,2.2584869558,0.2939728023,4.2230011094
+SARSA,25%,balanced,standard,move,pp,-1.5064474819,-3.1022642456,0.0893692818
+SARSA,25%,balanced,standard,survivor_effective,count,0.0275170213,-0.0544645597,0.1094986022
+SARSA,25%,tuned,standard,switch_hunger,pp,-3.9062499998,-7.0175394114,-0.7949605882
+SARSA,25%,tuned,standard,viable1_hunger,pp,-2.9513888883,-6.4182619485,0.5154841718
+SARSA,25%,tuned,standard,viable2_hunger,pp,-2.5173611115,-5.8353359172,0.8006136943
+SARSA,25%,tuned,standard,viable5_hunger,pp,-2.6909722223,-6.0532378618,0.6712934172
+SARSA,25%,tuned,standard,switch_health,pp,-1.9965277771,-3.8681888923,-0.1248666619
+SARSA,25%,tuned,standard,viable1_health,pp,-2.126736111,-3.9024685087,-0.3510037134
+SARSA,25%,tuned,standard,viable2_health,pp,-1.5190972217,-3.287139656,0.2489452127
+SARSA,25%,tuned,standard,viable5_health,pp,-1.085069444,-2.9775449105,0.8074060226
+SARSA,25%,tuned,standard,switch_danger,pp,1.0995370367,-0.3721930761,2.5712671494
+SARSA,25%,tuned,standard,viable1_danger,pp,-0.144675926,-1.2522308605,0.9628790084
+SARSA,25%,tuned,standard,viable2_danger,pp,-0.173611111,-1.3401635978,0.9929413757
+SARSA,25%,tuned,standard,viable5_danger,pp,0.6944444438,-0.7025975795,2.091486467
+SARSA,25%,tuned,standard,switch,pp,-1.6010802471,-2.5072091372,-0.694951357
+SARSA,25%,tuned,standard,viable1,pp,-1.740933641,-3.1385252893,-0.3433419928
+SARSA,25%,tuned,standard,viable2,pp,-1.4033564817,-2.6942138018,-0.1124991616
+SARSA,25%,tuned,standard,viable5,pp,-1.027199074,-2.4046945434,0.3502963955
+SARSA,25%,tuned,standard,survival,pp,-1.6719487496,-3.1256861181,-0.2182113811
+SARSA,25%,tuned,standard,starvation,pp,1.6475235742,0.2260147382,3.0690324101
+SARSA,25%,tuned,standard,injuries,pp,0.0244251765,-0.0942422232,0.1430925761
+SARSA,25%,tuned,standard,turns,count,-0.5109716701,-0.93477467,-0.0871686702
+SARSA,25%,tuned,standard,food,count,-0.5602152322,-1.1109630848,-0.0094673796
+SARSA,25%,tuned,standard,hits,count,0.3912751568,0.1230047957,0.6595455179
+SARSA,25%,tuned,standard,effective,count,0.0657775064,-0.0156777351,0.1472327478
+SARSA,25%,tuned,standard,gather,pp,-3.3327982935,-6.2412586054,-0.4243379817
+SARSA,25%,tuned,standard,hunt,pp,3.2896851777,0.4189536267,6.1604167287
+SARSA,25%,tuned,standard,shelter,pp,1.6939863683,-0.0446602933,3.43263303
+SARSA,25%,tuned,standard,move,pp,-1.6508732533,-2.9824142352,-0.3193322715
+SARSA,25%,tuned,standard,survivor_effective,count,0.0652508772,-0.0176357351,0.1481374895
+SARSA,25%,survival,standard,switch_hunger,pp,2.1701388881,-1.0646604607,5.404938237
+SARSA,25%,survival,standard,viable1_hunger,pp,5.9895833344,2.2383826947,9.740783974
+SARSA,25%,survival,standard,viable2_hunger,pp,3.3854166667,-0.2541128526,7.0249461859
+SARSA,25%,survival,standard,viable5_hunger,pp,2.1701388892,-1.3769384457,5.717216224
+SARSA,25%,survival,standard,switch_health,pp,-8.8541666663,-10.9291936216,-6.7791397109
+SARSA,25%,survival,standard,viable1_health,pp,-10.9375000002,-12.9086126718,-8.9663873286
+SARSA,25%,survival,standard,viable2_health,pp,-12.5868055556,-14.4078623664,-10.7657487448
+SARSA,25%,survival,standard,viable5_health,pp,-13.1076388885,-14.9793000039,-11.2359777731
+SARSA,25%,survival,standard,switch_danger,pp,3.6458333323,1.8506737532,5.4409929114
+SARSA,25%,survival,standard,viable1_danger,pp,-1.620370371,-2.7801048423,-0.4606358998
+SARSA,25%,survival,standard,viable2_danger,pp,-1.9965277769,-3.3683395034,-0.6247160503
+SARSA,25%,survival,standard,viable5_danger,pp,0.202546296,-1.5305574809,1.935650073
+SARSA,25%,survival,standard,switch,pp,-1.0127314819,-2.2312051231,0.2057421593
+SARSA,25%,survival,standard,viable1,pp,-2.1894290121,-3.8008030726,-0.5780549515
+SARSA,25%,survival,standard,viable2,pp,-3.732638889,-5.2430573135,-2.2222204644
+SARSA,25%,survival,standard,viable5,pp,-3.578317901,-5.0893301956,-2.0673056065
+SARSA,25%,survival,standard,survival,pp,-2.5100816423,-4.271853607,-0.7483096776
+SARSA,25%,survival,standard,starvation,pp,3.1895591006,1.4800897839,4.8990284173
+SARSA,25%,survival,standard,injuries,pp,-0.6794774581,-0.8597759974,-0.4991789189
+SARSA,25%,survival,standard,turns,count,-0.7557110703,-1.2635747664,-0.2478473743
+SARSA,25%,survival,standard,food,count,-1.0904647753,-1.7239970359,-0.4569325148
+SARSA,25%,survival,standard,hits,count,-1.0502614377,-1.4483296649,-0.6521932105
+SARSA,25%,survival,standard,effective,count,-0.0256757878,-0.1078535766,0.056502001
+SARSA,25%,survival,standard,gather,pp,-0.6779018769,-4.7892589317,3.4334551779
+SARSA,25%,survival,standard,hunt,pp,-3.5829836383,-7.6309440565,0.4649767798
+SARSA,25%,survival,standard,shelter,pp,3.6797811381,1.1522706868,6.2072915894
+SARSA,25%,survival,standard,move,pp,0.5811043746,-1.2964885707,2.4586973199
+SARSA,25%,survival,standard,survivor_effective,count,-0.0329936717,-0.1165516162,0.0505642729
+SARSA,25%,injury,standard,switch_hunger,pp,-10.5902777783,-13.7369232976,-7.4436322591
+SARSA,25%,injury,standard,viable1_hunger,pp,-9.0277777771,-12.3978499858,-5.6577055684
+SARSA,25%,injury,standard,viable2_hunger,pp,-8.0729166669,-11.1641208857,-4.981712448
+SARSA,25%,injury,standard,viable5_hunger,pp,-8.2465277779,-11.328482538,-5.1645730178
+SARSA,25%,injury,standard,switch_health,pp,3.7326388885,1.5074787018,5.9577990752
+SARSA,25%,injury,standard,viable1_health,pp,1.475694445,-0.3666164228,3.3180053128
+SARSA,25%,injury,standard,viable2_health,pp,1.9097222227,0.0220098676,3.7974345778
+SARSA,25%,injury,standard,viable5_health,pp,2.2135416673,0.3820484063,4.0450349283
+SARSA,25%,injury,standard,switch_danger,pp,0.5497685181,-1.3901361622,2.4896731985
+SARSA,25%,injury,standard,viable1_danger,pp,-3.0381944462,-4.045671594,-2.0307172985
+SARSA,25%,injury,standard,viable2_danger,pp,-4.3402777754,-5.6145788772,-3.0659766736
+SARSA,25%,injury,standard,viable5_danger,pp,-1.0127314815,-2.5685441736,0.5430812106
+SARSA,25%,injury,standard,switch,pp,-2.1026234571,-3.1308029645,-1.0744439497
+SARSA,25%,injury,standard,viable1,pp,-3.5300925923,-4.7051835457,-2.3550016389
+SARSA,25%,injury,standard,viable2,pp,-3.5011574073,-4.5573568105,-2.4449580041
+SARSA,25%,injury,standard,viable5,pp,-2.348572531,-3.3564660251,-1.340679037
+SARSA,25%,injury,standard,survival,pp,-1.6842004404,-3.2430163658,-0.125384515
+SARSA,25%,injury,standard,starvation,pp,1.7024969217,0.159266296,3.2457275474
+SARSA,25%,injury,standard,injuries,pp,-0.0182964817,-0.0958374607,0.0592444974
+SARSA,25%,injury,standard,turns,count,-0.628237044,-1.082028528,-0.17444556
+SARSA,25%,injury,standard,food,count,-0.4327012479,-1.0292715786,0.1638690828
+SARSA,25%,injury,standard,hits,count,0.9252895645,0.6834073858,1.1671717432
+SARSA,25%,injury,standard,effective,count,0.1726647701,0.1147894321,0.2305401081
+SARSA,25%,injury,standard,gather,pp,-4.8410674875,-7.5302846395,-2.1518503355
+SARSA,25%,injury,standard,hunt,pp,6.4155975304,3.6348098568,9.196385204
+SARSA,25%,injury,standard,shelter,pp,1.2400662058,-0.1648424063,2.644974818
+SARSA,25%,injury,standard,move,pp,-2.8145962494,-4.0188800825,-1.6103124163
+SARSA,25%,injury,standard,survivor_effective,count,0.1710341145,0.1128440195,0.2292242095
+SARSA,50%,balanced,standard,switch_hunger,pp,5.1215277783,2.219122317,8.0239332396
+SARSA,50%,balanced,standard,viable1_hunger,pp,4.687500001,1.342550534,8.0324494681
+SARSA,50%,balanced,standard,viable2_hunger,pp,5.6423611117,2.2986727368,8.9860494866
+SARSA,50%,balanced,standard,viable5_hunger,pp,6.4236111119,3.0019502417,9.8452719821
+SARSA,50%,balanced,standard,switch_health,pp,0.0434027781,-2.6081485733,2.6949541296
+SARSA,50%,balanced,standard,viable1_health,pp,-1.2586805563,-3.1787264718,0.6613653593
+SARSA,50%,balanced,standard,viable2_health,pp,-0.5208333325,-2.2789853789,1.2373187139
+SARSA,50%,balanced,standard,viable5_health,pp,0.0434027769,-1.962905654,2.0497112077
+SARSA,50%,balanced,standard,switch_danger,pp,-0.78125,-2.5478085794,0.9853085794
+SARSA,50%,balanced,standard,viable1_danger,pp,-0.7812500008,-1.9922852917,0.42978529
+SARSA,50%,balanced,standard,viable2_danger,pp,-0.83912037,-2.0060127118,0.3277719718
+SARSA,50%,balanced,standard,viable5_danger,pp,-0.5787037038,-2.0571784063,0.8997709988
+SARSA,50%,balanced,standard,switch,pp,1.4612268521,0.2582725459,2.6641811583
+SARSA,50%,balanced,standard,viable1,pp,0.8825231479,-0.3483544216,2.1134007174
+SARSA,50%,balanced,standard,viable2,pp,1.4274691352,0.3513704165,2.5035678539
+SARSA,50%,balanced,standard,viable5,pp,1.9627700623,0.8067723242,3.1187678003
+SARSA,50%,balanced,standard,survival,pp,-4.4059833065,-6.7669313175,-2.0450352954
+SARSA,50%,balanced,standard,starvation,pp,4.2351310837,1.9255463792,6.5447157883
+SARSA,50%,balanced,standard,injuries,pp,0.1708522223,-0.0231825362,0.3648869808
+SARSA,50%,balanced,standard,turns,count,-1.2924900998,-2.0047891675,-0.5801910321
+SARSA,50%,balanced,standard,food,count,-1.6579896712,-2.5120255535,-0.8039537889
+SARSA,50%,balanced,standard,hits,count,0.4118260706,0.1089180856,0.7147340556
+SARSA,50%,balanced,standard,effective,count,0.0622447865,-0.0223513196,0.1468408926
+SARSA,50%,balanced,standard,gather,pp,-5.5598244702,-8.6586945605,-2.4609543799
+SARSA,50%,balanced,standard,hunt,pp,4.207418439,0.8287267699,7.5861101081
+SARSA,50%,balanced,standard,shelter,pp,4.4411648669,2.5640069337,6.3183228001
+SARSA,50%,balanced,standard,move,pp,-3.0887588371,-4.9473332209,-1.2301844533
+SARSA,50%,balanced,standard,survivor_effective,count,0.0585358872,-0.0275908093,0.1446625837
+SARSA,50%,tuned,standard,switch_hunger,pp,-0.260416666,-3.4799356292,2.9591022971
+SARSA,50%,tuned,standard,viable1_hunger,pp,0.0868055565,-4.2896384322,4.4632495452
+SARSA,50%,tuned,standard,viable2_hunger,pp,1.649305556,-2.4799805178,5.7785916299
+SARSA,50%,tuned,standard,viable5_hunger,pp,2.1701388898,-1.9685643982,6.3088421778
+SARSA,50%,tuned,standard,switch_health,pp,-1.6927083321,-3.6762494052,0.290832741
+SARSA,50%,tuned,standard,viable1_health,pp,-2.3871527787,-4.1207296703,-0.6535758872
+SARSA,50%,tuned,standard,viable2_health,pp,-1.6059027771,-3.2483814542,0.0365759
+SARSA,50%,tuned,standard,viable5_health,pp,-0.2604166669,-2.0191222002,1.4982888664
+SARSA,50%,tuned,standard,switch_danger,pp,0.7233796292,-1.060883554,2.5076428124
+SARSA,50%,tuned,standard,viable1_danger,pp,-0.3761574077,-1.6425985972,0.8902837818
+SARSA,50%,tuned,standard,viable2_danger,pp,-0.6944444444,-1.9339868908,0.5450980021
+SARSA,50%,tuned,standard,viable5_danger,pp,1.0995370362,-0.5113920425,2.710466115
+SARSA,50%,tuned,standard,switch,pp,-0.4099151227,-1.3754556028,0.5556253574
+SARSA,50%,tuned,standard,viable1,pp,-0.8921682096,-2.5677646252,0.7834282061
+SARSA,50%,tuned,standard,viable2,pp,-0.2170138896,-1.6977238751,1.263696096
+SARSA,50%,tuned,standard,viable5,pp,1.0030864206,-0.4802132998,2.4863861411
+SARSA,50%,tuned,standard,survival,pp,-4.8760461056,-7.0884577075,-2.6636345038
+SARSA,50%,tuned,standard,starvation,pp,4.6398549252,2.4815902751,6.7981195753
+SARSA,50%,tuned,standard,injuries,pp,0.2361911812,0.0372643087,0.4351180538
+SARSA,50%,tuned,standard,turns,count,-1.4417271296,-2.1110738377,-0.7723804215
+SARSA,50%,tuned,standard,food,count,-1.7679035012,-2.5652484598,-0.9705585425
+SARSA,50%,tuned,standard,hits,count,0.6164602081,0.3097440382,0.923176378
+SARSA,50%,tuned,standard,effective,count,0.0992546045,0.0175968516,0.1809123574
+SARSA,50%,tuned,standard,gather,pp,-6.1058064104,-8.9227103571,-3.2889024638
+SARSA,50%,tuned,standard,hunt,pp,5.462326739,2.3392644599,8.585389018
+SARSA,50%,tuned,standard,shelter,pp,3.8766642794,2.1332647941,5.6200637646
+SARSA,50%,tuned,standard,move,pp,-3.2331846085,-4.8859710369,-1.5803981802
+SARSA,50%,tuned,standard,survivor_effective,count,0.0962697431,0.0125704063,0.17996908
+SARSA,50%,survival,standard,switch_hunger,pp,5.8159722219,3.0509508477,8.5809935961
+SARSA,50%,survival,standard,viable1_hunger,pp,9.0277777792,5.5129501949,12.5426053634
+SARSA,50%,survival,standard,viable2_hunger,pp,7.5520833342,4.4382923828,10.6658742856
+SARSA,50%,survival,standard,viable5_hunger,pp,7.0312500012,3.8727701098,10.1897298927
+SARSA,50%,survival,standard,switch_health,pp,-8.5503472213,-10.6505109242,-6.4501835183
+SARSA,50%,survival,standard,viable1_health,pp,-11.1979166679,-12.9432900657,-9.4525432701
+SARSA,50%,survival,standard,viable2_health,pp,-12.673611111,-14.3655641542,-10.9816580679
+SARSA,50%,survival,standard,viable5_health,pp,-12.2829861115,-14.0086851981,-10.5572870248
+SARSA,50%,survival,standard,switch_danger,pp,3.2696759248,1.432851753,5.1065000966
+SARSA,50%,survival,standard,viable1_danger,pp,-1.8518518527,-3.0811152175,-0.622588488
+SARSA,50%,survival,standard,viable2_danger,pp,-2.5173611102,-3.9907313345,-1.043990886
+SARSA,50%,survival,standard,viable5_danger,pp,0.6076388885,-1.263559946,2.4788377231
+SARSA,50%,survival,standard,switch,pp,0.1784336425,-1.174370094,1.531237379
+SARSA,50%,survival,standard,viable1,pp,-1.3406635806,-2.7505789987,0.0692518375
+SARSA,50%,survival,standard,viable2,pp,-2.5462962969,-3.8650447315,-1.2275478622
+SARSA,50%,survival,standard,viable5,pp,-1.5480324065,-2.8451853833,-0.2508794296
+SARSA,50%,survival,standard,survival,pp,-5.7141789983,-8.1723313715,-3.2560266251
+SARSA,50%,survival,standard,starvation,pp,6.1818904517,3.794394,8.5693869033
+SARSA,50%,survival,standard,injuries,pp,-0.4677114533,-0.7044824341,-0.2309404726
+SARSA,50%,survival,standard,turns,count,-1.6864665298,-2.4282841799,-0.9446488798
+SARSA,50%,survival,standard,food,count,-2.2981530443,-3.1687967584,-1.4275093302
+SARSA,50%,survival,standard,hits,count,-0.8250763863,-1.2125349399,-0.4376178328
+SARSA,50%,survival,standard,effective,count,0.0078013103,-0.0714591919,0.0870618125
+SARSA,50%,survival,standard,gather,pp,-3.4509099938,-7.3792155534,0.4773955659
+SARSA,50%,survival,standard,hunt,pp,-1.4103420771,-5.3065824468,2.4858982926
+SARSA,50%,survival,standard,shelter,pp,5.8624590492,3.2972463582,8.4276717401
+SARSA,50%,survival,standard,move,pp,-1.0012069806,-3.1661357177,1.1637217564
+SARSA,50%,survival,standard,survivor_effective,count,-0.0019748057,-0.0829061885,0.078956577
+SARSA,50%,injury,standard,switch_hunger,pp,-6.9444444446,-9.3165291247,-4.5723597645
+SARSA,50%,injury,standard,viable1_hunger,pp,-5.9895833323,-9.2331963191,-2.7459703455
+SARSA,50%,injury,standard,viable2_hunger,pp,-3.9062499994,-6.8104433446,-1.0020566542
+SARSA,50%,injury,standard,viable5_hunger,pp,-3.3854166658,-6.4181350772,-0.3526982545
+SARSA,50%,injury,standard,switch_health,pp,4.0364583335,1.6543084509,6.4186082162
+SARSA,50%,injury,standard,viable1_health,pp,1.2152777773,-0.391708211,2.8222637655
+SARSA,50%,injury,standard,viable2_health,pp,1.8229166673,0.159778921,3.4860544136
+SARSA,50%,injury,standard,viable5_health,pp,3.0381944444,1.4599305908,4.6164582979
+SARSA,50%,injury,standard,switch_danger,pp,0.1736111106,-1.5039639223,1.8511861436
+SARSA,50%,injury,standard,viable1_danger,pp,-3.2696759279,-4.4358266403,-2.1035252155
+SARSA,50%,injury,standard,viable2_danger,pp,-4.8611111088,-6.1606217168,-3.5616005007
+SARSA,50%,injury,standard,viable5_danger,pp,-0.607638889,-2.1793111657,0.9640333877
+SARSA,50%,injury,standard,switch,pp,-0.9114583327,-1.9621629051,0.1392462397
+SARSA,50%,injury,standard,viable1,pp,-2.6813271608,-3.9507408456,-1.4119134761
+SARSA,50%,injury,standard,viable2,pp,-2.3148148152,-3.4333700577,-1.1962595727
+SARSA,50%,injury,standard,viable5,pp,-0.3182870365,-1.4130094292,0.7764353563
+SARSA,50%,injury,standard,survival,pp,-4.8882977965,-7.1118093551,-2.6647862378
+SARSA,50%,injury,standard,starvation,pp,4.6948282727,2.5220807838,6.8675757616
+SARSA,50%,injury,standard,injuries,pp,0.1934695231,0.0269359017,0.3600031445
+SARSA,50%,injury,standard,turns,count,-1.5589925035,-2.2293074881,-0.8886775189
+SARSA,50%,injury,standard,food,count,-1.6403895169,-2.4503271826,-0.8304518511
+SARSA,50%,injury,standard,hits,count,1.1504746159,0.9159377884,1.3850114433
+SARSA,50%,injury,standard,effective,count,0.2061418682,0.14596573,0.2663180064
+SARSA,50%,injury,standard,gather,pp,-7.6140756044,-10.0672210688,-5.1609301399
+SARSA,50%,injury,standard,hunt,pp,8.5882390917,5.9779723852,11.1985057981
+SARSA,50%,injury,standard,shelter,pp,3.4227441169,1.9098859316,4.9356023022
+SARSA,50%,injury,standard,move,pp,-4.3969076046,-5.8837724055,-2.9100428037
+SARSA,50%,injury,standard,survivor_effective,count,0.2020529804,0.1408793624,0.2632265985
+SARSA,75%,balanced,standard,switch_hunger,pp,5.0347222225,1.9480341625,8.1214102825
+SARSA,75%,balanced,standard,viable1_hunger,pp,4.9479166669,1.3687895195,8.5270438142
+SARSA,75%,balanced,standard,viable2_hunger,pp,6.1631944448,2.9091961181,9.4171927715
+SARSA,75%,balanced,standard,viable5_hunger,pp,6.6840277783,3.4324231245,9.9356324321
+SARSA,75%,balanced,standard,switch_health,pp,1.1718749998,-0.9963893376,3.3401393372
+SARSA,75%,balanced,standard,viable1_health,pp,-1.6927083329,-3.579690141,0.1942734752
+SARSA,75%,balanced,standard,viable2_health,pp,-0.3906249996,-2.256861565,1.4756115659
+SARSA,75%,balanced,standard,viable5_health,pp,0.3906249998,-1.42913976,2.2103897596
+SARSA,75%,balanced,standard,switch_danger,pp,-1.1284722217,-3.0983226431,0.8413781998
+SARSA,75%,balanced,standard,viable1_danger,pp,-1.273148149,-2.3444721417,-0.2018241563
+SARSA,75%,balanced,standard,viable2_danger,pp,-1.0416666671,-2.2486769387,0.1653436046
+SARSA,75%,balanced,standard,viable5_danger,pp,-1.2442129627,-2.949640984,0.4612150586
+SARSA,75%,balanced,standard,switch,pp,1.6927083331,0.4944778513,2.8909388149
+SARSA,75%,balanced,standard,viable1,pp,0.6606867287,-0.628201942,1.9495753995
+SARSA,75%,balanced,standard,viable2,pp,1.5769675927,0.5162245939,2.6377105915
+SARSA,75%,balanced,standard,viable5,pp,1.9434799392,0.721137796,3.1658220823
+SARSA,75%,balanced,standard,survival,pp,-5.0131876994,-6.9630580679,-3.0633173309
+SARSA,75%,balanced,standard,starvation,pp,5.0004368158,3.0887372006,6.912136431
+SARSA,75%,balanced,standard,injuries,pp,0.0127508842,-0.1249890139,0.1504907822
+SARSA,75%,balanced,standard,turns,count,-1.4071828558,-1.9737407084,-0.8406250033
+SARSA,75%,balanced,standard,food,count,-1.995410769,-2.6815972098,-1.3092243282
+SARSA,75%,balanced,standard,hits,count,0.4738698718,0.2349067381,0.7128330056
+SARSA,75%,balanced,standard,effective,count,0.092368025,0.0255270214,0.1592090286
+SARSA,75%,balanced,standard,gather,pp,-6.8325873163,-10.3552564951,-3.3099181374
+SARSA,75%,balanced,standard,hunt,pp,3.743227919,0.792066786,6.6943890519
+SARSA,75%,balanced,standard,shelter,pp,5.484536574,2.9941580312,7.9749151168
+SARSA,75%,balanced,standard,move,pp,-2.3951771775,-4.1506916819,-0.6396626731
+SARSA,75%,balanced,standard,survivor_effective,count,0.0879507342,0.0203193808,0.1555820877
+SARSA,75%,tuned,standard,switch_hunger,pp,-0.3472222219,-3.4527713386,2.7583268949
+SARSA,75%,tuned,standard,viable1_hunger,pp,0.3472222223,-3.9309346128,4.6253790574
+SARSA,75%,tuned,standard,viable2_hunger,pp,2.1701388892,-1.6312334744,5.9715112528
+SARSA,75%,tuned,standard,viable5_hunger,pp,2.4305555562,-1.3200396396,6.1811507521
+SARSA,75%,tuned,standard,switch_health,pp,-0.5642361104,-2.5323427484,1.4038705276
+SARSA,75%,tuned,standard,viable1_health,pp,-2.8211805554,-4.6825432958,-0.9598178151
+SARSA,75%,tuned,standard,viable2_health,pp,-1.4756944442,-3.3052825065,0.3538936182
+SARSA,75%,tuned,standard,viable5_health,pp,0.086805556,-1.6865959133,1.8602070254
+SARSA,75%,tuned,standard,switch_danger,pp,0.3761574075,-1.4364870937,2.1888019087
+SARSA,75%,tuned,standard,viable1_danger,pp,-0.8680555558,-1.9705542523,0.2344431406
+SARSA,75%,tuned,standard,viable2_danger,pp,-0.8969907415,-2.1627486294,0.3687671465
+SARSA,75%,tuned,standard,viable5_danger,pp,0.4340277773,-1.2528684386,2.1209239932
+SARSA,75%,tuned,standard,switch,pp,-0.1784336417,-1.1819543632,0.8250870799
+SARSA,75%,tuned,standard,viable1,pp,-1.1140046287,-2.7365962656,0.5085870081
+SARSA,75%,tuned,standard,viable2,pp,-0.0675154321,-1.474086161,1.3390552968
+SARSA,75%,tuned,standard,viable5,pp,0.9837962975,-0.4096976989,2.3772902939
+SARSA,75%,tuned,standard,survival,pp,-5.4832504985,-7.0860810152,-3.8804199819
+SARSA,75%,tuned,standard,starvation,pp,5.4051606573,3.8185685006,6.991752814
+SARSA,75%,tuned,standard,injuries,pp,0.0780898431,-0.0711334742,0.2273131604
+SARSA,75%,tuned,standard,turns,count,-1.5564198857,-2.035544725,-1.0772950464
+SARSA,75%,tuned,standard,food,count,-2.105324599,-2.6842499791,-1.5263992189
+SARSA,75%,tuned,standard,hits,count,0.6785040094,0.4312871126,0.9257209061
+SARSA,75%,tuned,standard,effective,count,0.1293778429,0.0488700045,0.2098856814
+SARSA,75%,tuned,standard,gather,pp,-7.3785692565,-10.3846847268,-4.3724537862
+SARSA,75%,tuned,standard,hunt,pp,4.998136219,2.2285548677,7.7677175702
+SARSA,75%,tuned,standard,shelter,pp,4.9200359865,2.999316438,6.840755535
+SARSA,75%,tuned,standard,move,pp,-2.539602949,-3.9411264506,-1.1380794473
+SARSA,75%,tuned,standard,survivor_effective,count,0.1256845902,0.0440020855,0.2073670949
+SARSA,75%,survival,standard,switch_hunger,pp,5.729166666,2.3196636344,9.1386696977
+SARSA,75%,survival,standard,viable1_hunger,pp,9.288194445,5.3480269956,13.2283618944
+SARSA,75%,survival,standard,viable2_hunger,pp,8.0729166673,4.4355271038,11.7103062308
+SARSA,75%,survival,standard,viable5_hunger,pp,7.2916666677,3.6278831225,10.9554502129
+SARSA,75%,survival,standard,switch_health,pp,-7.4218749996,-9.0146155907,-5.8291344084
+SARSA,75%,survival,standard,viable1_health,pp,-11.6319444446,-13.6473280465,-9.6165608426
+SARSA,75%,survival,standard,viable2_health,pp,-12.5434027781,-14.2926288457,-10.7941767106
+SARSA,75%,survival,standard,viable5_health,pp,-11.9357638885,-13.5994379816,-10.2720897955
+SARSA,75%,survival,standard,switch_danger,pp,2.9224537031,1.0359065378,4.8090008685
+SARSA,75%,survival,standard,viable1_danger,pp,-2.3437500008,-3.5892976383,-1.0982023634
+SARSA,75%,survival,standard,viable2_danger,pp,-2.7199074073,-4.1291778276,-1.3106369869
+SARSA,75%,survival,standard,viable5_danger,pp,-0.0578703704,-1.8264886733,1.7107479324
+SARSA,75%,survival,standard,switch,pp,0.4099151235,-0.9065162192,1.7263464663
+SARSA,75%,survival,standard,viable1,pp,-1.5624999998,-3.2212320756,0.096232076
+SARSA,75%,survival,standard,viable2,pp,-2.3967978394,-3.8279295611,-0.9656661176
+SARSA,75%,survival,standard,viable5,pp,-1.5673225296,-2.9428161101,-0.1918289491
+SARSA,75%,survival,standard,survival,pp,-6.3213833913,-8.0573189254,-4.5854478571
+SARSA,75%,survival,standard,starvation,pp,6.9471961838,5.2764150913,8.6179772762
+SARSA,75%,survival,standard,injuries,pp,-0.6258127915,-0.8318481778,-0.4197774051
+SARSA,75%,survival,standard,turns,count,-1.8011592859,-2.3072966872,-1.2950218846
+SARSA,75%,survival,standard,food,count,-2.6355741421,-3.2337194429,-2.0374288412
+SARSA,75%,survival,standard,hits,count,-0.7630325851,-1.1347271274,-0.3913380427
+SARSA,75%,survival,standard,effective,count,0.0379245488,-0.0438304603,0.1196795579
+SARSA,75%,survival,standard,gather,pp,-4.7236728398,-8.8022369008,-0.6451087787
+SARSA,75%,survival,standard,hunt,pp,-1.8745325971,-5.4546412214,1.7055760272
+SARSA,75%,survival,standard,shelter,pp,6.9058307562,4.1885783604,9.6230831521
+SARSA,75%,survival,standard,move,pp,-0.307625321,-2.195720137,1.5804694949
+SARSA,75%,survival,standard,survivor_effective,count,0.0274400413,-0.0554095059,0.1102895886
+SARSA,75%,injury,standard,switch_hunger,pp,-7.0312500004,-9.6743762671,-4.3881237338
+SARSA,75%,injury,standard,viable1_hunger,pp,-5.7291666665,-9.3940126399,-2.064320693
+SARSA,75%,injury,standard,viable2_hunger,pp,-3.3854166663,-6.5290708318,-0.2417625007
+SARSA,75%,injury,standard,viable5_hunger,pp,-3.1249999994,-6.2571781063,0.0071781076
+SARSA,75%,injury,standard,switch_health,pp,5.1649305552,3.0768506592,7.2530104512
+SARSA,75%,injury,standard,viable1_health,pp,0.7812500006,-1.1097248786,2.6722248798
+SARSA,75%,injury,standard,viable2_health,pp,1.9531250002,0.038493634,3.8677563665
+SARSA,75%,injury,standard,viable5_health,pp,3.3854166673,1.5572477151,5.2135856195
+SARSA,75%,injury,standard,switch_danger,pp,-0.173611111,-1.8716888911,1.5244666691
+SARSA,75%,injury,standard,viable1_danger,pp,-3.761574076,-4.9379731396,-2.5851750124
+SARSA,75%,injury,standard,viable2_danger,pp,-5.0636574058,-6.340304222,-3.7870105897
+SARSA,75%,injury,standard,viable5_danger,pp,-1.2731481479,-2.7304052646,0.1841089687
+SARSA,75%,injury,standard,switch,pp,-0.6799768517,-1.7824673737,0.4225136704
+SARSA,75%,injury,standard,viable1,pp,-2.90316358,-4.3870869174,-1.4192402426
+SARSA,75%,injury,standard,viable2,pp,-2.1653163577,-3.3341729417,-0.9964597737
+SARSA,75%,injury,standard,viable5,pp,-0.3375771596,-1.4550110788,0.7798567596
+SARSA,75%,injury,standard,survival,pp,-5.4955021894,-7.1554875576,-3.8355168212
+SARSA,75%,injury,standard,starvation,pp,5.4601340048,3.8240391472,7.0962288624
+SARSA,75%,injury,standard,injuries,pp,0.035368185,-0.0712538405,0.1419902105
+SARSA,75%,injury,standard,turns,count,-1.6736852595,-2.1652815028,-1.1820890163
+SARSA,75%,injury,standard,food,count,-1.9778106147,-2.5886950414,-1.366926188
+SARSA,75%,injury,standard,hits,count,1.2125184171,1.0020185314,1.4230183028
+SARSA,75%,injury,standard,effective,count,0.2362651067,0.1662738512,0.3062563621
+SARSA,75%,injury,standard,gather,pp,-8.8868384504,-11.7914882013,-5.9821886995
+SARSA,75%,injury,standard,hunt,pp,8.1240485717,5.5446118878,10.7034852556
+SARSA,75%,injury,standard,shelter,pp,4.466115824,2.7039999353,6.2282317126
+SARSA,75%,injury,standard,move,pp,-3.703325945,-5.1005167602,-2.3061351298
+SARSA,75%,injury,standard,survivor_effective,count,0.2314678275,0.160517074,0.302418581
+SARSA,adaptive,balanced,standard,switch_hunger,pp,7.9861111115,5.3824339358,10.5897882871
+SARSA,adaptive,balanced,standard,viable1_hunger,pp,7.0312500006,3.9124619893,10.1500380119
+SARSA,adaptive,balanced,standard,viable2_hunger,pp,8.854166666,6.0679893232,11.6403440088
+SARSA,adaptive,balanced,standard,viable5_hunger,pp,9.2881944435,6.5628813958,12.0135074913
+SARSA,adaptive,balanced,standard,switch_health,pp,2.6909722223,0.0824401065,5.2995043381
+SARSA,adaptive,balanced,standard,viable1_health,pp,-0.0868055552,-2.2695722479,2.0959611375
+SARSA,adaptive,balanced,standard,viable2_health,pp,1.1284722229,-1.0219509603,3.2788954062
+SARSA,adaptive,balanced,standard,viable5_health,pp,1.4322916669,-1.0071849422,3.8717682759
+SARSA,adaptive,balanced,standard,switch_danger,pp,-2.6620370362,-4.699549218,-0.6245248545
+SARSA,adaptive,balanced,standard,viable1_danger,pp,-2.199074075,-3.4012965048,-0.9968516452
+SARSA,adaptive,balanced,standard,viable2_danger,pp,-1.9097222225,-3.2782980744,-0.5411463706
+SARSA,adaptive,balanced,standard,viable5_danger,pp,-3.1250000004,-5.008353532,-1.2416464689
+SARSA,adaptive,balanced,standard,switch,pp,2.6716820983,1.5799199052,3.7634442915
+SARSA,adaptive,balanced,standard,viable1,pp,1.5817901235,0.4054863941,2.758093853
+SARSA,adaptive,balanced,standard,viable2,pp,2.6909722217,1.6972326229,3.6847118204
+SARSA,adaptive,balanced,standard,viable5,pp,2.5318287035,1.4903129543,3.5733444528
+SARSA,adaptive,balanced,standard,survival,pp,-5.9942900898,-7.8815675025,-4.1070126771
+SARSA,adaptive,balanced,standard,starvation,pp,5.9424449458,4.1234486742,7.7614412174
+SARSA,adaptive,balanced,standard,injuries,pp,0.0518451429,-0.1124774086,0.2161676944
+SARSA,adaptive,balanced,standard,turns,count,-1.6818716905,-2.2359807417,-1.1277626393
+SARSA,adaptive,balanced,standard,food,count,-2.4375343107,-3.0925845426,-1.7824840788
+SARSA,adaptive,balanced,standard,hits,count,0.6013899383,0.3101960395,0.8925838371
+SARSA,adaptive,balanced,standard,effective,count,0.1170485699,0.0260422913,0.2080548486
+SARSA,adaptive,balanced,standard,gather,pp,-6.2758158744,-9.7559709712,-2.7956607776
+SARSA,adaptive,balanced,standard,hunt,pp,3.1505036688,-0.0639290402,6.3649363777
+SARSA,adaptive,balanced,standard,shelter,pp,5.079744814,2.9750988551,7.1843907728
+SARSA,adaptive,balanced,standard,move,pp,-1.9544326094,-3.6754204141,-0.2334448047
+SARSA,adaptive,balanced,standard,survivor_effective,count,0.111635419,0.0187028584,0.2045679796
+SARSA,adaptive,tuned,standard,switch_hunger,pp,2.6041666671,-0.4076195377,5.6159528719
+SARSA,adaptive,tuned,standard,viable1_hunger,pp,2.430555556,-1.278287743,6.1393988551
+SARSA,adaptive,tuned,standard,viable2_hunger,pp,4.8611111104,1.70088555,8.0213366709
+SARSA,adaptive,tuned,standard,viable5_hunger,pp,5.0347222215,1.9480341617,8.1214102812
+SARSA,adaptive,tuned,standard,switch_health,pp,0.9548611121,-1.5030643999,3.4127866241
+SARSA,adaptive,tuned,standard,viable1_health,pp,-1.2152777777,-3.2840414321,0.8534858767
+SARSA,adaptive,tuned,standard,viable2_health,pp,0.0434027783,-2.0980630253,2.184868582
+SARSA,adaptive,tuned,standard,viable5_health,pp,1.1284722231,-1.2059765308,3.4629209771
+SARSA,adaptive,tuned,standard,switch_danger,pp,-1.1574074071,-2.9958204846,0.6810056705
+SARSA,adaptive,tuned,standard,viable1_danger,pp,-1.7939814819,-2.952596458,-0.6353665058
+SARSA,adaptive,tuned,standard,viable2_danger,pp,-1.7650462969,-3.1762337976,-0.3538587962
+SARSA,adaptive,tuned,standard,viable5_danger,pp,-1.4467592604,-3.0726558148,0.179137294
+SARSA,adaptive,tuned,standard,switch,pp,0.8005401235,-0.124811392,1.7258916391
+SARSA,adaptive,tuned,standard,viable1,pp,-0.192901234,-1.6070628611,1.2212603932
+SARSA,adaptive,tuned,standard,viable2,pp,1.0464891969,-0.082841305,2.1758196988
+SARSA,adaptive,tuned,standard,viable5,pp,1.5721450619,0.3766611757,2.7676289481
+SARSA,adaptive,tuned,standard,survival,pp,-6.464352889,-8.4346866462,-4.4940191317
+SARSA,adaptive,tuned,standard,starvation,pp,6.3471687873,4.4414826233,8.2528549513
+SARSA,adaptive,tuned,standard,injuries,pp,0.1171841019,-0.0490375943,0.283405798
+SARSA,adaptive,tuned,standard,turns,count,-1.8311087203,-2.4172699362,-1.2449475045
+SARSA,adaptive,tuned,standard,food,count,-2.5474481407,-3.2641434301,-1.8307528513
+SARSA,adaptive,tuned,standard,hits,count,0.8060240758,0.5415313589,1.0705167928
+SARSA,adaptive,tuned,standard,effective,count,0.1540583879,0.0804014724,0.2277153034
+SARSA,adaptive,tuned,standard,gather,pp,-6.8217978146,-9.4832679949,-4.1603276343
+SARSA,adaptive,tuned,standard,hunt,pp,4.4054119688,1.6622042978,7.1486196397
+SARSA,adaptive,tuned,standard,shelter,pp,4.5152442265,2.7878889193,6.2425995336
+SARSA,adaptive,tuned,standard,move,pp,-2.0988583808,-3.6255699081,-0.5721468535
+SARSA,adaptive,tuned,standard,survivor_effective,count,0.149369275,0.0743170989,0.224421451
+SARSA,adaptive,survival,standard,switch_hunger,pp,8.680555555,5.7187339291,11.6423771809
+SARSA,adaptive,survival,standard,viable1_hunger,pp,11.3715277787,8.1199231252,14.6231324323
+SARSA,adaptive,survival,standard,viable2_hunger,pp,10.7638888885,7.8020672627,13.7257105144
+SARSA,adaptive,survival,standard,viable5_hunger,pp,9.8958333329,6.9256987263,12.8659679395
+SARSA,adaptive,survival,standard,switch_health,pp,-5.9027777771,-7.9239481043,-3.8816074498
+SARSA,adaptive,survival,standard,viable1_health,pp,-10.0260416669,-12.0903704147,-7.961712919
+SARSA,adaptive,survival,standard,viable2_health,pp,-11.0243055556,-13.0324323017,-9.0161788096
+SARSA,adaptive,survival,standard,viable5_health,pp,-10.8940972215,-13.0090385255,-8.7791559174
+SARSA,adaptive,survival,standard,switch_danger,pp,1.3888888885,-0.6267093327,3.4044871098
+SARSA,adaptive,survival,standard,viable1_danger,pp,-3.2696759269,-4.6679301349,-1.8714217189
+SARSA,adaptive,survival,standard,viable2_danger,pp,-3.5879629627,-5.2007705717,-1.9751553538
+SARSA,adaptive,survival,standard,viable5_danger,pp,-1.9386574081,-3.9156681565,0.0383533402
+SARSA,adaptive,survival,standard,switch,pp,1.3888888887,0.1592345997,2.6185431778
+SARSA,adaptive,survival,standard,viable1,pp,-0.641396605,-2.0195432249,0.7367500149
+SARSA,adaptive,survival,standard,viable2,pp,-1.2827932104,-2.5946689222,0.0290825014
+SARSA,adaptive,survival,standard,viable5,pp,-0.9789737652,-2.288816863,0.3308693326
+SARSA,adaptive,survival,standard,survival,pp,-7.3024857817,-9.4424862143,-5.162485349
+SARSA,adaptive,survival,standard,starvation,pp,7.8892043137,5.8084243869,9.9699842406
+SARSA,adaptive,survival,standard,injuries,pp,-0.5867185327,-0.7601643208,-0.4132727446
+SARSA,adaptive,survival,standard,turns,count,-2.0758481205,-2.6977937106,-1.4539025305
+SARSA,adaptive,survival,standard,food,count,-3.0776976838,-3.8217503612,-2.3336450064
+SARSA,adaptive,survival,standard,hits,count,-0.6355125186,-1.0387205322,-0.232304505
+SARSA,adaptive,survival,standard,effective,count,0.0626050937,-0.032788923,0.1579991105
+SARSA,adaptive,survival,standard,gather,pp,-4.1669013979,-8.5301346263,0.1963318305
+SARSA,adaptive,survival,standard,hunt,pp,-2.4672568473,-6.3625070515,1.4279933569
+SARSA,adaptive,survival,standard,shelter,pp,6.5010389963,3.5242650238,9.4778129687
+SARSA,adaptive,survival,standard,move,pp,0.1331192471,-1.9674369118,2.233675406
+SARSA,adaptive,survival,standard,survivor_effective,count,0.0511247261,-0.0462785164,0.1485279686
+SARSA,adaptive,injury,standard,switch_hunger,pp,-4.0798611115,-6.3189741051,-1.8407481178
+SARSA,adaptive,injury,standard,viable1_hunger,pp,-3.6458333327,-6.6679427427,-0.6237239228
+SARSA,adaptive,injury,standard,viable2_hunger,pp,-0.694444445,-3.0926446056,1.7037557156
+SARSA,adaptive,injury,standard,viable5_hunger,pp,-0.5208333342,-2.9228182794,1.8811516111
+SARSA,adaptive,injury,standard,switch_health,pp,6.6840277777,4.3495790239,9.0184765315
+SARSA,adaptive,injury,standard,viable1_health,pp,2.3871527783,0.3519462388,4.4223593178
+SARSA,adaptive,injury,standard,viable2_health,pp,3.4722222227,1.4242633639,5.5201810815
+SARSA,adaptive,injury,standard,viable5_health,pp,4.4270833344,2.3440979837,6.510068685
+SARSA,adaptive,injury,standard,switch_danger,pp,-1.7071759256,-3.6408270352,0.226475184
+SARSA,adaptive,injury,standard,viable1_danger,pp,-4.6875000021,-5.9753075878,-3.3996924164
+SARSA,adaptive,injury,standard,viable2_danger,pp,-5.9317129612,-7.2673100903,-4.5961158322
+SARSA,adaptive,injury,standard,viable5_danger,pp,-3.1539351856,-4.7643942891,-1.5434760821
+SARSA,adaptive,injury,standard,switch,pp,0.2989969135,-0.690121104,1.2881149311
+SARSA,adaptive,injury,standard,viable1,pp,-1.9820601852,-3.2636879362,-0.7004324343
+SARSA,adaptive,injury,standard,viable2,pp,-1.0513117288,-1.9519207307,-0.1507027268
+SARSA,adaptive,injury,standard,viable5,pp,0.2507716048,-0.6978548992,1.1993981088
+SARSA,adaptive,injury,standard,survival,pp,-6.4766045798,-8.3212250832,-4.6319840764
+SARSA,adaptive,injury,standard,starvation,pp,6.4021421348,4.6087696666,8.195514603
+SARSA,adaptive,injury,standard,injuries,pp,0.0744624437,-0.0564899966,0.2054148841
+SARSA,adaptive,injury,standard,turns,count,-1.9483740942,-2.4937087277,-1.4030394607
+SARSA,adaptive,injury,standard,food,count,-2.4199341564,-3.088932527,-1.7509357858
+SARSA,adaptive,injury,standard,hits,count,1.3400384836,1.1163052923,1.5637716749
+SARSA,adaptive,injury,standard,effective,count,0.2609456516,0.1913599474,0.3305313558
+SARSA,adaptive,injury,standard,gather,pp,-8.3300670085,-10.779174048,-5.8809599691
+SARSA,adaptive,injury,standard,hunt,pp,7.5313243215,5.2165800053,9.8460686376
+SARSA,adaptive,injury,standard,shelter,pp,4.061324064,2.5010505795,5.6215975484
+SARSA,adaptive,injury,standard,move,pp,-3.2625813769,-4.6547259131,-1.8704368406
+SARSA,adaptive,injury,standard,survivor_effective,count,0.2551525123,0.184336622,0.3259684026
+Fitted table,balanced,balanced,standard,switch_hunger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable1_hunger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable2_hunger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable5_hunger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,switch_health,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable1_health,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable2_health,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable5_health,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,switch_danger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable1_danger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable2_danger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable5_danger,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,switch,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable1,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable2,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,viable5,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,survival,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,starvation,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,injuries,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,turns,count,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,food,count,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,hits,count,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,effective,count,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,gather,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,hunt,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,shelter,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,move,pp,0.0,0.0,0.0
+Fitted table,balanced,balanced,standard,survivor_effective,count,0.0,0.0,0.0
+Fitted table,balanced,tuned,standard,switch_hunger,pp,-7.465277775,-8.5519692204,-6.3785863296
+Fitted table,balanced,tuned,standard,viable1_hunger,pp,-7.465277775,-8.5519692204,-6.3785863296
+Fitted table,balanced,tuned,standard,viable2_hunger,pp,-7.465277775,-8.5519692204,-6.3785863296
+Fitted table,balanced,tuned,standard,viable5_hunger,pp,-7.465277775,-8.5519692204,-6.3785863296
+Fitted table,balanced,tuned,standard,switch_health,pp,4.6874999992,3.9545308044,5.4204691939
+Fitted table,balanced,tuned,standard,viable1_health,pp,5.2083333333,4.4595995569,5.9570671097
+Fitted table,balanced,tuned,standard,viable2_health,pp,5.1215277779,4.3943353328,5.8487202231
+Fitted table,balanced,tuned,standard,viable5_health,pp,4.8611111104,4.1193424506,5.6028797703
+Fitted table,balanced,tuned,standard,switch_danger,pp,-1.8807870363,-2.9638567753,-0.7977172972
+Fitted table,balanced,tuned,standard,viable1_danger,pp,-0.0578703715,-0.9459623763,0.8302216334
+Fitted table,balanced,tuned,standard,viable2_danger,pp,-1.6203703692,-2.6403994629,-0.6003412755
+Fitted table,balanced,tuned,standard,viable5_danger,pp,-1.851851851,-2.9376141025,-0.7660895996
+Fitted table,balanced,tuned,standard,switch,pp,-1.5528549385,-2.089137178,-1.0165726991
+Fitted table,balanced,tuned,standard,viable1,pp,-0.7716049385,-1.3070575341,-0.236152343
+Fitted table,balanced,tuned,standard,viable2,pp,-1.3213734567,-1.8531557237,-0.7895911896
+Fitted table,balanced,tuned,standard,viable5,pp,-1.4853395062,-2.0311930877,-0.9394859248
+Fitted table,balanced,tuned,standard,survival,pp,0.9242838981,0.8202497297,1.0283180665
+Fitted table,balanced,tuned,standard,starvation,pp,-0.9647334035,-1.0625122923,-0.8669545147
+Fitted table,balanced,tuned,standard,injuries,pp,0.040449505,0.0217721036,0.0591269064
+Fitted table,balanced,tuned,standard,turns,count,0.250990581,0.2208836571,0.281097505
+Fitted table,balanced,tuned,standard,food,count,0.4633006591,0.4117431896,0.5148581285
+Fitted table,balanced,tuned,standard,hits,count,0.4046546614,0.3494333066,0.4598760162
+Fitted table,balanced,tuned,standard,effective,count,-0.1720692479,-0.2146476914,-0.1294908044
+Fitted table,balanced,tuned,standard,gather,pp,5.7119525673,4.2370349131,7.1868702215
+Fitted table,balanced,tuned,standard,hunt,pp,-0.0044586635,-0.1237158558,0.1147985287
+Fitted table,balanced,tuned,standard,shelter,pp,-5.813360456,-7.2896682361,-4.337052676
+Fitted table,balanced,tuned,standard,move,pp,0.1058665544,0.0655603403,0.1461727685
+Fitted table,balanced,tuned,standard,survivor_effective,count,-0.1698777675,-0.2122996806,-0.1274558543
+Fitted table,balanced,survival,standard,switch_hunger,pp,10.243055555,9.3799945434,11.1061165666
+Fitted table,balanced,survival,standard,viable1_hunger,pp,10.243055555,9.3799945434,11.1061165666
+Fitted table,balanced,survival,standard,viable2_hunger,pp,10.243055555,9.3799945434,11.1061165666
+Fitted table,balanced,survival,standard,viable5_hunger,pp,10.243055555,9.3799945434,11.1061165666
+Fitted table,balanced,survival,standard,switch_health,pp,-5.0781250012,-5.7830031644,-4.3732468381
+Fitted table,balanced,survival,standard,viable1_health,pp,-5.46875,-6.0752936824,-4.8622063176
+Fitted table,balanced,survival,standard,viable2_health,pp,-5.4687500002,-6.0752936826,-4.8622063179
+Fitted table,balanced,survival,standard,viable5_health,pp,-5.0781250015,-5.7830031646,-4.3732468383
+Fitted table,balanced,survival,standard,switch_danger,pp,9.6643518525,8.784087473,10.544616232
+Fitted table,balanced,survival,standard,viable1_danger,pp,8.5937500019,7.6837264973,9.5037735064
+Fitted table,balanced,survival,standard,viable2_danger,pp,9.3460648169,8.4281532953,10.2639763384
+Fitted table,balanced,survival,standard,viable5_danger,pp,9.6643518525,8.784087473,10.544616232
+Fitted table,balanced,survival,standard,switch,pp,4.9430941354,4.5027731602,5.3834151107
+Fitted table,balanced,survival,standard,viable1,pp,4.4560185181,3.9726135082,4.9394235281
+Fitted table,balanced,survival,standard,viable2,pp,4.7067901238,4.2236171614,5.1899630861
+Fitted table,balanced,survival,standard,viable5,pp,4.9430941356,4.5027731603,5.383415111
+Fitted table,balanced,survival,standard,survival,pp,-0.5806217263,-0.6681686424,-0.4930748101
+Fitted table,balanced,survival,standard,starvation,pp,0.647426016,0.5596474858,0.7352045463
+Fitted table,balanced,survival,standard,injuries,pp,-0.0668042894,-0.0840105847,-0.0495979941
+Fitted table,balanced,survival,standard,turns,count,-0.1608139359,-0.1838782365,-0.1377496353
+Fitted table,balanced,survival,standard,food,count,-0.3506825938,-0.3966183605,-0.304746827
+Fitted table,balanced,survival,standard,hits,count,-1.7598577439,-1.8592830282,-1.6604324597
+Fitted table,balanced,survival,standard,effective,count,0.2802830702,0.2450836851,0.3154824553
+Fitted table,balanced,survival,standard,gather,pp,-7.0273346558,-8.2217324034,-5.8329369083
+Fitted table,balanced,survival,standard,hunt,pp,0.1517681633,0.0697453818,0.2337909449
+Fitted table,balanced,survival,standard,shelter,pp,6.9816166392,5.7680081678,8.1952251106
+Fitted table,balanced,survival,standard,move,pp,-0.1060501471,-0.1371436865,-0.0749566076
+Fitted table,balanced,survival,standard,survivor_effective,count,0.2786401746,0.2435987378,0.3136816115
+Fitted table,balanced,injury,standard,switch_hunger,pp,-5.8159722177,-6.5103006681,-5.1216437673
+Fitted table,balanced,injury,standard,viable1_hunger,pp,-5.7291666623,-6.4621358571,-4.9961974675
+Fitted table,balanced,injury,standard,viable2_hunger,pp,-5.7291666623,-6.4621358571,-4.9961974675
+Fitted table,balanced,injury,standard,viable5_hunger,pp,-5.7291666623,-6.4621358571,-4.9961974675
+Fitted table,balanced,injury,standard,switch_health,pp,16.7534722215,15.8539668094,17.6529776335
+Fitted table,balanced,injury,standard,viable1_health,pp,18.1423611113,17.1680610786,19.1166611439
+Fitted table,balanced,injury,standard,viable2_health,pp,17.1006944452,16.1840404444,18.017348446
+Fitted table,balanced,injury,standard,viable5_health,pp,17.0138888881,16.0526628014,17.9751149749
+Fitted table,balanced,injury,standard,switch_danger,pp,-10.4166666677,-11.4917525312,-9.3415808042
+Fitted table,balanced,injury,standard,viable1_danger,pp,-6.0185185158,-7.0752069874,-4.9618300443
+Fitted table,balanced,injury,standard,viable2_danger,pp,-9.0277777777,-10.0734930704,-7.982062485
+Fitted table,balanced,injury,standard,viable5_danger,pp,-10.2430555565,-11.2775419242,-9.2085691887
+Fitted table,balanced,injury,standard,switch,pp,0.1736111098,-0.2254872308,0.5727094504
+Fitted table,balanced,injury,standard,viable1,pp,2.1315586423,1.6692011257,2.5939161589
+Fitted table,balanced,injury,standard,viable2,pp,0.7812500004,0.3747241338,1.187775867
+Fitted table,balanced,injury,standard,viable5,pp,0.3472222213,-0.0507907917,0.7452352342
+Fitted table,balanced,injury,standard,survival,pp,3.2175458742,3.0154553864,3.4196363619
+Fitted table,balanced,injury,standard,starvation,pp,-3.1731179192,-3.3808134984,-2.96542234
+Fitted table,balanced,injury,standard,injuries,pp,-0.0444279548,-0.0670361762,-0.0218197333
+Fitted table,balanced,injury,standard,turns,count,0.9535248772,0.8920399231,1.0150098312
+Fitted table,balanced,injury,standard,food,count,1.4391340138,1.3515370664,1.5267309612
+Fitted table,balanced,injury,standard,hits,count,0.911000009,0.8528183122,0.9691817059
+Fitted table,balanced,injury,standard,effective,count,-0.3160958871,-0.3556749417,-0.2765168326
+Fitted table,balanced,injury,standard,gather,pp,11.4625082425,10.0829670287,12.8420494563
+Fitted table,balanced,injury,standard,hunt,pp,0.1146134621,-0.025243601,0.2544705252
+Fitted table,balanced,injury,standard,shelter,pp,-11.6402151402,-13.025712206,-10.2547180744
+Fitted table,balanced,injury,standard,move,pp,0.0630934348,-0.0039234177,0.1301102873
+Fitted table,balanced,injury,standard,survivor_effective,count,-0.3109330588,-0.3503426038,-0.2715235139
+Fitted table,25%,balanced,standard,switch_hunger,pp,7.3784722206,6.0758862368,8.6810582044
+Fitted table,25%,balanced,standard,viable1_hunger,pp,7.3784722206,6.0758862368,8.6810582044
+Fitted table,25%,balanced,standard,viable2_hunger,pp,7.3784722206,6.0758862368,8.6810582044
+Fitted table,25%,balanced,standard,viable5_hunger,pp,7.3784722206,6.0758862368,8.6810582044
+Fitted table,25%,balanced,standard,switch_health,pp,-5.5555555546,-6.2973242142,-4.8137868949
+Fitted table,25%,balanced,standard,viable1_health,pp,-5.5555555556,-6.2540765674,-4.8570345439
+Fitted table,25%,balanced,standard,viable2_health,pp,-5.5555555556,-6.2540765672,-4.8570345441
+Fitted table,25%,balanced,standard,viable5_health,pp,-5.5555555546,-6.2973242142,-4.813786895
+Fitted table,25%,balanced,standard,switch_danger,pp,-3.6458333315,-4.3248861042,-2.9667805587
+Fitted table,25%,balanced,standard,viable1_danger,pp,-3.7037037048,-4.360521774,-3.0468856356
+Fitted table,25%,balanced,standard,viable2_danger,pp,-3.5879629625,-4.2979493289,-2.8779765961
+Fitted table,25%,balanced,standard,viable5_danger,pp,-3.6458333315,-4.3248861042,-2.9667805587
+Fitted table,25%,balanced,standard,switch,pp,-0.6076388883,-1.051901314,-0.1633764627
+Fitted table,25%,balanced,standard,viable1,pp,-0.6269290121,-1.0631857258,-0.1906722984
+Fitted table,25%,balanced,standard,viable2,pp,-0.5883487663,-1.0357017504,-0.1409957821
+Fitted table,25%,balanced,standard,viable5,pp,-0.6076388883,-1.051901314,-0.1633764627
+Fitted table,25%,balanced,standard,survival,pp,-1.0087866804,-1.1031804604,-0.9143929004
+Fitted table,25%,balanced,standard,starvation,pp,0.9554112738,0.8681188854,1.0427036621
+Fitted table,25%,balanced,standard,injuries,pp,0.0533754067,0.0392976423,0.067453171
+Fitted table,25%,balanced,standard,turns,count,-0.2488182742,-0.2736011526,-0.2240353959
+Fitted table,25%,balanced,standard,food,count,-0.4502358683,-0.499223196,-0.4012485406
+Fitted table,25%,balanced,standard,hits,count,-0.3636814044,-0.422024354,-0.3053384547
+Fitted table,25%,balanced,standard,effective,count,0.385817615,0.3480875927,0.4235476374
+Fitted table,25%,balanced,standard,gather,pp,-13.916785751,-15.1891259651,-12.644445537
+Fitted table,25%,balanced,standard,hunt,pp,0.064265611,-0.0488600765,0.1773912986
+Fitted table,25%,balanced,standard,shelter,pp,13.8924301452,12.6189567426,15.1659035479
+Fitted table,25%,balanced,standard,move,pp,-0.0399100056,-0.0777862009,-0.0020338104
+Fitted table,25%,balanced,standard,survivor_effective,count,0.3834787276,0.3458872915,0.4210701637
+Fitted table,25%,tuned,standard,switch_hunger,pp,-0.0868055544,-1.1886174272,1.0150063184
+Fitted table,25%,tuned,standard,viable1_hunger,pp,-0.0868055544,-1.1886174272,1.0150063184
+Fitted table,25%,tuned,standard,viable2_hunger,pp,-0.0868055544,-1.1886174272,1.0150063184
+Fitted table,25%,tuned,standard,viable5_hunger,pp,-0.0868055544,-1.1886174272,1.0150063184
+Fitted table,25%,tuned,standard,switch_health,pp,-0.8680555554,-1.6150541414,-0.1210569694
+Fitted table,25%,tuned,standard,viable1_health,pp,-0.3472222223,-1.034506238,0.3400617935
+Fitted table,25%,tuned,standard,viable2_health,pp,-0.4340277777,-1.1055539694,0.237498414
+Fitted table,25%,tuned,standard,viable5_health,pp,-0.6944444442,-1.446636594,0.0577477057
+Fitted table,25%,tuned,standard,switch_danger,pp,-5.5266203677,-6.4732984724,-4.579942263
+Fitted table,25%,tuned,standard,viable1_danger,pp,-3.7615740762,-4.4524153787,-3.0707327738
+Fitted table,25%,tuned,standard,viable2_danger,pp,-5.2083333317,-6.0628315189,-4.3538351444
+Fitted table,25%,tuned,standard,viable5_danger,pp,-5.4976851825,-6.4533450024,-4.5420253626
+Fitted table,25%,tuned,standard,switch,pp,-2.1604938269,-2.5970534042,-1.7239342495
+Fitted table,25%,tuned,standard,viable1,pp,-1.3985339506,-1.8332455412,-0.9638223601
+Fitted table,25%,tuned,standard,viable2,pp,-1.9097222229,-2.3313091383,-1.4881353075
+Fitted table,25%,tuned,standard,viable5,pp,-2.0929783946,-2.5501088052,-1.635847984
+Fitted table,25%,tuned,standard,survival,pp,-0.0845027823,-0.1962050264,0.0271994618
+Fitted table,25%,tuned,standard,starvation,pp,-0.0093221298,-0.1138963531,0.0952520935
+Fitted table,25%,tuned,standard,injuries,pp,0.0938249117,0.072802091,0.1148477323
+Fitted table,25%,tuned,standard,turns,count,0.0021723068,-0.0281734719,0.0325180855
+Fitted table,25%,tuned,standard,food,count,0.0130647908,-0.0435338088,0.0696633904
+Fitted table,25%,tuned,standard,hits,count,0.040973257,-0.0125511605,0.0944976746
+Fitted table,25%,tuned,standard,effective,count,0.2137483671,0.1661253275,0.2613714068
+Fitted table,25%,tuned,standard,gather,pp,-8.2048331837,-9.9140427565,-6.495623611
+Fitted table,25%,tuned,standard,hunt,pp,0.0598069475,-0.0359656776,0.1555795726
+Fitted table,25%,tuned,standard,shelter,pp,8.0790696892,6.3765369484,9.7816024299
+Fitted table,25%,tuned,standard,move,pp,0.0659565488,0.0240658588,0.1078472387
+Fitted table,25%,tuned,standard,survivor_effective,count,0.2136009601,0.1661350291,0.2610668911
+Fitted table,25%,survival,standard,switch_hunger,pp,17.6215277756,16.2719691342,18.971086417
+Fitted table,25%,survival,standard,viable1_hunger,pp,17.6215277756,16.2719691342,18.971086417
+Fitted table,25%,survival,standard,viable2_hunger,pp,17.6215277756,16.2719691342,18.971086417
+Fitted table,25%,survival,standard,viable5_hunger,pp,17.6215277756,16.2719691342,18.971086417
+Fitted table,25%,survival,standard,switch_health,pp,-10.6336805558,-11.4252753191,-9.8420857926
+Fitted table,25%,survival,standard,viable1_health,pp,-11.0243055556,-11.772605912,-10.2760051993
+Fitted table,25%,survival,standard,viable2_health,pp,-11.0243055558,-11.7726059121,-10.2760051996
+Fitted table,25%,survival,standard,viable5_health,pp,-10.633680556,-11.4252753193,-9.8420857928
+Fitted table,25%,survival,standard,switch_danger,pp,6.018518521,5.2682457214,6.7687913207
+Fitted table,25%,survival,standard,viable1_danger,pp,4.8900462971,4.2245593264,5.5555332677
+Fitted table,25%,survival,standard,viable2_danger,pp,5.7581018544,5.0048082924,6.5113954163
+Fitted table,25%,survival,standard,viable5_danger,pp,6.018518521,5.2682457214,6.7687913207
+Fitted table,25%,survival,standard,switch,pp,4.3354552471,3.9239670116,4.7469434825
+Fitted table,25%,survival,standard,viable1,pp,3.829089506,3.4194230326,4.2387559794
+Fitted table,25%,survival,standard,viable2,pp,4.1184413575,3.6962942943,4.5405884207
+Fitted table,25%,survival,standard,viable5,pp,4.3354552473,3.9239670118,4.7469434828
+Fitted table,25%,survival,standard,survival,pp,-1.5894084067,-1.6809483537,-1.4978684596
+Fitted table,25%,survival,standard,starvation,pp,1.6028372898,1.5167616933,1.6889128863
+Fitted table,25%,survival,standard,injuries,pp,-0.0134288827,-0.0395918293,0.0127340638
+Fitted table,25%,survival,standard,turns,count,-0.4096322101,-0.4343371453,-0.3849272749
+Fitted table,25%,survival,standard,food,count,-0.800918462,-0.8466277514,-0.7552091727
+Fitted table,25%,survival,standard,hits,count,-2.1235391483,-2.2060460282,-2.0410322684
+Fitted table,25%,survival,standard,effective,count,0.6661006852,0.647578096,0.6846232744
+Fitted table,25%,survival,standard,gather,pp,-20.9441204069,-21.5308844202,-20.3573563936
+Fitted table,25%,survival,standard,hunt,pp,0.2160337744,0.0942842748,0.337783274
+Fitted table,25%,survival,standard,shelter,pp,20.8740467844,20.3005236815,21.4475698873
+Fitted table,25%,survival,standard,move,pp,-0.1459601527,-0.1897319692,-0.1021883362
+Fitted table,25%,survival,standard,survivor_effective,count,0.6621189023,0.6437855128,0.6804522917
+Fitted table,25%,injury,standard,switch_hunger,pp,1.5625000029,0.2507311521,2.8742688538
+Fitted table,25%,injury,standard,viable1_hunger,pp,1.6493055583,0.3348190368,2.9637920799
+Fitted table,25%,injury,standard,viable2_hunger,pp,1.6493055583,0.3348190368,2.9637920799
+Fitted table,25%,injury,standard,viable5_hunger,pp,1.6493055583,0.3348190368,2.9637920799
+Fitted table,25%,injury,standard,switch_health,pp,11.1979166669,10.1947422388,12.201091095
+Fitted table,25%,injury,standard,viable1_health,pp,12.5868055556,11.5430569651,13.6305541462
+Fitted table,25%,injury,standard,viable2_health,pp,11.5451388896,10.5471522118,12.5431255673
+Fitted table,25%,injury,standard,viable5_health,pp,11.4583333335,10.4142739645,12.5023927026
+Fitted table,25%,injury,standard,switch_danger,pp,-14.0624999992,-14.9609227563,-13.164077242
+Fitted table,25%,injury,standard,viable1_danger,pp,-9.7222222206,-10.5288048094,-8.9156396318
+Fitted table,25%,injury,standard,viable2_danger,pp,-12.6157407402,-13.4173023123,-11.8141791681
+Fitted table,25%,injury,standard,viable5_danger,pp,-13.8888888879,-14.7290933848,-13.048684391
+Fitted table,25%,injury,standard,switch,pp,-0.4340277785,-0.8780737812,0.0100182241
+Fitted table,25%,injury,standard,viable1,pp,1.5046296302,1.0271267337,1.9821325267
+Fitted table,25%,injury,standard,viable2,pp,0.1929012342,-0.2482580609,0.6340605292
+Fitted table,25%,injury,standard,viable5,pp,-0.2604166671,-0.689937707,0.1691043729
+Fitted table,25%,injury,standard,survival,pp,2.2087591938,2.0051908396,2.4123275479
+Fitted table,25%,injury,standard,starvation,pp,-2.2177066454,-2.4288141236,-2.0065991672
+Fitted table,25%,injury,standard,injuries,pp,0.0089474519,-0.0169681165,0.0348630203
+Fitted table,25%,injury,standard,turns,count,0.7047066029,0.6434053195,0.7660078863
+Fitted table,25%,injury,standard,food,count,0.9888981455,0.9011879286,1.0766083624
+Fitted table,25%,injury,standard,hits,count,0.5473186047,0.489579496,0.6050577134
+Fitted table,25%,injury,standard,effective,count,0.0697217279,0.043489458,0.0959539978
+Fitted table,25%,injury,standard,gather,pp,-2.4542775085,-3.4465957252,-1.4619592919
+Fitted table,25%,injury,standard,hunt,pp,0.1788790731,0.0468253242,0.3109328221
+Fitted table,25%,injury,standard,shelter,pp,2.252215005,1.27584801,3.228582
+Fitted table,25%,injury,standard,move,pp,0.0231834292,-0.0448929417,0.0912598
+Fitted table,25%,injury,standard,survivor_effective,count,0.0725456688,0.0465337577,0.0985575799
+Fitted table,50%,balanced,standard,switch_hunger,pp,15.711805555,14.8750833851,16.5485277249
+Fitted table,50%,balanced,standard,viable1_hunger,pp,15.711805555,14.8750833851,16.5485277249
+Fitted table,50%,balanced,standard,viable2_hunger,pp,15.711805555,14.8750833851,16.5485277249
+Fitted table,50%,balanced,standard,viable5_hunger,pp,15.711805555,14.8750833851,16.5485277249
+Fitted table,50%,balanced,standard,switch_health,pp,-9.9392361104,-10.7692429838,-9.1092292371
+Fitted table,50%,balanced,standard,viable1_health,pp,-9.9392361119,-10.7109081268,-9.167564097
+Fitted table,50%,balanced,standard,viable2_health,pp,-9.9392361119,-10.7109081268,-9.167564097
+Fitted table,50%,balanced,standard,viable5_health,pp,-9.9392361106,-10.7692429839,-9.1092292373
+Fitted table,50%,balanced,standard,switch_danger,pp,-4.2534722202,-5.0356876893,-3.4712567512
+Fitted table,50%,balanced,standard,viable1_danger,pp,-4.1956018533,-4.9737514379,-3.4174522688
+Fitted table,50%,balanced,standard,viable2_danger,pp,-4.079861111,-4.8664881229,-3.2932340992
+Fitted table,50%,balanced,standard,viable5_danger,pp,-4.2534722202,-5.0356876893,-3.4712567512
+Fitted table,50%,balanced,standard,switch,pp,0.5063657412,0.0951306543,0.9176008282
+Fitted table,50%,balanced,standard,viable1,pp,0.5256558646,0.1377357372,0.913575992
+Fitted table,50%,balanced,standard,viable2,pp,0.5642361108,0.155756792,0.9727154297
+Fitted table,50%,balanced,standard,viable5,pp,0.5063657412,0.0951306543,0.9176008282
+Fitted table,50%,balanced,standard,survival,pp,-2.396928745,-2.7613141711,-2.0325433189
+Fitted table,50%,balanced,standard,starvation,pp,2.2788025792,1.9398632834,2.6177418749
+Fitted table,50%,balanced,standard,injuries,pp,0.1181261671,0.0843589906,0.1518933436
+Fitted table,50%,balanced,standard,turns,count,-0.6107137606,-0.7045371472,-0.516890374
+Fitted table,50%,balanced,standard,food,count,-1.2272060994,-1.4338773469,-1.0205348519
+Fitted table,50%,balanced,standard,hits,count,-0.4036781315,-0.4785382883,-0.3288179747
+Fitted table,50%,balanced,standard,effective,count,0.4281718486,0.3895389282,0.4668047689
+Fitted table,50%,balanced,standard,gather,pp,-15.1544179221,-16.3893066799,-13.9195291643
+Fitted table,50%,balanced,standard,hunt,pp,0.3056054952,0.1549569255,0.4562540649
+Fitted table,50%,balanced,standard,shelter,pp,15.025208444,13.7963693256,16.2540475624
+Fitted table,50%,balanced,standard,move,pp,-0.1763960173,-0.2266964989,-0.1260955357
+Fitted table,50%,balanced,standard,survivor_effective,count,0.4231195249,0.3847655787,0.4614734712
+Fitted table,50%,tuned,standard,switch_hunger,pp,8.24652778,7.3298737794,9.1631817806
+Fitted table,50%,tuned,standard,viable1_hunger,pp,8.24652778,7.3298737794,9.1631817806
+Fitted table,50%,tuned,standard,viable2_hunger,pp,8.24652778,7.3298737794,9.1631817806
+Fitted table,50%,tuned,standard,viable5_hunger,pp,8.24652778,7.3298737794,9.1631817806
+Fitted table,50%,tuned,standard,switch_health,pp,-5.2517361112,-6.0793944579,-4.4240777646
+Fitted table,50%,tuned,standard,viable1_health,pp,-4.7309027785,-5.4664126016,-3.9953929555
+Fitted table,50%,tuned,standard,viable2_health,pp,-4.817708334,-5.5362614507,-4.0991552172
+Fitted table,50%,tuned,standard,viable5_health,pp,-5.0781250002,-5.8955284277,-4.2607215728
+Fitted table,50%,tuned,standard,switch_danger,pp,-6.1342592565,-7.096684628,-5.171833885
+Fitted table,50%,tuned,standard,viable1_danger,pp,-4.2534722248,-5.0617958821,-3.4451485675
+Fitted table,50%,tuned,standard,viable2_danger,pp,-5.7002314802,-6.5657532017,-4.8347097587
+Fitted table,50%,tuned,standard,viable5_danger,pp,-6.1053240713,-7.0638086746,-5.1468394679
+Fitted table,50%,tuned,standard,switch,pp,-1.0464891973,-1.5013072547,-0.5916711399
+Fitted table,50%,tuned,standard,viable1,pp,-0.245949074,-0.6691077399,0.177209592
+Fitted table,50%,tuned,standard,viable2,pp,-0.7571373458,-1.1774087873,-0.3368659044
+Fitted table,50%,tuned,standard,viable5,pp,-0.978973765,-1.4401408072,-0.5178067228
+Fitted table,50%,tuned,standard,survival,pp,-1.4726448469,-1.8525870456,-1.0927026481
+Fitted table,50%,tuned,standard,starvation,pp,1.3140691756,0.9616967403,1.6664416109
+Fitted table,50%,tuned,standard,injuries,pp,0.1585756721,0.1219087394,0.1952426048
+Fitted table,50%,tuned,standard,turns,count,-0.3597231795,-0.4570679772,-0.2623783819
+Fitted table,50%,tuned,standard,food,count,-0.7639054403,-0.9776341329,-0.5501767478
+Fitted table,50%,tuned,standard,hits,count,0.0009765299,-0.0511997181,0.0531527779
+Fitted table,50%,tuned,standard,effective,count,0.2561026007,0.2047754437,0.3074297576
+Fitted table,50%,tuned,standard,gather,pp,-9.4424653548,-11.2195157069,-7.6654150027
+Fitted table,50%,tuned,standard,hunt,pp,0.3011468317,0.2102257608,0.3920679025
+Fitted table,50%,tuned,standard,shelter,pp,9.2118479879,7.4668003474,10.9568956285
+Fitted table,50%,tuned,standard,move,pp,-0.0705294629,-0.1072877385,-0.0337711874
+Fitted table,50%,tuned,standard,survivor_effective,count,0.2532417574,0.2022638396,0.3042196753
+Fitted table,50%,survival,standard,switch_hunger,pp,25.95486111,25.1181389404,26.7915832796
+Fitted table,50%,survival,standard,viable1_hunger,pp,25.95486111,25.1181389404,26.7915832796
+Fitted table,50%,survival,standard,viable2_hunger,pp,25.95486111,25.1181389404,26.7915832796
+Fitted table,50%,survival,standard,viable5_hunger,pp,25.95486111,25.1181389404,26.7915832796
+Fitted table,50%,survival,standard,switch_health,pp,-15.0173611117,-15.7656614677,-14.2690607556
+Fitted table,50%,survival,standard,viable1_health,pp,-15.4079861119,-16.1110208512,-14.7049513726
+Fitted table,50%,survival,standard,viable2_health,pp,-15.4079861121,-16.1110208514,-14.7049513728
+Fitted table,50%,survival,standard,viable5_health,pp,-15.0173611121,-15.7656614682,-14.269060756
+Fitted table,50%,survival,standard,switch_danger,pp,5.4108796323,4.6473198931,6.1744393715
+Fitted table,50%,survival,standard,viable1_danger,pp,4.3981481485,3.6030887611,5.193207536
+Fitted table,50%,survival,standard,viable2_danger,pp,5.2662037058,4.5039196776,6.028487734
+Fitted table,50%,survival,standard,viable5_danger,pp,5.4108796323,4.6473198931,6.1744393715
+Fitted table,50%,survival,standard,switch,pp,5.4494598767,5.07638977,5.8225299833
+Fitted table,50%,survival,standard,viable1,pp,4.9816743827,4.6246589271,5.3386898383
+Fitted table,50%,survival,standard,viable2,pp,5.2710262346,4.9185495106,5.6235029586
+Fitted table,50%,survival,standard,viable5,pp,5.4494598769,5.0763897702,5.8225299836
+Fitted table,50%,survival,standard,survival,pp,-2.9775504713,-3.3586817276,-2.5964192149
+Fitted table,50%,survival,standard,starvation,pp,2.9262285952,2.5730746075,3.2793825829
+Fitted table,50%,survival,standard,injuries,pp,0.0513218777,0.0080226378,0.0946211176
+Fitted table,50%,survival,standard,turns,count,-0.7715276964,-0.870429626,-0.6726257669
+Fitted table,50%,survival,standard,food,count,-1.5778886932,-1.7927642357,-1.3630131507
+Fitted table,50%,survival,standard,hits,count,-2.1635358754,-2.2508458721,-2.0762258787
+Fitted table,50%,survival,standard,effective,count,0.7084549188,0.6901840622,0.7267257753
+Fitted table,50%,survival,standard,gather,pp,-22.1817525779,-22.5321552861,-21.8313498698
+Fitted table,50%,survival,standard,hunt,pp,0.4573736585,0.3098876261,0.604859691
+Fitted table,50%,survival,standard,shelter,pp,22.0068250831,21.7292763956,22.2843737706
+Fitted table,50%,survival,standard,move,pp,-0.2824461644,-0.3312360009,-0.2336563278
+Fitted table,50%,survival,standard,survivor_effective,count,0.7017596996,0.6840509162,0.7194684829
+Fitted table,50%,injury,standard,switch_hunger,pp,9.8958333373,9.0448860639,10.7467806107
+Fitted table,50%,injury,standard,viable1_hunger,pp,9.9826388927,9.0918315621,10.8734462233
+Fitted table,50%,injury,standard,viable2_hunger,pp,9.9826388927,9.0918315621,10.8734462233
+Fitted table,50%,injury,standard,viable5_hunger,pp,9.9826388927,9.0918315621,10.8734462233
+Fitted table,50%,injury,standard,switch_health,pp,6.814236111,5.8909699496,7.7375022725
+Fitted table,50%,injury,standard,viable1_health,pp,8.2031249994,7.1939051124,9.2123448863
+Fitted table,50%,injury,standard,viable2_health,pp,7.1614583333,6.24524684,8.0776698266
+Fitted table,50%,injury,standard,viable5_health,pp,7.0746527775,6.1429915247,8.0063140303
+Fitted table,50%,injury,standard,switch_danger,pp,-14.6701388879,-15.5999120385,-13.7403657373
+Fitted table,50%,injury,standard,viable1_danger,pp,-10.2141203692,-11.0645167725,-9.3637239659
+Fitted table,50%,injury,standard,viable2_danger,pp,-13.1076388888,-13.9391752507,-12.2761025268
+Fitted table,50%,injury,standard,viable5_danger,pp,-14.4965277767,-15.3921778036,-13.6008777498
+Fitted table,50%,injury,standard,switch,pp,0.679976851,0.2780210488,1.0819326533
+Fitted table,50%,injury,standard,viable1,pp,2.6572145069,2.2623561774,3.0520728364
+Fitted table,50%,injury,standard,viable2,pp,1.3454861112,0.9737846498,1.7171875727
+Fitted table,50%,injury,standard,viable5,pp,0.8535879625,0.4536099621,1.2535659629
+Fitted table,50%,injury,standard,survival,pp,0.8206171292,0.4057142119,1.2355200465
+Fitted table,50%,injury,standard,starvation,pp,-0.89431534,-1.2973288465,-0.4913018335
+Fitted table,50%,injury,standard,injuries,pp,0.0736982123,0.0370140079,0.1103824167
+Fitted table,50%,injury,standard,turns,count,0.3428111166,0.232570667,0.4530515662
+Fitted table,50%,injury,standard,food,count,0.2119279144,-0.0128175961,0.4366734249
+Fitted table,50%,injury,standard,hits,count,0.5073218776,0.4561393769,0.5585043782
+Fitted table,50%,injury,standard,effective,count,0.1120759614,0.0858706601,0.1382812627
+Fitted table,50%,injury,standard,gather,pp,-3.6919096796,-4.7024673126,-2.6813520465
+Fitted table,50%,injury,standard,hunt,pp,0.4202189573,0.2992903317,0.5411475829
+Fitted table,50%,injury,standard,shelter,pp,3.3849933037,2.3989664446,4.3710201629
+Fitted table,50%,injury,standard,move,pp,-0.1133025825,-0.1778904571,-0.0487147079
+Fitted table,50%,injury,standard,survivor_effective,count,0.1121864661,0.0862712416,0.1381016906
+Fitted table,75%,balanced,standard,switch_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,75%,balanced,standard,viable1_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,75%,balanced,standard,viable2_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,75%,balanced,standard,viable5_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,75%,balanced,standard,switch_health,pp,-10.1562499994,-11.0353260223,-9.2771739765
+Fitted table,75%,balanced,standard,viable1_health,pp,-10.2430555562,-11.0501742578,-9.4359368547
+Fitted table,75%,balanced,standard,viable2_health,pp,-10.1996527787,-11.0202252157,-9.3790803418
+Fitted table,75%,balanced,standard,viable5_health,pp,-10.1996527769,-11.0841555304,-9.3151500234
+Fitted table,75%,balanced,standard,switch_danger,pp,-8.5069444448,-9.3414665835,-7.6724223061
+Fitted table,75%,balanced,standard,viable1_danger,pp,-8.5358796327,-9.3073297297,-7.7644295357
+Fitted table,75%,balanced,standard,viable2_danger,pp,-8.2754629652,-9.1030450904,-7.4478808401
+Fitted table,75%,balanced,standard,viable5_danger,pp,-8.5069444448,-9.3414665835,-7.6724223061
+Fitted table,75%,balanced,standard,switch,pp,1.2442129627,0.848470609,1.6399553164
+Fitted table,75%,balanced,standard,viable1,pp,1.2056327163,0.8241545796,1.5871108529
+Fitted table,75%,balanced,standard,viable2,pp,1.3069058648,0.9148571178,1.6989546118
+Fitted table,75%,balanced,standard,viable5,pp,1.22974537,0.8268937768,1.6325969632
+Fitted table,75%,balanced,standard,survival,pp,-5.6451965071,-5.8338719263,-5.4565210879
+Fitted table,75%,balanced,standard,starvation,pp,5.3170281635,5.1332205087,5.5008358184
+Fitted table,75%,balanced,standard,injuries,pp,0.3281683437,0.2912889367,0.3650477508
+Fitted table,75%,balanced,standard,turns,count,-1.4614957142,-1.5144405873,-1.4085508411
+Fitted table,75%,balanced,standard,food,count,-2.9835351497,-3.0430324494,-2.92403785
+Fitted table,75%,balanced,standard,hits,count,0.0515052865,-0.0635524024,0.1665629753
+Fitted table,75%,balanced,standard,effective,count,0.5798466253,0.5120407244,0.6476525263
+Fitted table,75%,balanced,standard,gather,pp,-18.1529740517,-19.7057913099,-16.6001567934
+Fitted table,75%,balanced,standard,hunt,pp,2.0875049562,1.0833696214,3.0916402911
+Fitted table,75%,balanced,standard,shelter,pp,16.2802126242,14.9630484973,17.597376751
+Fitted table,75%,balanced,standard,move,pp,-0.21474353,-0.3958287713,-0.0336582887
+Fitted table,75%,balanced,standard,survivor_effective,count,0.5709099688,0.5022066306,0.639613307
+Fitted table,75%,tuned,standard,switch_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,75%,tuned,standard,viable1_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,75%,tuned,standard,viable2_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,75%,tuned,standard,viable5_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,75%,tuned,standard,switch_health,pp,-5.4687500002,-6.374007704,-4.5634922964
+Fitted table,75%,tuned,standard,viable1_health,pp,-5.0347222229,-5.8977832345,-4.1716612113
+Fitted table,75%,tuned,standard,viable2_health,pp,-5.0781250008,-5.9327813668,-4.2234686349
+Fitted table,75%,tuned,standard,viable5_health,pp,-5.3385416665,-6.2462151846,-4.4308681483
+Fitted table,75%,tuned,standard,switch_danger,pp,-10.387731481,-11.4234367157,-9.3520262464
+Fitted table,75%,tuned,standard,viable1_danger,pp,-8.5937500042,-9.3945467054,-7.7929533029
+Fitted table,75%,tuned,standard,viable2_danger,pp,-9.8958333344,-10.8133127776,-8.9783538912
+Fitted table,75%,tuned,standard,viable5_danger,pp,-10.3587962958,-11.3910501579,-9.3265424338
+Fitted table,75%,tuned,standard,switch,pp,-0.3086419758,-0.8239689923,0.2066850406
+Fitted table,75%,tuned,standard,viable1,pp,0.4340277777,-0.0332241888,0.9012797442
+Fitted table,75%,tuned,standard,viable2,pp,-0.0144675919,-0.4930575725,0.4641223887
+Fitted table,75%,tuned,standard,viable5,pp,-0.2555941363,-0.7746210325,0.26343276
+Fitted table,75%,tuned,standard,survival,pp,-4.720912609,-4.9389424327,-4.5028827852
+Fitted table,75%,tuned,standard,starvation,pp,4.35229476,4.1446285627,4.5599609573
+Fitted table,75%,tuned,standard,injuries,pp,0.3686178487,0.3301178312,0.4071178663
+Fitted table,75%,tuned,standard,turns,count,-1.2105051332,-1.2721851995,-1.1488250668
+Fitted table,75%,tuned,standard,food,count,-2.5202344906,-2.589872617,-2.4505963643
+Fitted table,75%,tuned,standard,hits,count,0.4561599479,0.3456168018,0.5667030939
+Fitted table,75%,tuned,standard,effective,count,0.4077773774,0.3273248999,0.488229855
+Fitted table,75%,tuned,standard,gather,pp,-12.4410214844,-14.4766512305,-10.4053917383
+Fitted table,75%,tuned,standard,hunt,pp,2.0830462927,1.0381764855,3.1279161
+Fitted table,75%,tuned,standard,shelter,pp,10.4668521681,8.6657634572,12.267940879
+Fitted table,75%,tuned,standard,move,pp,-0.1088769756,-0.288338696,0.0705847447
+Fitted table,75%,tuned,standard,survivor_effective,count,0.4010322013,0.3198114833,0.4822529194
+Fitted table,75%,survival,standard,switch_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,75%,survival,standard,viable1_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,75%,survival,standard,viable2_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,75%,survival,standard,viable5_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,75%,survival,standard,switch_health,pp,-15.2343750006,-15.808353362,-14.6603966393
+Fitted table,75%,survival,standard,viable1_health,pp,-15.7118055562,-16.2830928258,-15.1405182867
+Fitted table,75%,survival,standard,viable2_health,pp,-15.668402779,-16.2263306356,-15.1104749224
+Fitted table,75%,survival,standard,viable5_health,pp,-15.2777777783,-15.880565736,-14.6749898207
+Fitted table,75%,survival,standard,switch_danger,pp,1.1574074077,0.2524284839,2.0623863316
+Fitted table,75%,survival,standard,viable1_danger,pp,0.0578703692,-0.8263164845,0.9420572228
+Fitted table,75%,survival,standard,viable2_danger,pp,1.0706018517,0.20508013,1.9361235734
+Fitted table,75%,survival,standard,viable5_danger,pp,1.1574074077,0.2524284839,2.0623863316
+Fitted table,75%,survival,standard,switch,pp,6.1873070981,5.7798094779,6.5948047184
+Fitted table,75%,survival,standard,viable1,pp,5.6616512344,5.256230328,6.0670721407
+Fitted table,75%,survival,standard,viable2,pp,6.0136959885,5.6172584428,6.4101335343
+Fitted table,75%,survival,standard,viable5,pp,6.1728395056,5.7602795484,6.5853994628
+Fitted table,75%,survival,standard,survival,pp,-6.2258182333,-6.4083058579,-6.0433306087
+Fitted table,75%,survival,standard,starvation,pp,5.9644541796,5.7780547878,6.1508535714
+Fitted table,75%,survival,standard,injuries,pp,0.2613640544,0.219157655,0.3035704537
+Fitted table,75%,survival,standard,turns,count,-1.6223096501,-1.6749003052,-1.569718995
+Fitted table,75%,survival,standard,food,count,-3.3342177435,-3.3817299253,-3.2867055616
+Fitted table,75%,survival,standard,hits,count,-1.7083524575,-1.8301622928,-1.5865426222
+Fitted table,75%,survival,standard,effective,count,0.8601296955,0.795067129,0.925192262
+Fitted table,75%,survival,standard,gather,pp,-25.1803087075,-26.293086749,-24.067530666
+Fitted table,75%,survival,standard,hunt,pp,2.2392731196,1.2244094644,3.2541367747
+Fitted table,75%,survival,standard,shelter,pp,23.2618292633,22.8921474828,23.6315110438
+Fitted table,75%,survival,standard,move,pp,-0.3207936771,-0.5060488085,-0.1355385457
+Fitted table,75%,survival,standard,survivor_effective,count,0.8495501434,0.7833794249,0.9157208619
+Fitted table,75%,injury,standard,switch_hunger,pp,16.5798611142,16.2752550306,16.8844671977
+Fitted table,75%,injury,standard,viable1_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,75%,injury,standard,viable2_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,75%,injury,standard,viable5_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,75%,injury,standard,switch_health,pp,6.5972222221,5.729662165,7.4647822792
+Fitted table,75%,injury,standard,viable1_health,pp,7.899305555,6.9330300933,8.8655810167
+Fitted table,75%,injury,standard,viable2_health,pp,6.9010416665,5.9998247107,7.8022586222
+Fitted table,75%,injury,standard,viable5_health,pp,6.8142361112,5.9079934095,7.720478813
+Fitted table,75%,injury,standard,switch_danger,pp,-18.9236111125,-20.0722270661,-17.7749951589
+Fitted table,75%,injury,standard,viable1_danger,pp,-14.5543981485,-15.5281060363,-13.5806902608
+Fitted table,75%,injury,standard,viable2_danger,pp,-17.3032407429,-18.3117549601,-16.2947265257
+Fitted table,75%,injury,standard,viable5_danger,pp,-18.7500000013,-19.8599282809,-17.6400717216
+Fitted table,75%,injury,standard,switch,pp,1.4178240725,0.9871855053,1.8484626397
+Fitted table,75%,injury,standard,viable1,pp,3.3371913585,2.8911564289,3.7832262882
+Fitted table,75%,injury,standard,viable2,pp,2.0881558652,1.6948830946,2.4814286358
+Fitted table,75%,injury,standard,viable5,pp,1.5769675912,1.153752139,2.0001830435
+Fitted table,75%,injury,standard,survival,pp,-2.4276506329,-2.6975629233,-2.1577383425
+Fitted table,75%,injury,standard,starvation,pp,2.1439102444,1.8646769187,2.42314357
+Fitted table,75%,injury,standard,injuries,pp,0.283740389,0.2382246735,0.3292561045
+Fitted table,75%,injury,standard,turns,count,-0.507970837,-0.588075887,-0.4278657871
+Fitted table,75%,injury,standard,food,count,-1.5444011359,-1.632087566,-1.4567147058
+Fitted table,75%,injury,standard,hits,count,0.9625052955,0.8586245429,1.0663860481
+Fitted table,75%,injury,standard,effective,count,0.2637507382,0.1914274703,0.3360740061
+Fitted table,75%,injury,standard,gather,pp,-6.6904658092,-8.1984173042,-5.1825143142
+Fitted table,75%,injury,standard,hunt,pp,2.2021184183,1.1380511757,3.266185661
+Fitted table,75%,injury,standard,shelter,pp,4.639997484,3.5967374006,5.6832575673
+Fitted table,75%,injury,standard,move,pp,-0.1516500952,-0.3346989991,0.0313988087
+Fitted table,75%,injury,standard,survivor_effective,count,0.25997691,0.1867185592,0.3332352608
+Fitted table,adaptive,balanced,standard,switch_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,adaptive,balanced,standard,viable1_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,adaptive,balanced,standard,viable2_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,adaptive,balanced,standard,viable5_hunger,pp,22.3958333319,21.662864137,23.1288025267
+Fitted table,adaptive,balanced,standard,switch_health,pp,1.6927083342,0.7208254064,2.6645912619
+Fitted table,adaptive,balanced,standard,viable1_health,pp,1.4756944435,0.5505853463,2.4008035408
+Fitted table,adaptive,balanced,standard,viable2_health,pp,1.7361111102,0.8078512065,2.6643710139
+Fitted table,adaptive,balanced,standard,viable5_health,pp,1.6493055562,0.6911218669,2.6074892456
+Fitted table,adaptive,balanced,standard,switch_danger,pp,-4.050925924,-4.8821587811,-3.2196930668
+Fitted table,adaptive,balanced,standard,viable1_danger,pp,-4.2245370385,-5.1280808791,-3.320993198
+Fitted table,adaptive,balanced,standard,viable2_danger,pp,-3.790509259,-4.6419223761,-2.9390961418
+Fitted table,adaptive,balanced,standard,viable5_danger,pp,-4.050925924,-4.8821587811,-3.2196930668
+Fitted table,adaptive,balanced,standard,switch,pp,6.6792052471,6.2756781527,7.0827323414
+Fitted table,adaptive,balanced,standard,viable1,pp,6.5489969129,6.0965163023,7.0014775235
+Fitted table,adaptive,balanced,standard,viable2,pp,6.780478395,6.3617608455,7.1991959445
+Fitted table,adaptive,balanced,standard,viable5,pp,6.6647376546,6.2574243661,7.0720509431
+Fitted table,adaptive,balanced,standard,survival,pp,-8.2493311221,-8.6928273311,-7.8058349131
+Fitted table,adaptive,balanced,standard,starvation,pp,7.5994932781,7.197390951,8.0015956052
+Fitted table,adaptive,balanced,standard,injuries,pp,0.6498378435,0.5719208314,0.7277548556
+Fitted table,adaptive,balanced,standard,turns,count,-2.2205669317,-2.3488259016,-2.0923079618
+Fitted table,adaptive,balanced,standard,food,count,-3.5980486826,-3.7484171308,-3.4476802344
+Fitted table,adaptive,balanced,standard,hits,count,3.0737128354,2.855245182,3.2921804888
+Fitted table,adaptive,balanced,standard,effective,count,1.4541796008,1.3884198964,1.5199393051
+Fitted table,adaptive,balanced,standard,gather,pp,-32.5390305658,-34.3686240092,-30.7094371224
+Fitted table,adaptive,balanced,standard,hunt,pp,18.3730113715,16.7580236962,19.9879990467
+Fitted table,adaptive,balanced,standard,shelter,pp,9.3516427558,7.6686193568,11.0346661548
+Fitted table,adaptive,balanced,standard,move,pp,4.8143764373,4.0443077786,5.5844450959
+Fitted table,adaptive,balanced,standard,survivor_effective,count,1.4626078505,1.3960223462,1.5291933548
+Fitted table,adaptive,tuned,standard,switch_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,adaptive,tuned,standard,viable1_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,adaptive,tuned,standard,viable2_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,adaptive,tuned,standard,viable5_hunger,pp,14.9305555569,14.0022956525,15.8588154612
+Fitted table,adaptive,tuned,standard,switch_health,pp,6.3802083333,5.4682558355,7.2921608311
+Fitted table,adaptive,tuned,standard,viable1_health,pp,6.6840277769,5.7759075912,7.5921479625
+Fitted table,adaptive,tuned,standard,viable2_health,pp,6.8576388881,5.9756154099,7.7396623663
+Fitted table,adaptive,tuned,standard,viable5_health,pp,6.5104166667,5.6051589628,7.4156743705
+Fitted table,adaptive,tuned,standard,switch_danger,pp,-5.9317129602,-6.8420532981,-5.0213726223
+Fitted table,adaptive,tuned,standard,viable1_danger,pp,-4.28240741,-4.9972512087,-3.5675636113
+Fitted table,adaptive,tuned,standard,viable2_danger,pp,-5.4108796281,-6.2184894544,-4.6032698018
+Fitted table,adaptive,tuned,standard,viable5_danger,pp,-5.902777775,-6.8122069206,-4.9933486294
+Fitted table,adaptive,tuned,standard,switch,pp,5.1263503085,4.6298998528,5.6228007643
+Fitted table,adaptive,tuned,standard,viable1,pp,5.7773919744,5.3023193481,6.2524646006
+Fitted table,adaptive,tuned,standard,viable2,pp,5.4591049383,4.9922217072,5.9259881695
+Fitted table,adaptive,tuned,standard,viable5,pp,5.1793981483,4.6818577317,5.6769385649
+Fitted table,adaptive,tuned,standard,survival,pp,-7.325047224,-7.7647561197,-6.8853383282
+Fitted table,adaptive,tuned,standard,starvation,pp,6.6347598746,6.2335114338,7.0360083154
+Fitted table,adaptive,tuned,standard,injuries,pp,0.6902873485,0.6152391421,0.765335555
+Fitted table,adaptive,tuned,standard,turns,count,-1.9695763507,-2.0965500896,-1.8426026117
+Fitted table,adaptive,tuned,standard,food,count,-3.1347480236,-3.2860254744,-2.9834705728
+Fitted table,adaptive,tuned,standard,hits,count,3.4783674968,3.2600747677,3.6966602258
+Fitted table,adaptive,tuned,standard,effective,count,1.2821103529,1.2051861054,1.3590346003
+Fitted table,adaptive,tuned,standard,gather,pp,-26.8270779985,-29.099100678,-24.5550553191
+Fitted table,adaptive,tuned,standard,hunt,pp,18.3685527079,16.7757643168,19.9613410991
+Fitted table,adaptive,tuned,standard,shelter,pp,3.5382822998,1.5067236751,5.5698409245
+Fitted table,adaptive,tuned,standard,move,pp,4.9202429917,4.1480051026,5.6924808807
+Fitted table,adaptive,tuned,standard,survivor_effective,count,1.292730083,1.2150481093,1.3704120567
+Fitted table,adaptive,survival,standard,switch_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,adaptive,survival,standard,viable1_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,adaptive,survival,standard,viable2_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,adaptive,survival,standard,viable5_hunger,pp,32.6388888869,32.1193510057,33.158426768
+Fitted table,adaptive,survival,standard,switch_health,pp,-3.3854166671,-3.9657188883,-2.8051144458
+Fitted table,adaptive,survival,standard,viable1_health,pp,-3.9930555565,-4.6746516066,-3.3114595063
+Fitted table,adaptive,survival,standard,viable2_health,pp,-3.73263889,-4.3805608419,-3.0847169381
+Fitted table,adaptive,survival,standard,viable5_health,pp,-3.4288194452,-4.0073018745,-2.8503370159
+Fitted table,adaptive,survival,standard,switch_danger,pp,5.6134259285,4.6871875326,6.5396643245
+Fitted table,adaptive,survival,standard,viable1_danger,pp,4.3692129633,3.5167843448,5.2216415819
+Fitted table,adaptive,survival,standard,viable2_danger,pp,5.5555555579,4.6909922629,6.420118853
+Fitted table,adaptive,survival,standard,viable5_danger,pp,5.6134259285,4.6871875326,6.5396643245
+Fitted table,adaptive,survival,standard,switch,pp,11.6222993825,11.2175904007,12.0270083643
+Fitted table,adaptive,survival,standard,viable1,pp,11.005015431,10.6010196281,11.409011234
+Fitted table,adaptive,survival,standard,viable2,pp,11.4872685187,11.0934741474,11.8810628901
+Fitted table,adaptive,survival,standard,viable5,pp,11.6078317902,11.2012197253,12.0144438551
+Fitted table,adaptive,survival,standard,survival,pp,-8.8299528483,-9.2662884035,-8.3936172931
+Fitted table,adaptive,survival,standard,starvation,pp,8.2469192942,7.846990509,8.6468480793
+Fitted table,adaptive,survival,standard,injuries,pp,0.5830335542,0.4994360315,0.6666310768
+Fitted table,adaptive,survival,standard,turns,count,-2.3813808676,-2.5087235748,-2.2540381603
+Fitted table,adaptive,survival,standard,food,count,-3.9487312764,-4.0937177435,-3.8037448093
+Fitted table,adaptive,survival,standard,hits,count,1.3138550914,1.0902090834,1.5375010994
+Fitted table,adaptive,survival,standard,effective,count,1.734462671,1.6763186636,1.7926066783
+Fitted table,adaptive,survival,standard,gather,pp,-39.5663652217,-41.0971864651,-38.0355439782
+Fitted table,adaptive,survival,standard,hunt,pp,18.5247795348,16.9174679274,20.1320911422
+Fitted table,adaptive,survival,standard,shelter,pp,16.333259395,15.2944591541,17.3720596359
+Fitted table,adaptive,survival,standard,move,pp,4.7083262902,3.9396506532,5.4770019272
+Fitted table,adaptive,survival,standard,survivor_effective,count,1.7412480251,1.6820222221,1.8004738282
+Fitted table,adaptive,injury,standard,switch_hunger,pp,16.5798611142,16.2752550306,16.8844671977
+Fitted table,adaptive,injury,standard,viable1_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,adaptive,injury,standard,viable2_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,adaptive,injury,standard,viable5_hunger,pp,16.6666666696,16.3137101826,17.0196231566
+Fitted table,adaptive,injury,standard,switch_health,pp,18.4461805556,17.5292611528,19.3630999584
+Fitted table,adaptive,injury,standard,viable1_health,pp,19.6180555548,18.5604123471,20.6756987625
+Fitted table,adaptive,injury,standard,viable2_health,pp,18.8368055554,17.8786218659,19.7949892449
+Fitted table,adaptive,injury,standard,viable5_health,pp,18.6631944444,17.7380853469,19.5883035419
+Fitted table,adaptive,injury,standard,switch_danger,pp,-14.4675925917,-15.4825200912,-13.4526650921
+Fitted table,adaptive,injury,standard,viable1_danger,pp,-10.2430555544,-11.0940028287,-9.39210828
+Fitted table,adaptive,injury,standard,viable2_danger,pp,-12.8182870367,-13.7229074035,-11.9136666699
+Fitted table,adaptive,injury,standard,viable5_danger,pp,-14.2939814804,-15.2781836016,-13.3097793592
+Fitted table,adaptive,injury,standard,switch,pp,6.8528163569,6.4439058371,7.2617268766
+Fitted table,adaptive,injury,standard,viable1,pp,8.6805555552,8.2148748805,9.1462362299
+Fitted table,adaptive,injury,standard,viable2,pp,7.5617283954,7.1839534542,7.9395033366
+Fitted table,adaptive,injury,standard,viable5,pp,7.0119598758,6.611309027,7.4126107247
+Fitted table,adaptive,injury,standard,survival,pp,-5.0317852479,-5.4802429168,-4.583327579
+Fitted table,adaptive,injury,standard,starvation,pp,4.426375359,4.0025235063,4.8502272116
+Fitted table,adaptive,injury,standard,injuries,pp,0.6054098888,0.5224597329,0.6883600446
+Fitted table,adaptive,injury,standard,turns,count,-1.2670420545,-1.3975748712,-1.1365092378
+Fitted table,adaptive,injury,standard,food,count,-2.1589146688,-2.3081846211,-2.0096447165
+Fitted table,adaptive,injury,standard,hits,count,3.9847128444,3.7698816085,4.1995440804
+Fitted table,adaptive,injury,standard,effective,count,1.1380837136,1.0759134926,1.2002539347
+Fitted table,adaptive,injury,standard,gather,pp,-21.0765223233,-22.8926978252,-19.2603468215
+Fitted table,adaptive,injury,standard,hunt,pp,18.4876248335,16.8795331732,20.0957164939
+Fitted table,adaptive,injury,standard,shelter,pp,-2.2885723844,-3.7218269369,-0.8553178319
+Fitted table,adaptive,injury,standard,move,pp,4.8774698721,4.1114195219,5.6435202222
+Fitted table,adaptive,injury,standard,survivor_effective,count,1.1516747917,1.0884951933,1.2148543901

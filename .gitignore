@@ -11,6 +11,11 @@
 !/results/lake/followup/
 /results/lake/followup/*
 !/results/lake/followup/*.csv
+!/results/forage/
+/results/forage/*
+!/results/forage/*.csv
+!/results/forage/comparison.md
+!/results/forage/explorer.html
 /models/
 /.runtime/
 /LOCAL.md

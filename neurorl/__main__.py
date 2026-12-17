@@ -38,6 +38,11 @@ def main():
     small.add_argument("--slots", type=int, choices=range(1, 9), default=4)
     commands.add_parser("score-screen", help="summarize the local 30-card exploratory run")
     commands.add_parser("compare", help="summarize both benchmark runs")
+    forage = commands.add_parser("forage", help="compare survival and behavior in a foraging task")
+    forage.add_argument("--report-only", action="store_true", help="verify saved policies and rebuild reports")
+    forage.add_argument("--runtime", type=Path, help="optional llama-server path to regenerate features")
+    forage.add_argument("--models", type=Path, help="GGUF directory for use with --runtime")
+    forage.add_argument("--device", default="Vulkan0")
     bench = commands.add_parser("benchmark", help="compare reward functions on slippery FrozenLake")
     bench.add_argument("--stage", choices=("tabular", "heads", "all"), default="all")
     bench.add_argument("--followup", action="store_true", help="use the fresh seeds and pain controls")
@@ -72,6 +77,27 @@ def main():
             from .comparison import comparison
             comparison(RESULTS / "lake")
             print(f"Report at {RESULTS / 'lake' / 'comparison.md'}")
+        elif args.command == "forage":
+            try:
+                from .forage.report import report
+                from .forage.study import OUTPUT, run
+                from .forage import strength
+            except ModuleNotFoundError as exc:
+                if exc.name != "numpy":
+                    raise
+                parser.error("Install NumPy with python -m pip install -r requirements-rl.txt")
+            if bool(args.models) != bool(args.runtime) or (args.report_only and args.runtime):
+                parser.error("Supply --models and --runtime together for a fresh training run only")
+            if not args.report_only:
+                if args.runtime:
+                    from .forage.encode import extract
+                    extract(args.runtime, args.models, args.device, OUTPUT / "features")
+                    fixed = run(features=OUTPUT / "features")
+                else:
+                    fixed = run()
+                strength.run(fixed)
+            report()
+            print(f"Report at {OUTPUT / 'comparison.md'}")
         elif args.command == "benchmark":
             from .features import cached_kernels, extract
             from .lake import run_benchmark

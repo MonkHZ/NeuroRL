@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NeuroRL · Foraging under pressure</title>
+<style>
+:root{--paper:#f4f3ed;--ink:#172c30;--muted:#506265;--line:#d4dbd6;--green:#006956;--blue:#4a6289}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 36px 45px}
+header,.controls,.key,.legend,.topline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #aab9b3;padding-bottom:13px;margin-bottom:24px}
+.tag{letter-spacing:.12em;text-transform:uppercase;font:bold 12px/1.5 "Segoe UI",sans-serif;color:var(--green)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1}h2{font-size:29px;line-height:1.2}
+p{max-width:84ch;margin:9px 0 0;color:var(--muted)}strong{color:var(--ink)}
+.controls{margin:19px 0 18px;align-items:end}
+label{display:grid;font-size:13px;font-weight:650;gap:5px;flex-grow:1}
+select{height:40px;padding:0 26px 0 10px;font:500 15px "Segoe UI",sans-serif;border:1px solid #a4b5b1;border-radius:6px;background:white;color:var(--ink)}
+select:focus-visible{outline:3px solid #108670}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-top:18px}
+.topline{justify-content:space-between;gap:10px}.key{font-size:14px;font-weight:600}
+.dot{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:6px}
+.base{background:var(--blue)}.adapt{background:var(--green)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:19px 0 10px}
+.measure{padding:12px 0 8px;border-top:1px solid var(--line)}
+.caption,.help,footer{font-size:14px;color:var(--muted)}
+.value{display:block;font-size:clamp(23px,3.4vw,33px);font-weight:600;line-height:1.35;letter-spacing:-.025em}
+small{font-size:14px;color:var(--muted);font-weight:400}
+.breakdown,.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.breakdown{border-top:1px solid var(--line);padding-top:17px;margin-top:13px}
+h3{margin:0 0 12px;font-size:16px;font-weight:650}
+.pair{display:grid;grid-template-columns:67px 1fr 55px 55px;align-items:center;font-size:14px;gap:5px;margin-top:9px}
+.tracks{display:grid;gap:3px}.track{height:7px;background:#eef1ef}.fill{height:100%}
+.num{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.legend{margin:16px 0;font-size:13px}
+.legend span,.move{padding:5px;text-align:center;font-weight:600;border-radius:4px}
+.a0{background:#d8efe0;color:#125238}.a1{background:#ffe2c9;color:#833e0d}
+.a2{background:#e3e6f8;color:#303e81}.a3{background:#f2ecc9;color:#6d5710}
+.grid{display:grid;grid-template-columns:65px repeat(6,minmax(0,1fr));gap:4px;align-items:stretch;font-size:13px}
+.axis{display:flex;justify-content:center;align-items:center;color:#526468;font-size:12px}
+.move{padding:10px 0;letter-spacing:-.015em}
+.title{text-align:center;font-size:13px;color:var(--muted);margin:3px 0 7px}
+footer{margin-top:18px;line-height:1.65}
+@media(max-width:900px){.breakdown,.maps{grid-template-columns:1fr;gap:18px}main{max-width:720px;padding:18px 16px}}
+@media(max-width:580px){section{padding:16px 13px}.summary{grid-template-columns:1fr;gap:4px}.measure{display:grid;grid-template-columns:1fr auto;align-items:center}
+.measure small{grid-column:1/-1}.key{font-size:13px}.grid{grid-template-columns:42px repeat(6,1fr);gap:3px}.axis{font-size:11px}.move{font-size:11px}.full{display:none}
+.pair{grid-template-columns:62px 1fr 48px 48px;gap:4px;font-size:13px}h2{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag">NeuroRL &nbsp; / &nbsp; Foraging study</div><div class="caption">144 states · 4 actions · 60 turns</div></header>
+<h1>Hunger, danger and choice</h1>
+<p>How often does an agent change its behavior when its needs change? Compare adaptive rewards with a simpler rule, then inspect the actions each policy learned.</p>
+<div class="controls">
+<label>Learner<select id="learner"></select></label>
+<label>Compare adaptive with<select id="base"></select></label>
+<label>Evaluation world<select id="world"><option value="standard">Standard</option><option value="drought">Drought</option><option value="danger">Increased danger</option></select></label>
+</div>
+<section>
+<div class="topline"><h2>Across 24 paired seeds</h2><div class="key"><span><i class="dot base"></i><span id="control"></span></span><span><i class="dot adapt"></i>Adaptive</span></div></div>
+<p class="help">Changes below are adaptive minus the comparison reward. Brackets show paired 95% intervals. Rate changes are in percentage points (pp).</p>
+<div id="summary" class="summary" aria-live="polite"></div>
+<div class="breakdown">
+<div><h3>Viable switches when one need changes</h3><div id="switches"></div></div>
+<div><h3>Share of decisions during play</h3><div id="actions"></div></div>
+</div>
+<p class="help">For a switch to count, both actions must be within two points of the best possible 30-turn survival with optimal play afterward. Effective actions range from 1 for one repeated choice to 4 for an even mix.</p>
+</section>
+<section>
+<div class="topline"><h2>Inside one matched pair</h2><div class="tag">Frozen policies</div></div>
+<p>Read across each row as energy rises. Read down as health falls. Change the setting to see whether these agents choose differently. The same policies face all three worlds.</p>
+<div class="controls">
+<label>Training seed<select id="seed"></select></label>
+<label>Location<select id="patch"><option value="0">Grove</option><option value="1">Meadow</option></select></label>
+<label>Local food<select id="food"><option value="0">Scarce</option><option value="1">Plentiful</option></select></label>
+<label>Predator<select id="near"><option value="0">Absent</option><option value="1">Nearby</option></select></label>
+</div>
+<div class="maps" aria-live="polite"><div id="left"></div><div id="right"></div></div>
+<div class="legend"><span class="a0">G · Gather</span><span class="a1">H · Hunt</span><span class="a2">S · Shelter</span><span class="a3">M · Move</span></div>
+<p class="help">An asterisk marks an action outside the local survival tolerance in the evaluation world. The grid shows one deterministic action per state. Decisions can change across training seeds.</p>
+</section>
+<footer>The switching score weights hunger, health and predator proximity equally. It compares energy 1 with 5, health 1 with 3 and predator present with absent. Survival uses the learned policy for the entire episode. The standard Q-learning comparison with tuned fixed weights was the primary test. Other comparisons are exploratory.</footer>
+</main>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("records").textContent);
+const get=id=>document.getElementById(id);
+const fill=(id,options)=>options.forEach(([v,t])=>get(id).add(new Option(t,v)));
+fill("learner",Object.keys(data.learners).map(x=>[x,x]));
+fill("base",Object.entries(data.labels).filter(([v])=>v!=="adaptive"));
+get("base").value="tuned";
+fill("seed",data.seeds.map(x=>[x,x]));
+const actions=["Gather","Hunt","Shelter","Move"];
+const signed=x=>(x>0?"+":"")+x.toFixed(2);
+const percent=x=>(100*x).toFixed(1)+"%";
+function track(x,style){
+  return '<div class="track"><div class="fill '+style+'" style="width:'+100*x+'%"></div></div>';
+}
+function bars(title,x,y){
+  return '<div class="pair"><span>'+title+'</span><div class="tracks">'+track(x,"base")+track(y,"adapt")+
+    '</div><span class="num" style="color:var(--blue)">'+percent(x)+'</span><span class="num" style="color:var(--green)">'+percent(y)+'</span></div>';
+}
+function grid(name,policy,ok){
+  let html='<h3>'+name+'</h3><div class="title">Energy reserve</div><div class="grid"><span></span>';
+  for(let e=1;e<=6;e++) html+='<span class="axis">'+e+'</span>';
+  for(let h=3;h>=1;h--){
+    html+='<span class="axis">HP '+h+'</span>';
+    for(let e=1;e<=6;e++){
+      const i=((((Number(get("patch").value)*6+e-1)*3+h-1)*2+Number(get("food").value))*2+Number(get("near").value));
+      const a=Number(policy[i]), label=actions[a], mark=ok[i][a]?"":"*";
+      html+='<span class="move a'+a+'" title="Health '+h+', energy '+e+', '+label+mark+'">'+label[0]+'<span class="full">'+label.slice(1)+'</span>'+mark+'</span>';
+    }
+  }
+  return html+'</div>';
+}
+function render(){
+  const l=data.learners[get("learner").value],w=get("world").value,b=get("base").value,s=get("seed").value;
+  const x=l.means[b][w], y=l.means.adaptive[w], delta=l.delta[b][w];
+  get("control").textContent=data.labels[b];
+  get("summary").innerHTML=[["viable2","Viable switching"],["survival","60-turn survival"],["effective","Effective actions"]].map(([k,title])=>{
+    const fmt=k==="effective"?v=>v.toFixed(2):percent, [m,lo,hi]=delta[k];
+    return '<div class="measure"><span class="caption">'+title+'</span><span class="value">'+signed(m)+
+      (k==="effective"?"":" pp")+'</span><small>'+fmt(x[k])+' → '+fmt(y[k])+' &nbsp; ['+signed(lo)+', '+signed(hi)+']</small></div>';
+  }).join("");
+  get("switches").innerHTML=[["Hunger","viable2_hunger"],["Health","viable2_health"],["Predator","viable2_danger"],["Overall","viable2"]].map(([title,k])=>bars(title,x[k],y[k])).join("");
+  get("actions").innerHTML=actions.map(t=>bars(t,x[t.toLowerCase()],y[t.toLowerCase()])).join("");
+  get("left").innerHTML=grid(data.labels[b],l.policy[b][s],data.viable[w]);
+  get("right").innerHTML=grid("Adaptive",l.policy.adaptive[s],data.viable[w]);
+}
+document.querySelectorAll("select").forEach(el=>el.addEventListener("change",render));
+render();
+</script>
+</body>
+</html>
