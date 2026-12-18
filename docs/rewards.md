@@ -76,6 +76,21 @@ The alarm-only control drops load from the formula. The constant control replace
 
 The [timing study](../results/timing/) separates the reward used during training from the information available during play. Forcing a memory-trained policy to read zero selects the actions it learned for calm states. It still sees current danger and physical needs. This intervention improved survival on fresh seeds, while shuffling the signal made it worse.
 
+## Faster recovery and the four new signals
+
+Faster recovery changes the load update, leaving the other reward terms alone. Whenever the turn ends without injury or a nearby predator, the new load is zero. An injury still takes precedence. In a separate follow-up, the agent can read its calm action values in a food-rich patch when energy is at most four and health is at least two. It retains current danger information. Its actual stress history continues to update.
+
+In the [emotion experiment](recovery.md), each agent learns with fast recovery plus one extra term. These hand-set terms are separate hypotheses.
+
+| Signal | Learning feedback | Why the effect might help or hurt |
+| --- | --- | --- |
+| Relief | +0.06 if a nearby predator leaves and the agent survives unharmed | Encourages escape but may make repeated danger profitable |
+| Frustration | −0.045 for repeating a feeding action immediately after it failed | Encourages alternatives but a good food source can fail by chance |
+| Curiosity | +0.08 × room on the first move from quiet that reaches the other patch alive and unhurt. Any first crossing uses up the opportunity | Encourages early exploration but consumes one energy |
+| Liking | +0.04 × (6 − E)/5 × min(F, 2)/2 for a surviving transition | Makes small meals more rewarding when hungry. A larger meal earns no extra liking beyond two units |
+
+The agent receives no emotion labels. Frustration tracks the last failed action. Curiosity needs one flag for whether a move already occurred. Relief and liking depend on the current transition. The [results](../results/recovery/) show how the agents responded.
+
 ## What is learned?
 
 1. **The simulator supplies facts.** It observes energy, health, patch, food availability and danger. The new experiment also tracks load. We chose the scales, formulas, sensitivities and update rules.

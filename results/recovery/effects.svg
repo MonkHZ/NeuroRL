@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 400" role="img" aria-labelledby="title desc">
+<title id="title">Effects of the four added signals on survival and diversity</title>
+<desc id="desc">Each column has its own scale in percentage points. Dots are mean changes and lines show paired 95% intervals.</desc>
+<rect width="1080" height="400" rx="12" fill="#f7f9f6"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#163739">
+<text x="25" y="40" fill="#163739" font-size="26" text-anchor="start" font-weight="700">How each signal changed behavior</text>
+<text x="25" y="69" fill="#163739" font-size="17" text-anchor="start" font-weight="400">Change from fast recovery trained without added signals, in percentage points</text>
+<text x="25" y="181" fill="#163739" font-size="18" text-anchor="start" font-weight="600">Relief</text>
+<text x="25" y="230" fill="#163739" font-size="18" text-anchor="start" font-weight="600">Frustration</text>
+<text x="25" y="279" fill="#163739" font-size="18" text-anchor="start" font-weight="600">Curiosity</text>
+<text x="25" y="328" fill="#163739" font-size="18" text-anchor="start" font-weight="600">Liking</text>
+<text x="285" y="107" fill="#163739" font-size="18" text-anchor="middle" font-weight="600">Survival</text>
+<text x="164" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">-2.5</text>
+<line x1="164.00" y1="147" x2="164.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<text x="265" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">0</text>
+<line x1="265.00" y1="147" x2="265.00" y2="346" stroke="#98aca6" stroke-width="1" stroke-linecap="round"/>
+<text x="366" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">+2.5</text>
+<line x1="366.00" y1="147" x2="366.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<line x1="196.37" y1="175" x2="224.48" y2="175" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="210.30" cy="175" r="5.5" fill="#9b4025"/>
+<text x="434" y="180" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-1.35</text>
+<line x1="187.71" y1="224" x2="209.02" y2="224" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="198.91" cy="224" r="5.5" fill="#9b4025"/>
+<text x="434" y="229" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-1.64</text>
+<line x1="240.43" y1="273" x2="244.38" y2="273" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="242.43" cy="273" r="5.5" fill="#9b4025"/>
+<text x="434" y="278" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-0.56</text>
+<line x1="220.30" y1="322" x2="261.84" y2="322" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="241.69" cy="322" r="5.5" fill="#9b4025"/>
+<text x="434" y="327" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-0.58</text>
+<text x="590" y="107" fill="#163739" font-size="18" text-anchor="middle" font-weight="600">Different patterns</text>
+<text x="469" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">-9</text>
+<line x1="469.00" y1="147" x2="469.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<text x="570" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">0</text>
+<line x1="570.00" y1="147" x2="570.00" y2="346" stroke="#98aca6" stroke-width="1" stroke-linecap="round"/>
+<text x="671" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">+9</text>
+<line x1="671.00" y1="147" x2="671.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<line x1="503.06" y1="175" x2="599.74" y2="175" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="552.74" cy="175" r="5.5" fill="#9b4025"/>
+<text x="739" y="180" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-1.54</text>
+<line x1="625.68" y1="224" x2="663.39" y2="224" stroke="#006851" stroke-width="3" stroke-linecap="round"/>
+<circle cx="644.46" cy="224" r="5.5" fill="#006851"/>
+<text x="739" y="229" fill="#006851" font-size="16" text-anchor="end" font-weight="600">+6.64</text>
+<line x1="615.47" y1="273" x2="629.41" y2="273" stroke="#006851" stroke-width="3" stroke-linecap="round"/>
+<circle cx="622.39" cy="273" r="5.5" fill="#006851"/>
+<text x="739" y="278" fill="#006851" font-size="16" text-anchor="end" font-weight="600">+4.67</text>
+<line x1="511.96" y1="322" x2="540.23" y2="322" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="526.53" cy="322" r="5.5" fill="#9b4025"/>
+<text x="739" y="327" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-3.87</text>
+<text x="895" y="107" fill="#163739" font-size="18" text-anchor="middle" font-weight="600">Distinct and persistent</text>
+<text x="774" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">-2</text>
+<line x1="774.00" y1="147" x2="774.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<text x="875" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">0</text>
+<line x1="875.00" y1="147" x2="875.00" y2="346" stroke="#98aca6" stroke-width="1" stroke-linecap="round"/>
+<text x="976" y="135" fill="#163739" font-size="14" text-anchor="middle" font-weight="400">+2</text>
+<line x1="976.00" y1="147" x2="976.00" y2="346" stroke="#dae2de" stroke-width="1" stroke-linecap="round"/>
+<line x1="844.27" y1="175" x2="894.33" y2="175" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="869.91" cy="175" r="5.5" fill="#9b4025"/>
+<text x="1044" y="180" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-0.10</text>
+<line x1="830.32" y1="224" x2="850.59" y2="224" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="840.35" cy="224" r="5.5" fill="#9b4025"/>
+<text x="1044" y="229" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-0.69</text>
+<line x1="865.41" y1="273" x2="874.27" y2="273" stroke="#9b4025" stroke-width="3" stroke-linecap="round"/>
+<circle cx="870.00" cy="273" r="5.5" fill="#9b4025"/>
+<text x="1044" y="278" fill="#9b4025" font-size="16" text-anchor="end" font-weight="600">-0.10</text>
+<line x1="917.97" y1="322" x2="954.79" y2="322" stroke="#006851" stroke-width="3" stroke-linecap="round"/>
+<circle cx="935.76" cy="322" r="5.5" fill="#006851"/>
+<text x="1044" y="327" fill="#006851" font-size="16" text-anchor="end" font-weight="600">+1.20</text>
+<text x="25" y="378" fill="#465e5b" font-size="16" text-anchor="start" font-weight="400">Dots show paired means. Lines show 95% bootstrap intervals across 96 seeds. Column scales differ.</text>
+</g></svg>

@@ -1,6 +1,6 @@
 # From events to emotion-like behavior
 
-[Project home](../README.md) · [Reward equations](rewards.md) · [Current results](../results/strategies/) · [Next steps](roadmap.md)
+[Project home](../README.md) · [Reward equations](rewards.md) · [Current results](../results/recovery/) · [Next steps](roadmap.md)
 
 NeuroRL asks which internal signals help an agent decide what matters now, what to remember, and what to do next. **A neuroscience name is a design analogy.** We measure simulated decisions. We have no measurements of human feelings or chemical concentrations. Cortisol is a steroid hormone. Oxytocin and endorphins are peptides. The project uses “signals” to cover these and neurotransmitter-inspired variables.
 
@@ -21,7 +21,7 @@ The labels fear, frustration, curiosity or relief describe combinations of signa
 | Relief | A threat falls after an escape | Relax caution and briefly increase liking | Compare the first safe turns after escape with an always-safe visit |
 | Affiliation | Consistent warmth or approval from a caregiver | Give demonstrations and social feedback more weight | Hold the task fixed, vary the caregiver and test imitation on new examples |
 
-Only the first two have direct action experiments in the current foraging study. The other rows are hypotheses. For instance, the reference formulas make frustration change stress and patience. Whether that helps the agent abandon a bad route is an empirical question.
+The [latest foraging study](../results/recovery/) tests simplified versions of frustration, curiosity, relief and liking alongside alarm and stress. Its [implementation rules](recovery.md) make narrower predictions than the table above. Frustration, for example, penalizes repeating an immediately unsuccessful feeding action. It does not yet predict goal progress or run the full patience dynamics. Affiliation still awaits a social environment.
 
 ## The six proposed levels
 

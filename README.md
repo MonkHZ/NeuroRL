@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Results](results/strategies/) · [Next steps](docs/roadmap.md)
+[How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/recovery/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -20,36 +20,43 @@ In this [worked example](docs/rewards.md), the agent gains two food units withou
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The current agents learn action values. The internal rules are hand-designed.
 
-## What we found
+## When stress costs a meal
 
-### Adaptive rewards varied food choices more than fixed weights did
+**The agent often passed up food with energy to spare.** A skipped attempt means it chose shelter or movement where its own decision with recent stress set to zero would have been to gather or hunt. Just one situation accounted for **51.6% of all skips**. Food was plentiful, the agent had full health and four of six energy units, and a predator was nearby.
 
-We trained 640 Q-learning agents and compared successful 60-turn episodes of the same agent from identical starts. We matched the survival rates of the two reward groups before comparing behavior.
+We tested what happens if stress clears after a turn ending in quiet without injury. We held each learned policy fixed and changed only its recovery rule.
 
-| Measure | Tuned fixed | Adaptive |
+| 96 fresh training seeds | Ordinary recovery | Faster recovery |
 | --- | ---: | ---: |
-| Survival after matching | 85.58% | 85.56% |
-| Two successes use different food or safety patterns | 50.58% | **55.11%** |
-| Both keep their distinct patterns through both halves | **6.74%** | 5.22% |
+| Episodes with at least one skipped food attempt | 56.33% | **49.52%** |
+| Survival through 60 turns | 87.80% | **87.98%** |
+| Successful pairs using different patterns | 50.28% | 50.40% |
+| Pairs keeping distinct patterns in both halves | 5.62% | 5.64% |
 
-Adaptive rewards increased variety by **4.53 percentage points** (95% interval +1.53 to +7.30), largely through different mixes of gathering and hunting. Fixed rewards produced more pairs of distinct, persistent strategies. Adaptive rewards had no clear advantage over rewarding survival alone. Before matching, adaptive agents also survived less often than tuned fixed agents, 82.99% versus 87.59%.
+The survival gain was small, **+0.18 percentage points**, and both diversity measures stayed within the planned tolerances. In a second set of 96 seeds, the agent gained another **0.59 points** over fast recovery alone when it could set aside past stress for a good feeding opportunity while still responding to the predator. A simple survival-only reward remains the strongest survival benchmark.
 
-### Stress mattered differently during training and play
+### What happens with other emotions?
 
-In a separate experiment we gave agents a short memory of injury and danger. In a quiet grove with food available, 18 of 32 agents gathered at zero stress load. With the same energy and health after recent adversity, all 32 sheltered. Across actual play, recent stress changed 2.06% of decisions relative to reading zero load at the same state.
+We added each signal separately. Frustration discouraged retrying a failed meal. Curiosity encouraged visiting the other patch earlier. Liking made strategies more persistent. Rewarding relief led to more time near predators. At these strengths, all four reduced survival.
 
-A [follow-up on 64 fresh seeds](results/timing/) separated training from acting. Agents trained with memory survived **89.10%** of episodes when shown zero recent stress, **87.95%** when shown their own stress history and **87.11%** when shown shuffled stress levels. Agents trained with immediate alarm alone survived **88.05%**. All still saw present danger. Reading recent stress reduced injury deaths slightly but increased starvation.
+![Effects of the four signals compared with fast recovery trained without each added signal](results/recovery/effects.svg)
 
-[Strategy results and uncertainty](results/strategies/) · [Stress timing results](results/timing/) · [Earlier studies and interactive explorer](docs/earlier-studies.md)
+[Full results and uncertainty](results/recovery/) · [How we tested skipped meals](docs/recovery.md) · [When to ignore past stress](docs/meal-window.md)
+
+## Earlier findings
+
+- [Different ways to survive](results/strategies/) — When survival rates were matched, adaptive Q-learning varied its successful patterns more than tuned fixed rewards did. Fewer of those patterns persisted. Survival alone remained a strong control.
+- [When stress helps](results/timing/) — Agents trained with memory survived more often when they could ignore recent stress during play. Reading their own stress history still beat receiving randomly reassigned stress levels.
+- [Earlier studies](docs/earlier-studies.md) — FrozenLake, the interactive foraging explorer, three frozen language models and the original appraisal pilot.
 
 ## Next steps
 
-1. Identify which feeding decisions lead to extra starvation and test faster recovery from stress.
-2. Vary actual escape options and test whether agents recover faster when they can control danger.
-3. Test persistent strategies on new maps with comparable survival and a survival-only baseline.
-4. Validate learned event ratings before adding more signals or starting the developmental Minecraft learner.
+1. Vary escape options to separate the effects of health and actual control over danger.
+2. Test whether agents learn when to resume feeding on unfamiliar maps.
+3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
+4. Validate learned event ratings before starting the developmental Minecraft learner.
 
-The [roadmap](docs/roadmap.md) lists the controls, outcomes and decisions for each step.
+The [roadmap](docs/roadmap.md) lists the controls and decisions for each step.
 
 ## Run the latest experiment
 
@@ -58,8 +65,7 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl strategies --replay
-python -B -m neurorl timing --replay
+python -B -m neurorl recovery --replay
 ```
 
-Omit `--replay` on either command to repeat its training runs and replace its CSVs. See [earlier experiments](docs/earlier-studies.md) for FrozenLake, the three frozen language models, the original foraging study and the appraisal pilot.
+Omit `--replay` to repeat training and replace the result files. The command runs the missed-meal analysis, recovery comparison, four emotion tests and feeding-opportunity follow-up.

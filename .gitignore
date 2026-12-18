@@ -28,6 +28,7 @@
 /results/recovery/*
 !/results/recovery/*.csv
 !/results/recovery/README.md
+!/results/recovery/effects.svg
 !/results/recovery/window/
 /results/recovery/window/*
 !/results/recovery/window/*.csv

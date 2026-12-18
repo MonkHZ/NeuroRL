@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/strategies/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/recovery/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The next priority is to find out why the agent missed meals after recent danger. Detailed plans and decision criteria will be recorded before new training runs.
+The next priority is to see whether an agent can learn when it is safe to feed from the escape options it has. The current rule was designed in a two-patch world. We will record the next test plan and decision criteria before training.
 
 ## Completed
 
@@ -11,17 +11,11 @@ The next priority is to find out why the agent missed meals after recent danger.
 - [x] [Match survival before comparing successful paths](../results/strategies/). Overall strategy categories varied more than under fixed weights. Persistence and survival-only comparisons qualified that result.
 - [x] [Separate alarm, recent stress, recovery and urgency](strategies.md). History changed decisions. Allowing the trained agent to read that history during play did not consistently help.
 - [x] [Separate stress during training from reading stress during play](../results/timing/). A fresh 64-seed run confirmed the cost of reading the memory. The agent trained with memory and shown zero load outperformed alarm alone. We also tested shuffled timing and calibrated a constant penalty against average exposure.
+- [x] [Trace missed food opportunities](../results/recovery/). A single forced attempt at the first skip improved survival by 0.51 percentage points in the earlier 64 policies.
+- [x] [Test faster recovery and four additional signals](recovery.md). Faster recovery improved survival without a meaningful loss of diversity on 96 fresh seeds. None of the individual emotion bonuses improved survival.
+- [x] [Keep immediate alarm while ignoring past stress during good feeding opportunities](meal-window.md). A further 96 seeds supported a selective readout rule. It remains a hand-designed intervention.
 
-## 1. Locate missed meals and test recovery
-
-**Why first?** Reading real load at decision time cut survival by 1.15 percentage points versus reading zero after the same training. The difference was larger during drought. Average delay after danger and shelter use at full health do not explain the loss.
-
-- [ ] Hold action values fixed and trace matched episodes until the first choice changed by load. Group those choices by energy, health, scarcity, available food and predator proximity.
-- [ ] Force the alternative action once, then restore the policy. Compare future starvation, injury and survival. This will separate a harmful choice from a state that was already dangerous.
-- [ ] Compare fast recovery after reaching safety, a training-only memory and a shorter penalty when food is scarce. Include the calibrated constant, alarm-only and survival-only controls.
-- [ ] Check whether gains survive new seeds and unseen layouts. Report successful strategy variation and persistence alongside survival.
-
-## 2. Can the agent learn when danger is controllable?
+## 1. Can the agent learn when danger is controllable?
 
 **Why?** Health currently stands in for control. An uninjured agent can still be trapped.
 
@@ -30,7 +24,7 @@ The next priority is to find out why the agent missed meals after recent danger.
 - [ ] Measure escape latency, delay before returning to food, injury and starvation after the threat passes. Change the escape rule on held-out trials to test updating.
 - [ ] Retain a control-dependent response only if the agent changes behavior in the right setting and recovers when danger is genuinely over.
 
-## 3. Look for strategies that last
+## 2. Look for strategies that last
 
 **Why?** A lucky food draw can make two paths look different. Current categories also depend on where we put the cutoffs.
 
@@ -39,11 +33,18 @@ The next priority is to find out why the agent missed meals after recent danger.
 - [ ] Replay identical environmental events where possible. Record routes, repeatability after a disruption, food sources and survival. Separate different strategies learned by different seeds from flexibility of one policy.
 - [ ] Require a repeatable advantage over survival alone and tuned fixed weights on unseen maps, including continuous measures that do not use category boundaries. Keep the survival cost visible.
 
+## 3. Separate useful signals from reward shortcuts
+
+- [ ] Compare the relief bonus against an unshaped agent and a one-time reward for reaching safety. Log whether agents repeatedly bring predators close enough to earn another bonus.
+- [ ] Test milder frustration and curiosity terms on separate validation seeds. Measure failed retries, early moves, starvation and persistent strategy variation. Check whether any improvement survives different category boundaries.
+- [ ] Compare liking tied to food with equally sized bonuses for restoring energy. Separate nutrition, reward magnitude and novelty.
+- [ ] Keep survival alone, trained memory with zero readout, fast recovery and the food-opportunity rule as controls. Compare control policies with similar survival before making claims about diversity.
+
 ## 4. Learn the appraisals and test the remaining signals
 
 - [ ] Run the [300-event agreement protocol](protocol.md). Check agreement, paraphrase stability and monotonicity. Only teaching reached the proposed threshold in the [small screen](screen.md).
 - [ ] Train a supervised appraisal model only for defensible dimensions. Reserve unseen events and inspect the highest predicted rewards for mistakes.
-- [ ] Compare a single learned value with separate values for drive, liking, approval, threat, pain, curiosity and sustained stress. Add patience, attention, bond and liking individually with their [predicted effects](signals.md).
+- [ ] Compare a single learned value with separate values for drive, liking, approval, threat, pain, curiosity and sustained stress. Add patience, attention, bond and the full time-dependent liking signal individually with their [predicted effects](signals.md).
 - [ ] Check for self-created danger, unnecessary shelter, repeated approval seeking and shortcuts that restore needs without doing the task.
 
 ## When to start Minecraft

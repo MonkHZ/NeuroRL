@@ -106,7 +106,7 @@ def main():
             print(f"Report at {OUTPUT / 'comparison.md'}")
         elif args.command == "recovery":
             try:
-                from .forage import meals, recovery, window
+                from .forage import figure, meals, recovery, window
             except ModuleNotFoundError as exc:
                 if exc.name != "numpy":
                     raise
@@ -119,6 +119,7 @@ def main():
             recovery.evaluate_all(policies)
             recovery.diversity(policies)
             _, contrasts = recovery.summarize()
+            figure.emotion_effects(contrasts, recovery.OUTPUT)
             print(f"Survival and diversity criteria met? {recovery.passes(contrasts)}")
             window.evaluate()
             print(f"Saved results in {recovery.OUTPUT}")
