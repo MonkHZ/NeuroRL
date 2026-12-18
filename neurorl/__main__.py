@@ -47,6 +47,8 @@ def main():
     strategies.add_argument("--replay", action="store_true", help="rescore saved policies without training")
     timing = commands.add_parser("timing", help="separate the effects of training and acting with stress")
     timing.add_argument("--replay", action="store_true", help="use the recorded calibration and fitted policies")
+    recovery = commands.add_parser("recovery", help="trace missed meals and test recovery and emotions")
+    recovery.add_argument("--replay", action="store_true", help="use frozen policies and regenerate the scores")
     bench = commands.add_parser("benchmark", help="compare reward functions on slippery FrozenLake")
     bench.add_argument("--stage", choices=("tabular", "heads", "all"), default="all")
     bench.add_argument("--followup", action="store_true", help="use the fresh seeds and pain controls")
@@ -102,6 +104,24 @@ def main():
                 strength.run(fixed)
             report()
             print(f"Report at {OUTPUT / 'comparison.md'}")
+        elif args.command == "recovery":
+            try:
+                from .forage import meals, recovery, window
+            except ModuleNotFoundError as exc:
+                if exc.name != "numpy":
+                    raise
+                parser.error("Install NumPy with python -m pip install -r requirements-rl.txt")
+            meals.intervals(meals.run())
+            if not args.replay:
+                recovery.train()
+                window.train()
+            policies = recovery.load()
+            recovery.evaluate_all(policies)
+            recovery.diversity(policies)
+            _, contrasts = recovery.summarize()
+            print(f"Survival and diversity criteria met? {recovery.passes(contrasts)}")
+            window.evaluate()
+            print(f"Saved results in {recovery.OUTPUT}")
         elif args.command == "timing":
             try:
                 from .forage import timing
