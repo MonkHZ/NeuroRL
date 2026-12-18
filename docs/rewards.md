@@ -74,6 +74,8 @@ For example, a hit can raise load from zero to two. Two quiet turns reduce it to
 
 The alarm-only control drops load from the formula. The constant control replaces load/3 by 0.5. The ungated variant sets room to one. The original control has no extra cost. All use the same four-level state and the same dataset. This isolates reward differences from the extra state capacity. The four-level implementation is a simplified experimental model with simulated turns. The [six-signal prototype](signals.md) has a different time model.
 
+The [timing study](../results/timing/) separates the reward used during training from the information available during play. Forcing a memory-trained policy to read zero selects the actions it learned for calm states. It still sees current danger and physical needs. This intervention improved survival on fresh seeds, while shuffling the signal made it worse.
+
 ## What is learned?
 
 1. **The simulator supplies facts.** It observes energy, health, patch, food availability and danger. The new experiment also tracks load. We chose the scales, formulas, sensitivities and update rules.

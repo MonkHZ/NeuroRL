@@ -34,17 +34,17 @@ We trained 640 Q-learning agents and compared successful 60-turn episodes of the
 
 Adaptive rewards increased variety by **4.53 percentage points** (95% interval +1.53 to +7.30), largely through different mixes of gathering and hunting. Fixed rewards produced more pairs of distinct, persistent strategies. Adaptive rewards had no clear advantage over rewarding survival alone. Before matching, adaptive agents also survived less often than tuned fixed agents, 82.99% versus 87.59%.
 
-### Stress changed timing more than survival
+### Stress mattered differently during training and play
 
 In a separate experiment we gave agents a short memory of injury and danger. In a quiet grove with food available, 18 of 32 agents gathered at zero stress load. With the same energy and health after recent adversity, all 32 sheltered. Across actual play, recent stress changed 2.06% of decisions relative to reading zero load at the same state.
 
-Survival was **87.75% with alarm and memory** and **87.72% with alarm alone**. A constant caution penalty scored 83.00%. The memory effect depends on when the agent can afford to wait. Its overall benefit remains uncertain.
+A [follow-up on 64 fresh seeds](results/timing/) separated training from acting. Agents trained with memory survived **89.10%** of episodes when shown zero recent stress, **87.95%** when shown their own stress history and **87.11%** when shown shuffled stress levels. Agents trained with immediate alarm alone survived **88.05%**. All still saw present danger. Reading recent stress reduced injury deaths slightly but increased starvation.
 
-[Full results, uncertainty and limitations](results/strategies/) · [Test plan](docs/strategies.md) · [Earlier studies and interactive explorer](docs/earlier-studies.md)
+[Strategy results and uncertainty](results/strategies/) · [Stress timing results](results/timing/) · [Earlier studies and interactive explorer](docs/earlier-studies.md)
 
 ## Next steps
 
-1. Separate the effects of **learning under stress** from those of **remembering stress during play**.
+1. Identify which feeding decisions lead to extra starvation and test faster recovery from stress.
 2. Vary actual escape options and test whether agents recover faster when they can control danger.
 3. Test persistent strategies on new maps with comparable survival and a survival-only baseline.
 4. Validate learned event ratings before adding more signals or starting the developmental Minecraft learner.
@@ -59,6 +59,7 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
 python -B -m neurorl strategies --replay
+python -B -m neurorl timing --replay
 ```
 
-Omit `--replay` to retrain both studies and replace their CSVs. See [earlier experiments](docs/earlier-studies.md) for FrozenLake, the three frozen language models, the original foraging study and the appraisal pilot.
+Omit `--replay` on either command to repeat its training runs and replace its CSVs. See [earlier experiments](docs/earlier-studies.md) for FrozenLake, the three frozen language models, the original foraging study and the appraisal pilot.

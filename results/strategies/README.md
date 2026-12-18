@@ -68,7 +68,7 @@ We applied the strategy measures to the fitted agents and also forced the traine
 | Alarm and memory | 87.75% | 50.94% | 5.35% |
 | Memory trained, zero at evaluation | 88.87% | 51.07% | 5.61% |
 
-At almost equal mean survival, memory versus alarm increased the strict persistence score by 0.63 points [+0.32, +0.98] and reduced the overall score by 2.49 points [−4.36, −0.67]. Alternative thresholds reversed the latter result. Forcing memory to zero improved survival by 1.12 points and slightly increased persistence. The training comparison alone therefore cannot attribute an advantage to reading stress at decision time. These exploratory results need fresh tests.
+At almost equal mean survival, memory versus alarm increased the strict persistence score by 0.63 points [+0.32, +0.98] and reduced the overall score by 2.49 points [−4.36, −0.67]. Alternative thresholds reversed the latter result. Forcing memory to zero improved survival by 1.12 points and slightly increased persistence. The training comparison alone therefore cannot attribute an advantage to reading stress at decision time. A [64-seed follow-up](../timing/) has since replicated the survival cost and checked the effect of shuffled stress levels.
 
 ## Reproduce and inspect
 

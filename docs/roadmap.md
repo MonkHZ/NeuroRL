@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Latest evidence](../results/strategies/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The next priority is to find out whether stress helps the agent learn, helps it choose during play, or makes it too cautious. This page lists proposed experiments. Detailed plans and decision criteria will be recorded before new training runs.
+The next priority is to find out why the agent missed meals after recent danger. Detailed plans and decision criteria will be recorded before new training runs.
 
 ## Completed
 
@@ -10,15 +10,16 @@ The next priority is to find out whether stress helps the agent learn, helps it 
 - [x] [Introduce hunger, health and predators](../results/forage/comparison.md). Adaptive Q-learning used a wider range of actions but lost survival. The three frozen model heads showed no clear switching advantage over tuned fixed weights.
 - [x] [Match survival before comparing successful paths](../results/strategies/). Overall strategy categories varied more than under fixed weights. Persistence and survival-only comparisons qualified that result.
 - [x] [Separate alarm, recent stress, recovery and urgency](strategies.md). History changed decisions. Allowing the trained agent to read that history during play did not consistently help.
+- [x] [Separate stress during training from reading stress during play](../results/timing/). A fresh 64-seed run confirmed the cost of reading the memory. The agent trained with memory and shown zero load outperformed alarm alone. We also tested shuffled timing and calibrated a constant penalty against average exposure.
 
-## 1. Separate learning from expression
+## 1. Locate missed meals and test recovery
 
-**Why first?** When we forced a trained memory policy to read zero load during evaluation, survival rose from 87.75% to 88.87%. This follow-up was exploratory. It suggests the training experience may matter more than the signal used at decision time.
+**Why first?** Reading real load at decision time cut survival by 1.15 percentage points versus reading zero after the same training. The difference was larger during drought. Average delay after danger and shelter use at full health do not explain the loss.
 
-- [ ] Train fresh agents with and without the memory cost on identical samples. Evaluate each with true load, zero load and a control that scrambles the timing of load while preserving its distribution.
-- [ ] Compare with an alarm-only policy and a constant penalty matched to the **average penalty actually paid** on validation data. The first constant control matched only the uniform grid of possible loads.
-- [ ] Measure survival, injury deaths, starvation, unnecessary sheltering and time to resume feeding. Record how often load changes the action at a state actually visited.
-- [ ] Keep memory at evaluation only if its benefit survives those controls. If training alone helps, test a declining stress cost that vanishes at evaluation.
+- [ ] Hold action values fixed and trace matched episodes until the first choice changed by load. Group those choices by energy, health, scarcity, available food and predator proximity.
+- [ ] Force the alternative action once, then restore the policy. Compare future starvation, injury and survival. This will separate a harmful choice from a state that was already dangerous.
+- [ ] Compare fast recovery after reaching safety, a training-only memory and a shorter penalty when food is scarce. Include the calibrated constant, alarm-only and survival-only controls.
+- [ ] Check whether gains survive new seeds and unseen layouts. Report successful strategy variation and persistence alongside survival.
 
 ## 2. Can the agent learn when danger is controllable?
 

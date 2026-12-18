@@ -45,6 +45,8 @@ def main():
     forage.add_argument("--device", default="Vulkan0")
     strategies = commands.add_parser("strategies", help="compare successful strategies and stress memory")
     strategies.add_argument("--replay", action="store_true", help="rescore saved policies without training")
+    timing = commands.add_parser("timing", help="separate the effects of training and acting with stress")
+    timing.add_argument("--replay", action="store_true", help="use the recorded calibration and fitted policies")
     bench = commands.add_parser("benchmark", help="compare reward functions on slippery FrozenLake")
     bench.add_argument("--stage", choices=("tabular", "heads", "all"), default="all")
     bench.add_argument("--followup", action="store_true", help="use the fresh seeds and pain controls")
@@ -100,6 +102,21 @@ def main():
                 strength.run(fixed)
             report()
             print(f"Report at {OUTPUT / 'comparison.md'}")
+        elif args.command == "timing":
+            try:
+                from .forage import timing
+            except ModuleNotFoundError as exc:
+                if exc.name != "numpy":
+                    raise
+                parser.error("Install NumPy with python -m pip install -r requirements-rl.txt")
+            if not args.replay:
+                timing.train()
+            _, comparisons = timing.summarize(timing.evaluate())
+            timing.strategies()
+            for r in comparisons:
+                if r["metric"] == "survival" and r["world"] == "standard":
+                    print(f"{r['policy']} vs {r['baseline']}  {100*r['difference']:+.2f} pp")
+            print(f"Saved results in {timing.OUTPUT}")
         elif args.command == "strategies":
             try:
                 from .forage import strategies, stress

@@ -20,6 +20,10 @@
 /results/strategies/*
 !/results/strategies/*.csv
 !/results/strategies/README.md
+!/results/timing/
+/results/timing/*
+!/results/timing/*.csv
+!/results/timing/README.md
 /models/
 /.runtime/
 /LOCAL.md
