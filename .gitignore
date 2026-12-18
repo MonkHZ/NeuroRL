@@ -16,6 +16,10 @@
 !/results/forage/*.csv
 !/results/forage/comparison.md
 !/results/forage/explorer.html
+!/results/strategies/
+/results/strategies/*
+!/results/strategies/*.csv
+!/results/strategies/README.md
 /models/
 /.runtime/
 /LOCAL.md

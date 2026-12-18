@@ -43,6 +43,8 @@ def main():
     forage.add_argument("--runtime", type=Path, help="optional llama-server path to regenerate features")
     forage.add_argument("--models", type=Path, help="GGUF directory for use with --runtime")
     forage.add_argument("--device", default="Vulkan0")
+    strategies = commands.add_parser("strategies", help="compare successful strategies and stress memory")
+    strategies.add_argument("--replay", action="store_true", help="rescore saved policies without training")
     bench = commands.add_parser("benchmark", help="compare reward functions on slippery FrozenLake")
     bench.add_argument("--stage", choices=("tabular", "heads", "all"), default="all")
     bench.add_argument("--followup", action="store_true", help="use the fresh seeds and pain controls")
@@ -98,6 +100,24 @@ def main():
                 strength.run(fixed)
             report()
             print(f"Report at {OUTPUT / 'comparison.md'}")
+        elif args.command == "strategies":
+            try:
+                from .forage import strategies, stress
+            except ModuleNotFoundError as exc:
+                if exc.name != "numpy":
+                    raise
+                parser.error("Install NumPy with python -m pip install -r requirements-rl.txt")
+            if not args.replay:
+                strategies.train()
+                stress.train()
+            strategies.score()
+            _, matched = strategies.summarize()
+            stress.summarize(stress.evaluate())
+            stress.followup_contrasts(stress.followup())
+            for r in matched:
+                if r["metric"] in ("survival", "diversity", "stable") and r["width_pp"] == .5:
+                    print(f"Adaptive vs {r['control']}  {r['metric']}  {100*r['difference']:+.2f} pp")
+            print(f"Saved results in {strategies.FOLDER}")
         elif args.command == "benchmark":
             from .features import cached_kernels, extract
             from .lake import run_benchmark

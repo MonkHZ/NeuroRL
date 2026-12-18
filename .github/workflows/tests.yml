@@ -53,3 +53,9 @@ jobs:
         run: |
           python -B -m neurorl forage --report-only
           git diff --exit-code -- results/forage
+      - name: Replay strategy and stress memory tests
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -B -m neurorl strategies --replay
+          git diff --exit-code -- results/strategies
