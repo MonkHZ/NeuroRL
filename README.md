@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/recovery/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/recovery/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 

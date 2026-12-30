@@ -1,0 +1,180 @@
+# NeuroRL progress report
+
+[Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
+
+This report covers the experiments through [64f28d2](https://github.com/MonkHZ/NeuroRL/commit/64f28d25b629277933b2fc3097b29775bfac75db). The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+
+| Question | Best evidence so far |
+| --- | --- |
+| Does the adaptive reward improve survival? | A simple survival objective remains the strongest benchmark in the latest comparison. |
+| At similar survival, does the same agent succeed in more varied ways? | Yes against fixed weights, mostly through different food choices. The comparison with survival alone is inconclusive. |
+| Do the different strategies last? | Fewer successful pairs kept distinct patterns across both halves under adaptive rewards than under tuned fixed weights. |
+| Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
+| Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
+
+## 1. What the agent learns
+
+In the foraging experiments, reinforcement learning estimates the future value of gathering, hunting, sheltering and moving. The designer specifies how the outcomes of a turn combine into one reward. The agent learns which action to take. **It receives no reward for diversity.**
+
+Food matters more when energy is low. Injury and healing matter more when health is low. Exposure to a predator costs more under stress, especially when the agent can afford to wait. Consider a gather that yields two food units without injury near a predator, at health two.
+
+| Reward for the same outcome | Hungry, energy 2 | Well fed, energy 5 |
+| --- | ---: | ---: |
+| Balanced fixed weights | +0.131 | +0.131 |
+| Adaptive weights | +0.160 | +0.100 |
+| Adaptive with alarm and maximum recent stress | +0.115 | +0.010 |
+
+The [worked example](rewards.md) shows the arithmetic. The [reference implementation](../neurorl/chemistry.py) also describes a broader design with separate contributions from bodily needs, liking, social feedback, threat, pain, curiosity and prolonged stress.
+
+### Why these six signals?
+
+Each tests a different job that might help the learner. The names are biological analogies. Cortisol is a hormone. None of the experiments measured chemistry or human emotion.
+
+| Proposed signal | Inspiration | Behavioral prediction | Status |
+| --- | --- | --- | --- |
+| Alarm | Noradrenaline | Respond immediately to danger | Tested a cost for exposed actions |
+| Stress | Cortisol | Stay cautious after harm, then recover | Tested memory, timing and recovery |
+| Patience | Serotonin | Give more weight to delayed outcomes | Proposed learning experiment |
+| Attention | Acetylcholine | Learn more from informative observations | Proposed learning experiment |
+| Bond | Oxytocin | Give more weight to trusted feedback and demonstrations | Proposed social experiment |
+| Liking | Endogenous opioids | Reinforce particularly pleasant outcomes | Tested a simplified food bonus |
+
+The dopamine analogy is the prediction error used to update learned values when outcomes differ from expectations. Today's agents learn from one combined reward. The proposed system would also learn to interpret events and estimate future value separately for each reward component. The [signal guide](signals.md) explains the differences between the reference equations and the experiments.
+
+## 2. Checking the blueprint and existing models
+
+**Pilot replay.** All 108 printed values and 13 checks across 12 examples matched the blueprint. One previous-threat input for event E11 was inferred from the printed result. That row checks internal consistency. Reproducing the arithmetic cannot validate the behavioral hypotheses. [Pilot viewer](../results/pilot.html) · [Assumptions](protocol.md)
+
+**Local language models.** SmolLM2 1.7B, Granite 3.3 2B and Qwen2.5 3B ran locally on the RTX 5070. The [small study](screen.md) covered 30 scenes, two phrasings, 360 ratings and 405 one-step action choices. Only teaching met the exploratory agreement threshold of 0.67 across nine dimensions. Agreement was 0.708 for teaching, 0.414 for threat and 0.115 for control. Raising one internal signal changed 0, 4 and 0 of 45 paired decisions respectively.
+
+We kept these ratings out of the RL rewards. The separate [300-event study](protocol.md) is prepared and unscored. Its primary criterion requires seven of nine dimensions to reach 0.67.
+
+## 3. Testing a standard RL task
+
+On slippery 4×4 FrozenLake, the agent tries to reach the goal within 100 turns. We tested Q-learning, SARSA and learned action values on top of the three models' frozen representations. The language models' weights stayed unchanged. Across the original experiment and fresh-seed follow-up, 900 training runs used 18 million transitions.
+
+| Follow-up goal probability | Original | Fall penalty only | Fixed | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| Q-learning | 65.0% | 71.9% | 70.8% | 70.9% |
+| SARSA | 63.3% | 70.6% | 68.4% | 70.4% |
+| SmolLM2 features | 32.5% | 43.3% | 30.5% | 37.6% |
+| Granite features | 26.9% | 41.7% | 32.9% | 32.1% |
+| Qwen features | 39.4% | 64.1% | 42.7% | 44.3% |
+
+A simple fall penalty explained much of the improvement. Adding progress gave slightly higher tabular means. We found no consistent advantage from adapting the risk weight. The next environment deliberately created competing needs. [Full results](../results/lake/comparison.md) · [Design](benchmark.md)
+
+## 4. Making survival and diversity compete
+
+The [foraging world](forage.md) has 144 physical states. The agent manages energy and health across two patches with changing food availability and predator proximity. It must survive 60 turns. We also test drought and increased injury risk.
+
+In the first 24 paired Q-learning seeds, changing one aspect of the situation produced a **viable switch** when the agent changed its choice and both actions came within two percentage points of the best 30-turn survival probability under optimal continuation.
+
+| Q-learning | Tuned fixed | Adaptive |
+| --- | ---: | ---: |
+| Viable switches | 41.84% | 46.12% |
+| Effective number of actions used | 2.73 | 3.11 |
+| Turns spent hunting | 2.08% | 10.47% |
+| Survival | 88.28% | 83.21% |
+
+Starvation explained 4.69 of the 5.07 percentage points lost. Changing food and health weights alone gave a similar result. The original instantaneous stress term added little. The three frozen model variants showed no clear switching gain over tuned fixed weights.
+
+We then tried five adaptation strengths. All three tabular learners selected zero adaptation on validation. Across 48 fresh Q-learning seeds, full adaptation again increased switching by 3.26 points and reduced survival by 5.27. [Results and intervals](../results/forage/comparison.md) · [Offline policy explorer](../results/forage/explorer.html)
+
+## 5. Do successful strategies differ at comparable survival?
+
+We trained 640 policies across 160 seeds and simulated 2,621,440 episodes. For each policy, compare two successful runs from the same starting conditions. Classify each run by its mix of hunting versus gathering and sheltering versus moving. For **persistence**, both runs must keep their own category in turns 1–30 and 31–60, and the two categories must differ. The denominator remains all successful pairs.
+
+We matched policies with at least 80% survival in shared half-percentage-point bands. Before matching, survival averaged 87.59% with tuned fixed rewards and 82.99% with adaptive rewards.
+
+| After matching | Tuned fixed | Adaptive | Difference in percentage points, 95% interval |
+| --- | ---: | ---: | ---: |
+| Survival | 85.58% | 85.56% | −0.02 [−0.06, +0.02] |
+| Different overall patterns | 50.58% | 55.11% | **+4.53 [+1.53, +7.30]** |
+| Different food patterns | 15.12% | 25.78% | +10.66 [+6.18, +14.46] |
+| Distinct patterns that persisted | 6.74% | 5.22% | **−1.52 [−2.10, −0.87]** |
+
+The increase in overall variety held under different cutoffs and a continuous comparison against tuned fixed rewards. Against survival alone, the estimated difference was −1.80 points [−4.65, +1.07] and depended on the metric.
+
+**Interpretation.** There is evidence for more varied food choices among comparably successful policies. Matching selects a subset of policies. It cannot remove the original survival cost. Random food and predator events can lead one policy down different paths, so these results leave open whether the agent learned several durable plans. [Matched study and sensitivity checks](../results/strategies/)
+
+## 6. Separating immediate alarm from remembered danger
+
+We introduced an immediate alarm, a four-level memory that rises after injury or continuing danger, and recovery in quiet conditions. Hunger can reduce the extra cost of exposure when waiting is dangerous. This series used fitted Q-learning. Compare results within each experiment because the training procedure and seed samples changed.
+
+In the [first 32 paired seeds](../results/strategies/), the agent sheltered or moved near a predator on 41.39% of turns with the original adaptive reward, 67.12% with alarm and 68.76% with alarm plus memory. Most immediate defense came from alarm. Changing only the remembered stress from minimum to maximum changed 23.63% of decisions in quiet states with at least three energy units.
+
+The [timing study](../results/timing/) then separated training with memory from consulting it during play. We calibrated a constant caution penalty on 16 separate seeds and evaluated 64 fresh paired seeds.
+
+| Training and play | Survival |
+| --- | ---: |
+| Alarm alone | 88.05% |
+| Alarm with calibrated constant caution | 88.34% |
+| Train with memory, show the agent its true recent stress | 87.95% |
+| Same training, reassign recent stress randomly within each turn | 87.11% |
+| Same training, show zero recent stress | **89.10%** |
+
+The zero setting leaves the current predator visible. Training with memory and then showing zero beat alarm alone by 1.05 points. Reading real history beat shuffled history by 0.84 points, yet cost 1.15 points versus zero. Injury deaths fell from 0.62% to 0.54% while starvation rose from 10.28% to 11.51%. The timing of stress matters, and its value during learning can differ from its value during action selection.
+
+## 7. Which meals did stress cost?
+
+We replayed the same 64 policies, keeping the physical state fixed. A **skipped attempt** means the agent sheltered or moved where it would have tried to gather or hunt with zero recent stress. Even an attempted meal can fail.
+
+- 55.90% of episodes included a skip. The first occurred on turn 24 on average among those episodes.
+- 95.10% of skips occurred where food was plentiful. In 82.01% the agent still had four of six energy units.
+- **51.56% of all skips** occurred with full health, four energy, plentiful food and a nearby predator.
+- Restoring only the first skipped attempt and resuming the normal policy raised survival by 0.51 percentage points [0.47, 0.56]. A separate calculation attributed about 88% of the total survival gap to skipped food attempts under a specified continuation rule.
+
+The agent often missed a chance to build reserves well before it ran out of energy. [Replay method and breakdown](../results/recovery/)
+
+## 8. Can recovery preserve diversity?
+
+The [planned experiment](recovery.md) kept the learned policy fixed in 96 fresh seeds. Ordinary recovery reduces stress gradually. Fast recovery clears it after a turn that ends without injury and without a nearby predator.
+
+| Same learned policies | Ordinary | Fast recovery |
+| --- | ---: | ---: |
+| Episodes with a skipped attempt | 56.33% | 49.52% |
+| Survival | 87.80% | 87.98% |
+| Different successful patterns | 50.28% | 50.40% |
+| Distinct persistent patterns | 5.62% | 5.64% |
+
+The survival gain was **+0.177 percentage points** [0.163, 0.191], roughly two extra successes per thousand episodes. Both diversity measures passed the planned preservation thresholds. The gain was 0.43 points in drought. Retraining with the faster rule gave a less certain survival benefit.
+
+**The strongest control matters.** In this same experiment, training with memory and showing zero stress during play reached 88.98% survival. A survival-only reward reached **97.11% survival, 44.94% overall variety and 7.80% persistent variety**. It also survived drought 78.77% of the time versus 53.72% for fast recovery. These comparisons include every seed without matching on survival.
+
+### Feeding while a predator is still present
+
+On a [separate 96 seeds](meal-window.md), fast recovery again improved survival by 0.17 points. We also tried ignoring recent stress for a single decision in a rich patch with energy at most four, health at least two and a predator nearby. The agent still saw the predator and kept its stress history.
+
+This changed 1.05% of live choices. Survival rose from 88.38% to 88.98%, a gain of **0.59 points** [0.53, 0.66] using unrounded values. Overall variety went from 48.94% to 48.81% and persistence from 5.78% to 5.96%. Always showing zero stress reached 89.28% survival. The selective rule is hand-designed and exploratory. The two seed samples have separate baselines. [All recovery results](../results/recovery/)
+
+## 9. Four additional emotion-inspired experiments
+
+Each rule was tested separately against agents **retrained** with fast recovery. This explains why the reference row differs from the fixed-policy experiment above.
+
+| Signal | What changed | Survival | Different patterns | Distinct and persistent |
+| --- | --- | ---: | ---: | ---: |
+| No extra signal | Fast recovery during training and play | 87.94% | 50.83% | 5.52% |
+| Relief | Reward escaping danger without injury | 86.59% | 49.30% | 5.42% |
+| Frustration | Penalize immediately repeating a failed food action | 86.30% | 57.47% | 4.84% |
+| Curiosity | Reward the first safe move to the other patch when energy permits | 87.38% | 55.50% | 5.42% |
+| Liking | Reward retained food more when hungry | 87.36% | 46.96% | 6.72% |
+
+- **Relief** increased defensive choices, yet time near predators rose from 9.98 to 13.86 turns per episode. This raises a question about whether the agent finds opportunities to earn relief repeatedly.
+- **Frustration** cut retries from 75.02% to 44.60%. **Curiosity** increased early moves from 84.95% to 96.02%. Their apparent diversity gains disappeared or reversed under alternative category boundaries.
+- **Liking** increased persistence by 1.20 points and narrowed overall variety. It is worth comparing with an equally sized energy bonus.
+
+All four reduced survival at the strengths tested. [Paired effects chart](../results/recovery/effects.svg) · [Exact rules and predictions](recovery.md) · [Results](../results/recovery/)
+
+## 10. What is ready and what comes next?
+
+The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
+
+Survival in the foraging comparisons is evaluated from the environment's transition probabilities. Successful behavior patterns come from simulated paths. Uncertainty intervals for paired differences use training seeds as the units of replication. Millions of simulated episodes in one small world give precise measurements there. They leave generalization to other worlds open.
+
+The [roadmap](roadmap.md) puts the following questions first.
+
+1. **Can the agent learn when it has control?** Give equally hungry, equally healthy agents different escape options. Test whether they learn when to resume feeding, then change which escape route works.
+2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
+3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
+4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.
+5. **When should Minecraft begin?** Look for a reproducible advantage under those controls first. Start with nonverbal survival and exploration, then add imitation and grounded language after validating their prerequisites.
