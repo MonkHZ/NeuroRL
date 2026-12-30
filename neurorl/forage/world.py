@@ -47,7 +47,7 @@ class Outcome(NamedTuple):
     healed: int
 
 
-def transitions(s, action, world="standard"):
+def transitions(s, action, world="standard", *, move_stay=None):
     """Joint law over food, attack, predator and patch change, including both deaths."""
     if world not in WORLDS or action not in range(4):
         raise ValueError("Invalid world or action")
@@ -62,6 +62,12 @@ def transitions(s, action, world="standard"):
     attack = ((.04, .17, 0., .04), (.28, .55, 0., .14))[s.near][action]
     attack *= (1.2 if s.patch else .8) * (1.25 if world == "danger" else 1.)
     predator = ((.16, .35, .06, .12), (.65, .80, .15, .20))[s.near][action]
+    if move_stay is not None:
+        # Control experiment only. Shelter protects now but no longer drives a predator off.
+        if not 0 <= move_stay <= 1:
+            raise ValueError("Invalid predator persistence")
+        if s.near:
+            predator = (.65, .80, .65, move_stay)[action]
     moved = int(action == 3)
     healed = int(action == 2 and s.health < 3)
     for found, hit in product(range(2), repeat=2):

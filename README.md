@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/recovery/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/control/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -18,7 +18,24 @@ Each turn the agent chooses **gather, hunt, shelter or move**. The environment t
 
 In this [worked example](docs/rewards.md), the agent gains two food units without injury. A hungry agent values food more and can afford less delay. The extra penalty for taking a risk is strongest when the agent has both recent experience of danger and enough energy to wait.
 
-The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The current agents learn action values. The internal rules are hand-designed.
+The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
+
+## Can the agent learn when to clear stress?
+
+**Learning when to clear stress improved survival. Estimating how much the agent could control danger added no practical benefit.** We trained 96 paired seeds in Google Colab. In two new settings, moving away from a predator improved the chance of escape by either 15 or 45 percentage points. The agent estimated those effects from its own trial outcomes.
+
+| Method | Survival | Different successful patterns | Distinct patterns lasting both halves |
+| --- | ---: | ---: | ---: |
+| Automatically clear after safety | 87.55% | 49.98% | 6.79% |
+| Learn when to clear, without an escape estimate | 89.56% | 49.81% | 7.23% |
+| Learn when to clear, using the estimate | 89.56% | 49.80% | 7.24% |
+| Train directly on survival alone | 96.80% | 43.14% | 7.43% |
+
+The agent with an escape estimate survived **2.01 percentage points** more often than the one with automatic recovery. Both planned diversity measures stayed within tolerance. An alternative definition showed a 2.61-point loss in variety. Against the learner without an estimate, the survival difference was **−0.0035 points**. The primary test failed.
+
+Why so little difference? The regulator can keep or clear stress before consulting a frozen policy. On only 0.74% of visited turns could this change a decision involving a move away from a predator. The next test will give the agent multiple escape routes and measure whether the estimate helps more when it informs actions directly.
+
+[Results, intervals and example decision](results/control/) · [Study plan](docs/control.md) · [Training notebook](notebooks/NeuroRL-Control.ipynb)
 
 ## When stress costs a meal
 
@@ -51,8 +68,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Vary escape options to separate the effects of health and actual control over danger.
-2. Test whether agents learn when to resume feeding on unfamiliar maps.
+1. Compare using control estimates to choose escape routes, regulate stress, or do both.
+2. Change escape routes without warning on unfamiliar maps and charge the agent for exploration.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
 
@@ -65,7 +82,7 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl recovery --replay
+python -B -m neurorl.forage.control
 ```
 
-Omit `--replay` to repeat training and replace the result files. The command runs the missed-meal analysis, recovery comparison, four emotion tests and feeding-opportunity follow-up.
+The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/control/#reproduce-or-inspect) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.

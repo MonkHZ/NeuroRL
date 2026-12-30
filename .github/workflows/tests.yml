@@ -67,3 +67,9 @@ jobs:
         run: |
           python -B -m neurorl recovery --replay
           git diff --exit-code -- results/recovery
+      - name: Replay Colab stress regulation policies
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -B -m neurorl.forage.control
+          git diff --exit-code -- results/control

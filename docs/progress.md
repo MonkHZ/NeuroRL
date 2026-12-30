@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-This report covers the experiments through [64f28d2](https://github.com/MonkHZ/NeuroRL/commit/64f28d25b629277933b2fc3097b29775bfac75db). The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/control/) tests whether a forager can learn when to reset stress. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -11,6 +11,7 @@ This report covers the experiments through [64f28d2](https://github.com/MonkHZ/N
 | Do the different strategies last? | Fewer successful pairs kept distinct patterns across both halves under adaptive rewards than under tuned fixed weights. |
 | Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
 | Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
+| Can the agent learn to regulate stress? | Yes. It outperformed automatic recovery. Estimating escape effectiveness gave no additional survival advantage over pooled learning. |
 
 ## 1. What the agent learns
 
@@ -33,7 +34,7 @@ Each tests a different job that might help the learner. The names are biological
 | Proposed signal | Inspiration | Behavioral prediction | Status |
 | --- | --- | --- | --- |
 | Alarm | Noradrenaline | Respond immediately to danger | Tested a cost for exposed actions |
-| Stress | Cortisol | Stay cautious after harm, then recover | Tested memory, timing and recovery |
+| Stress | Cortisol | Stay cautious after harm, then recover | Tested memory, timing, recovery and learned resets |
 | Patience | Serotonin | Give more weight to delayed outcomes | Proposed learning experiment |
 | Attention | Acetylcholine | Learn more from informative observations | Proposed learning experiment |
 | Bond | Oxytocin | Give more weight to trusted feedback and demonstrations | Proposed social experiment |
@@ -165,7 +166,19 @@ Each rule was tested separately against agents **retrained** with fast recovery.
 
 All four reduced survival at the strengths tested. [Paired effects chart](../results/recovery/effects.svg) · [Exact rules and predictions](recovery.md) · [Results](../results/recovery/)
 
-## 10. What is ready and what comes next?
+## 10. Learning when to clear stress
+
+We trained a second learner on Google Colab to keep or clear stress before the frozen forager acts. The agent could estimate how much moving changed the chance of escaping a predator from separate trial outcomes. We tested 96 fresh seeds in two held-out conditions and simulated 7,077,888 paths. These environments have weaker shelter than the previous studies.
+
+| Stress policy | Survival | Different patterns | Distinct persistent patterns |
+| --- | ---: | ---: | ---: |
+| Automatic fast recovery | 87.548% | 49.98% | 6.79% |
+| Learned reset without an escape estimate | 89.563% | 49.81% | 7.23% |
+| Learned reset with an escape estimate | 89.560% | 49.80% | 7.24% |
+
+Learning improved survival over automatic recovery by 2.01 points and met the planned diversity tolerances. Alternative category boundaries showed a 2.61-point variety loss. The primary comparison against the learner without the estimate failed. Exchanging the control estimates changed the immediate physical action on only 0.012% of visited turns. Survival alone remained the strongest benchmark at 96.80%. [Full report and uncertainty](../results/control/) · [Colab training notebook](../notebooks/NeuroRL-Control.ipynb)
+
+## 11. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -173,7 +186,7 @@ Survival in the foraging comparisons is evaluated from the environment's transit
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **Can the agent learn when it has control?** Give equally hungry, equally healthy agents different escape options. Test whether they learn when to resume feeding, then change which escape route works.
+1. **Where should the agent use control information?** Compare using it for stress, action choice, both or neither. Change routes without warning and include learning costs in survival.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

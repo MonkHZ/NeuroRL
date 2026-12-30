@@ -104,6 +104,12 @@ The agent receives no emotion labels. Frustration tracks the last failed action.
 3. **The stress study uses fitted Q-learning.** It samples 192 outcomes for each physical state and action. All five variants reuse these outcomes at all load levels. Each of 100 updates averages the discounted targets for an action. The learner can discover that shelter is useful at higher load without a prescribed action label.
 4. **Evaluation freezes the policy.** The agent chooses the highest-valued action with exploration off. Different outcomes can lead it down different paths. Survival, strategy categories, persistence and exposure are measurements. They are never labels telling it which action to take.
 
+### Learning when to reset stress
+
+The [control study](../results/control/) keeps the forager fixed and learns one additional decision. At the start of a turn, the agent can retain its stress or clear it to zero. It still sees the predator. If it clears stress, it uses the forager's zero-stress action and carries zero into the stress update. A new injury can immediately raise stress again.
+
+The regulator estimates the survival return for both options using +0.04 per live transition and −1 for death. For each state and load, its reset advantage is the estimated return from clearing minus that from keeping. The blind regulator learns this difference from pooled experience. The informed version learns two differences, one per training setting. It estimates how much moving helps by comparing quiet outcomes after moving and gathering. It linearly interpolates the two differences according to that estimate and clears stress only for a positive advantage. Neither regulator earns a bonus for variation.
+
 The existing experiments learn values under a scalar reward. The wider proposal would learn an event appraiser, retain separate value estimates for different needs and tune how signals affect learning. Those stages remain open. The language models used in earlier experiments supplied frozen state representations.
 
 [World and rewards](../neurorl/forage/world.py) · [Q-learning](../neurorl/forage/train.py) · [Stress and recovery](../neurorl/forage/stress.py) · [Strategy scoring](../neurorl/forage/strategies.py)

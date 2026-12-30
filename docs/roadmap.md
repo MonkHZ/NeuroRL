@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/recovery/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/control/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The next priority is to see whether an agent can learn when it is safe to feed from the escape options it has. The current rule was designed in a two-patch world. We will record the next test plan and decision criteria before training.
+The next priority is to find out whether information about escape routes helps more when the agent uses it to select an action directly. We will record the comparison and decision criteria before training.
 
 ## Completed
 
@@ -14,15 +14,17 @@ The next priority is to see whether an agent can learn when it is safe to feed f
 - [x] [Trace missed food opportunities](../results/recovery/). A single forced attempt at the first skip improved survival by 0.51 percentage points in the earlier 64 policies.
 - [x] [Test faster recovery and four additional signals](recovery.md). Faster recovery improved survival without a meaningful loss of diversity on 96 fresh seeds. None of the individual emotion bonuses improved survival.
 - [x] [Keep immediate alarm while ignoring past stress during good feeding opportunities](meal-window.md). A further 96 seeds supported a selective readout rule. It remains a hand-designed intervention.
+- [x] [Train a stress regulator on Google Colab](../results/control/). It improved on automatic recovery. A learner without an escape estimate did just as well. The planned diversity criteria passed against automatic recovery, while a different category definition showed a loss.
 
-## 1. Can the agent learn when danger is controllable?
+## 1. When can a better estimate of control change the action?
 
-**Why?** Health currently stands in for control. An uninjured agent can still be trapped.
+**Why?** The agent learned to reset stress and estimated escape success reasonably well. The estimate rarely changed a physical action. Even supplying the true escape advantage to the same learned tables barely changed survival.
 
-- [ ] Build paired scenarios with identical hunger, health and initial predator proximity. In one, moving opens an escape route. In the other, movement does little to reduce danger.
-- [ ] Compare a fixed recovery rate with a predictor trained to estimate how much an action reduces future threat. Constrain the predictor to observations and outcomes available to the agent.
-- [ ] Measure escape latency, delay before returning to food, injury and starvation after the threat passes. Change the escape rule on held-out trials to test updating.
-- [ ] Retain a control-dependent response only if the agent changes behavior in the right setting and recovers when danger is genuinely over.
+- [x] Vary escape effectiveness separately from health, energy and predator proximity. Learn to retain or clear stress. Test two unseen levels of escape effectiveness and replace a stale estimate after a signaled change. Measure clearance, feeding delay, starvation, injury, survival and diversity.
+- [ ] Provide multiple escape routes with different costs, cover and food access. Check on validation maps that several routes are viable and that a meaningful fraction of decisions involves a genuine choice between routes.
+- [ ] Compare four agents with equal data and training budgets. Give the estimate to the action learner only, the stress regulator only, both or neither. Include a pooled learned regulator, automatic recovery, fixed and survival-only rewards as controls.
+- [ ] Change escape effectiveness without announcing it. Count all exploration and probe costs toward survival. Track the turns needed to notice a change, time to escape and time to resume feeding.
+- [ ] Require repeatable survival improvement over an equally trained learner without the estimate. Check successful variety and persistence against the original thresholds and report alternative categories and continuous action-share distances before claiming preservation.
 
 ## 2. Look for strategies that last
 

@@ -1,6 +1,6 @@
 # Can a forager learn to regulate stress using control over danger?
 
-[Roadmap](roadmap.md) · [Earlier recovery study](../results/recovery/)
+[Results](../results/control/) · [Original plan](https://github.com/MonkHZ/NeuroRL/blob/cc038df9bbd4feb8fd67af35f0e2755c7cae57df/docs/control.md) · [Roadmap](roadmap.md) · [Earlier recovery study](../results/recovery/)
 
 ## Plan recorded before training
 

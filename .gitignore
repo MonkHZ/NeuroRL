@@ -32,6 +32,11 @@
 !/results/recovery/window/
 /results/recovery/window/*
 !/results/recovery/window/*.csv
+!/results/control/
+/results/control/*
+!/results/control/*.csv
+!/results/control/runtime.json
+!/results/control/README.md
 /models/
 /.runtime/
 /LOCAL.md

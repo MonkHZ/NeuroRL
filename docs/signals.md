@@ -1,6 +1,6 @@
 # From events to emotion-like behavior
 
-[Project home](../README.md) · [Reward equations](rewards.md) · [Current results](../results/recovery/) · [Next steps](roadmap.md)
+[Project home](../README.md) · [Reward equations](rewards.md) · [Current results](../results/control/) · [Next steps](roadmap.md)
 
 NeuroRL asks which internal signals help an agent decide what matters now, what to remember, and what to do next. **A neuroscience name is a design analogy.** We measure simulated decisions. We have no measurements of human feelings or chemical concentrations. Cortisol is a steroid hormone. Oxytocin and endorphins are peptides. The project uses “signals” to cover these and neurotransmitter-inspired variables.
 
@@ -64,7 +64,7 @@ The same level can influence more than reward. The prototype exposes a potential
 | --- | --- | --- |
 | Body needs | Read directly from the simulator | Keep observable physical quantities explicit |
 | Event appraisals | The pilot and a small labeling study are complete | Have independent raters score novelty, threat, control, pleasantness, goal progress, approval, warning, warmth and teaching. Validate agreement on held-out events before fitting a small supervised predictor |
-| Signal dynamics | Hand-set targets and rates | For each level update by (target − current level) × elapsed time / time constant. Compare fixed, removed and tuned coefficients on separate validation tasks |
+| Signal dynamics | Hand-set targets and rates plus a learned decision to clear or retain stress | For each level update by (target − current level) × elapsed time / time constant. Compare fixed, removed and tuned coefficients on separate validation tasks |
 | Action values | Learned by Q-learning, SARSA or fitted Q in the experiments | Train separate value estimates for each reward component and compare them with the current single estimate |
 | Choice of signals | Proposed by the designer | Retain a signal only if its removal causes a repeatable, interpretable loss against simpler alternatives on new tasks |
 
@@ -73,7 +73,7 @@ The [30-event screen](screen.md) found that only teaching reached the proposed a
 ## What the research suggests, and where the analogy ends
 
 - **Time matters.** A [review of human and animal stress responses](https://pubmed.ncbi.nlm.nih.gov/24766931/) describes shifts in which brain networks dominate during acute stress and recovery. A [decision-making review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11061251/) discusses overlapping rapid and delayed effects. This motivated separate alarm and carryover variables. Neither source sets our four load levels or the 0.12 coefficient.
-- **Control and recent experience may matter.** A [human fear-learning experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC4053478/) linked control over a stressor to later fear expression, with important task and group-selection limitations. Our model uses health as a crude proxy for coping ability. The next experiment will vary actual escape options while holding health fixed.
+- **Control and recent experience may matter.** A [human fear-learning experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC4053478/) linked control over a stressor to later fear expression, with important task and group-selection limitations. Our original model used health as a crude proxy for coping ability. The [learned stress study](../results/control/) varied actual escape opportunities while holding health fixed. The agent estimated the benefit of moving, but using the estimate did not improve survival over a pooled reset rule.
 - **Stress need not produce one universal response.** [One human experiment](https://pubmed.ncbi.nlm.nih.gov/19494141/) found more habitual behavior under stress. [Another study](https://pubmed.ncbi.nlm.nih.gov/40920670/) found no general increase in habit strength. We measure flexible switching and persistence separately. Repeating a strategy in our simulation is insufficient evidence for a human habit.
 - **Competing needs matter.** [Korn and Bach's human virtual foraging experiment](https://pubmed.ncbi.nlm.nih.gov/26024504/) studied choices under energy loss and uncertain food. Here hunger reduces the extra cost of risky food seeking. Whether that particular rule improves behavior remains open.
 - **Roles are hypotheses.** [Doya's computational proposal](https://pubmed.ncbi.nlm.nih.gov/12371507/) connects neuromodulation to different learning settings. [Work on oxytocin and social salience](https://pubmed.ncbi.nlm.nih.gov/26321019/) emphasizes context. [Animal research on opioid reward circuits](https://pubmed.ncbi.nlm.nih.gov/17301168/) helps distinguish liking from motivation. These are reasons to test separable mechanisms. They do not validate a one-to-one biological mapping.
