@@ -37,6 +37,12 @@
 !/results/control/*.csv
 !/results/control/runtime.json
 !/results/control/README.md
+!/results/routes/
+/results/routes/*
+!/results/routes/*.csv
+!/results/routes/runtime.json
+!/results/routes/README.md
+!/results/routes/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md

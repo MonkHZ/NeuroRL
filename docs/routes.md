@@ -1,6 +1,6 @@
 # Escape routes that change without warning
 
-[Roadmap](roadmap.md) · [Earlier control study](../results/control/)
+[Results](../results/routes/) · [Exploratory follow-up](route-choice.md) · [Roadmap](roadmap.md) · [Earlier control study](../results/control/)
 
 ## Plan before training
 

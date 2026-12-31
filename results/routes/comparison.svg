@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 447" role="img">
+<title>Effects of using route evidence relative to neither learner using it</title>
+<desc>Action selection increased successful variety and reduced survival. There was no clear increase in persistent diversity.</desc>
+<rect width="1140" height="447" fill="#f7f9fa" rx="15"/>
+<g font-family="Arial, sans-serif" fill="#183349">
+<text x="32" y="46" font-size="28" font-weight="700" text-anchor="start" fill="#183349">Using route evidence changed how the agent survived</text>
+<text x="32" y="78" font-size="19" font-weight="400" text-anchor="start" fill="#183349">Change in percentage points compared with withholding route evidence from both decisions</text>
+<text x="32" y="135" font-size="18" font-weight="700" text-anchor="start" fill="#183349">Evidence used for</text>
+<path d="M32.00 150 L1100.00 150" stroke="#d6e2e8" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="194" font-size="19" font-weight="600" text-anchor="start" fill="#183349">Stress only</text>
+<text x="32" y="256" font-size="19" font-weight="600" text-anchor="start" fill="#183349">Action only</text>
+<text x="32" y="318" font-size="19" font-weight="600" text-anchor="start" fill="#183349">Both</text>
+<text x="218" y="135" font-size="19" font-weight="700" text-anchor="start" fill="#183349">Survival</text>
+<path d="M218.00 160 L218.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="218.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−1.5</text>
+<path d="M270.25 160 L270.25 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="270.25" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−1</text>
+<path d="M322.50 160 L322.50 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="322.5" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−0.5</text>
+<path d="M374.75 160 L374.75 341" stroke="#748a99" stroke-width="2" stroke-linecap="round"/>
+<text x="374.75" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0</text>
+<path d="M427.00 160 L427.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="427.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0.5</text>
+<path d="M369.78 188 L375.23 188" stroke="#506984" stroke-width="4" stroke-linecap="round"/>
+<circle cx="372.60" cy="188" r="6" fill="#506984" stroke="#ffffff" stroke-width="1.5"/>
+<text x="500" y="194" font-size="18" font-weight="700" text-anchor="end" fill="#506984">−0.02</text>
+<path d="M225.45 250 L302.07 250" stroke="#ae402a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="264.97" cy="250" r="6" fill="#ae402a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="500" y="256" font-size="18" font-weight="700" text-anchor="end" fill="#ae402a">−1.05</text>
+<path d="M226.99 312 L302.78 312" stroke="#ae402a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="266.24" cy="312" r="6" fill="#ae402a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="500" y="318" font-size="18" font-weight="700" text-anchor="end" fill="#ae402a">−1.04</text>
+<text x="523" y="135" font-size="19" font-weight="700" text-anchor="start" fill="#183349">Successful variety</text>
+<path d="M523.00 160 L523.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="523.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−2</text>
+<path d="M552.86 160 L552.86 341" stroke="#748a99" stroke-width="2" stroke-linecap="round"/>
+<text x="552.8571428571429" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0</text>
+<path d="M612.57 160 L612.57 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="612.5714285714286" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">4</text>
+<path d="M672.29 160 L672.29 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="672.2857142857142" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">8</text>
+<path d="M732.00 160 L732.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="732.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">12</text>
+<path d="M550.93 188 L560.34 188" stroke="#506984" stroke-width="4" stroke-linecap="round"/>
+<circle cx="555.26" cy="188" r="6" fill="#506984" stroke="#ffffff" stroke-width="1.5"/>
+<text x="805" y="194" font-size="18" font-weight="700" text-anchor="end" fill="#506984">+0.16</text>
+<path d="M634.02 250 L711.61 250" stroke="#007565" stroke-width="4" stroke-linecap="round"/>
+<circle cx="672.69" cy="250" r="6" fill="#007565" stroke="#ffffff" stroke-width="1.5"/>
+<text x="805" y="256" font-size="18" font-weight="700" text-anchor="end" fill="#007565">+8.03</text>
+<path d="M632.45 312 L707.86 312" stroke="#007565" stroke-width="4" stroke-linecap="round"/>
+<circle cx="670.12" cy="312" r="6" fill="#007565" stroke="#ffffff" stroke-width="1.5"/>
+<text x="805" y="318" font-size="18" font-weight="700" text-anchor="end" fill="#007565">+7.85</text>
+<text x="828" y="135" font-size="19" font-weight="700" text-anchor="start" fill="#183349">Persistent variety</text>
+<path d="M828.00 160 L828.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="828.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−0.6</text>
+<path d="M880.25 160 L880.25 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="880.25" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">−0.3</text>
+<path d="M932.50 160 L932.50 341" stroke="#748a99" stroke-width="2" stroke-linecap="round"/>
+<text x="932.5" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0</text>
+<path d="M984.75 160 L984.75 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="984.75" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0.3</text>
+<path d="M1037.00 160 L1037.00 341" stroke="#dce5ea" stroke-width="1" stroke-linecap="round"/>
+<text x="1037.0" y="366" font-size="15" font-weight="400" text-anchor="middle" fill="#183349">0.6</text>
+<path d="M925.63 188 L942.47 188" stroke="#506984" stroke-width="4" stroke-linecap="round"/>
+<circle cx="934.18" cy="188" r="6" fill="#506984" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1110" y="194" font-size="18" font-weight="700" text-anchor="end" fill="#506984">+0.01</text>
+<path d="M909.27 250 L1028.63 250" stroke="#506984" stroke-width="4" stroke-linecap="round"/>
+<circle cx="969.81" cy="250" r="6" fill="#506984" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1110" y="256" font-size="18" font-weight="700" text-anchor="end" fill="#506984">+0.21</text>
+<path d="M904.28 312 L1018.73 312" stroke="#506984" stroke-width="4" stroke-linecap="round"/>
+<circle cx="961.75" cy="312" r="6" fill="#506984" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1110" y="318" font-size="18" font-weight="700" text-anchor="end" fill="#506984">+0.17</text>
+<path d="M32.00 386 L1100.00 386" stroke="#d6e2e8" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="419" font-size="16" font-weight="400" text-anchor="start" fill="#183349">Dots show mean changes. Lines show 98.33% paired bootstrap intervals across 96 seeds. Each panel has its own scale.</text>
+</g></svg>

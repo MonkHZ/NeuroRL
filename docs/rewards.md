@@ -110,6 +110,12 @@ The [control study](../results/control/) keeps the forager fixed and learns one 
 
 The regulator estimates the survival return for both options using +0.04 per live transition and −1 for death. For each state and load, its reset advantage is the estimated return from clearing minus that from keeping. The blind regulator learns this difference from pooled experience. The informed version learns two differences, one per training setting. It estimates how much moving helps by comparing quiet outcomes after moving and gathering. It linearly interpolates the two differences according to that estimate and clears stress only for a positive advantage. Neither regulator earns a bonus for variation.
 
+### Separating route choice from stress regulation
+
+In the [two-route study](../results/routes/), an escape uses the original movement calculation with different exposure costs. The ridge uses exposure 0.32 and the woods use 0.16. Gathering, hunting and shelter keep their earlier exposure values. The forager can remember which crossing the last outcome favored. A crossing near danger that clears the predator favors repeating that route. Failure favors trying the alternative. The outcome of an unchosen route is never supplied.
+
+The agent learns action and reset values in three memory states, unknown, ridge favored and woods favored. A stage that ignores route information averages its estimated values across these states before choosing. The base reward still has no points for choosing the right route or for diverse behavior.
+
 The existing experiments learn values under a scalar reward. The wider proposal would learn an event appraiser, retain separate value estimates for different needs and tune how signals affect learning. Those stages remain open. The language models used in earlier experiments supplied frozen state representations.
 
 [World and rewards](../neurorl/forage/world.py) · [Q-learning](../neurorl/forage/train.py) · [Stress and recovery](../neurorl/forage/stress.py) · [Strategy scoring](../neurorl/forage/strategies.py)

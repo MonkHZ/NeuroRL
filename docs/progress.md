@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/control/) tests whether a forager can learn when to reset stress. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/routes/) tests how a forager uses escape information when routes change without warning. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -178,15 +178,30 @@ We trained a second learner on Google Colab to keep or clear stress before the f
 
 Learning improved survival over automatic recovery by 2.01 points and met the planned diversity tolerances. Alternative category boundaries showed a 2.61-point variety loss. The primary comparison against the learner without the estimate failed. Exchanging the control estimates changed the immediate physical action on only 0.012% of visited turns. Survival alone remained the strongest benchmark at 96.80%. [Full report and uncertainty](../results/control/) · [Colab training notebook](../notebooks/NeuroRL-Control.ipynb)
 
-## 11. What is ready and what comes next?
+## 11. Testing two escape routes that change without warning
+
+We trained 96 new test seeds and eight validation seeds in Google Colab. The last escape outcome could inform stress regulation, action choice, both or neither. The better crossing changed twice at unannounced times. Every attempt used energy and a turn.
+
+| Where route evidence enters | Survival | Different patterns | Distinct persistent patterns |
+| --- | ---: | ---: | ---: |
+| Neither | 85.46% | 39.40% | 4.35% |
+| Stress only | 85.44% | 39.56% | 4.36% |
+| Action only | 84.41% | 47.43% | 4.57% |
+| Both | 84.43% | 47.25% | 4.52% |
+
+All three candidates preserved the planned diversity metrics. None improved survival. The action-informed agent took the better crossing 68.27% of the time versus 50.89%, but tried 1.39 more crossings per episode. Starvation accounted for most of its 1.05-point survival loss. Survival alone reached 94.66%.
+
+Among policies matched on independently estimated survival, action selection increased overall variety by 5.04 points under the original categories. Alternative measures were inconclusive and the fraction of pairs with different dominant routes fell. In a separate exploratory replay, using a learned route choice only once the agent decided to flee gave a smaller +0.84-point variety gain with an uncertain −0.08-point survival difference. [Full report](../results/routes/) · [Training notebook](../notebooks/NeuroRL-Routes.ipynb)
+
+## 12. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
-Survival in the foraging comparisons is evaluated from the environment's transition probabilities. Successful behavior patterns come from simulated paths. Uncertainty intervals for paired differences use training seeds as the units of replication. Millions of simulated episodes in one small world give precise measurements there. They leave generalization to other worlds open.
+The earlier foraging studies evaluated survival from transition probabilities. The two-route study uses paired simulations with hidden reversal times. Successful behavior patterns come from simulated paths. Uncertainty intervals for paired differences use training seeds as the units of replication. Millions of simulated episodes in one small world give precise measurements there. They leave generalization to other worlds open.
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **Where should the agent use control information?** Compare using it for stress, action choice, both or neither. Change routes without warning and include learning costs in survival.
+1. **When should the agent flee?** Retest the restricted route choice on new seeds and distinguish escaping danger from moving to find food.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

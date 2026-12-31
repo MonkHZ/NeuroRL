@@ -4,11 +4,11 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/control/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/routes/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
-Each turn the agent chooses **gather, hunt, shelter or move**. The environment tracks food, health, injury and danger. We choose how much each outcome matters. Reinforcement learning estimates the future value of each choice from experience. The agent gets no points for being diverse.
+Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or the woods in the newest experiment). The environment tracks food, health, injury and danger. We choose how much each outcome matters. Reinforcement learning estimates the future value of each choice from experience. The agent gets no points for being diverse.
 
 | Same successful gathering action near a predator | Hungry | Well fed |
 | --- | ---: | ---: |
@@ -20,7 +20,26 @@ In this [worked example](docs/rewards.md), the agent gains two food units withou
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
 
-## Can the agent learn when to clear stress?
+## Which decisions should use escape information?
+
+The forager can take a food-rich ridge or a more sheltered path through the woods. The route more likely to shake off a predator changes twice without warning. The agent remembers the outcome of its last attempted escape. Every crossing costs a turn and energy.
+
+**None of the three uses of route information improved survival.** Using it for action selection increased variety among successful episodes by 8.03 percentage points and reduced survival by 1.05 points. Adding the same information to stress regulation changed survival by just 0.01 points.
+
+| Decisions using the information | Survival | Different successful patterns | Distinct patterns lasting both halves |
+| --- | ---: | ---: | ---: |
+| Neither | 85.46% | 39.40% | 4.35% |
+| Stress regulation | 85.44% | 39.56% | 4.36% |
+| Action selection | 84.41% | 47.43% | 4.57% |
+| Both | 84.43% | 47.25% | 4.52% |
+
+![Effect of escape information on survival, variety and persistence](results/routes/comparison.svg)
+
+**Why did choosing better routes cost lives?** The action-informed agent attempted 1.39 more escapes per episode and starved more often. In an exploratory replay, we let the agent use its learned recommendation only after deciding to cross. Survival was within 0.08 points of the baseline and variety rose 0.84 points. The next test will repeat this comparison on new training seeds.
+
+[Full results and uncertainty](results/routes/) · [Plan before training](docs/routes.md) · [Training notebook](notebooks/NeuroRL-Routes.ipynb)
+
+## Earlier experiment with a single escape route
 
 **Learning when to clear stress improved survival. Estimating how much the agent could control danger added no practical benefit.** We trained 96 paired seeds in Google Colab. In two new settings, moving away from a predator improved the chance of escape by either 15 or 45 percentage points. The agent estimated those effects from its own trial outcomes.
 
@@ -33,7 +52,7 @@ The broader design proposes **alarm, stress, patience, attention, bond and likin
 
 The agent with an escape estimate survived **2.01 percentage points** more often than the one with automatic recovery. Both planned diversity measures stayed within tolerance. An alternative definition showed a 2.61-point loss in variety. Against the learner without an estimate, the survival difference was **−0.0035 points**. The primary test failed.
 
-Why so little difference? The regulator can keep or clear stress before consulting a frozen policy. On only 0.74% of visited turns could this change a decision involving a move away from a predator. The next test will give the agent multiple escape routes and measure whether the estimate helps more when it informs actions directly.
+Why so little difference? The regulator can keep or clear stress before consulting a frozen policy. On only 0.74% of visited turns could this change a decision involving a move away from a predator. This motivated the two-route experiment above.
 
 [Results, intervals and example decision](results/control/) · [Study plan](docs/control.md) · [Training notebook](notebooks/NeuroRL-Control.ipynb)
 
@@ -68,8 +87,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Compare using control estimates to choose escape routes, regulate stress, or do both.
-2. Change escape routes without warning on unfamiliar maps and charge the agent for exploration.
+1. Retest choosing a route only after deciding to escape, using fresh training seeds and unseen reversal schedules.
+2. Compare recent outcomes with longer memory and test whether persistent strategies generalize to unfamiliar maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
 
@@ -82,7 +101,7 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.control
+python -B -m neurorl.forage.routes
 ```
 
-The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/control/#reproduce-or-inspect) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.
+The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/routes/#5-training-and-reproduction) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.

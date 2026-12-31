@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/control/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/routes/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The next priority is to find out whether information about escape routes helps more when the agent uses it to select an action directly. We will record the comparison and decision criteria before training.
+The next test separates the decision to flee from the choice of route. In the [unannounced reversal study](../results/routes/), giving the action learner route information helped it choose a better crossing, but the agent crossed more often and starved more often. A restricted use of that information deserves a fresh test.
 
 ## Completed
 
@@ -15,16 +15,15 @@ The next priority is to find out whether information about escape routes helps m
 - [x] [Test faster recovery and four additional signals](recovery.md). Faster recovery improved survival without a meaningful loss of diversity on 96 fresh seeds. None of the individual emotion bonuses improved survival.
 - [x] [Keep immediate alarm while ignoring past stress during good feeding opportunities](meal-window.md). A further 96 seeds supported a selective readout rule. It remains a hand-designed intervention.
 - [x] [Train a stress regulator on Google Colab](../results/control/). It improved on automatic recovery. A learner without an escape estimate did just as well. The planned diversity criteria passed against automatic recovery, while a different category definition showed a loss.
+- [x] [Reverse two escape routes without warning](../results/routes/). The four-way comparison found more varied successful paths with action information. No candidate improved survival. Both routes exceeded 5% use in validation.
+- [x] [Restrict the recommendation to selecting between crossings](route-choice.md). In independent rollouts of the same trained policies, this reduced the survival cost and retained a smaller variety gain. The matched-survival analysis also showed no clear increase in persistence.
 
-## 1. When can a better estimate of control change the action?
+## 1. Can the agent separate when to flee from where to go?
 
-**Why?** The agent learned to reset stress and estimated escape success reasonably well. The estimate rarely changed a physical action. Even supplying the true escape advantage to the same learned tables barely changed survival.
-
-- [x] Vary escape effectiveness separately from health, energy and predator proximity. Learn to retain or clear stress. Test two unseen levels of escape effectiveness and replace a stale estimate after a signaled change. Measure clearance, feeding delay, starvation, injury, survival and diversity.
-- [ ] Provide multiple escape routes with different costs, cover and food access. Check on validation maps that several routes are viable and that a meaningful fraction of decisions involves a genuine choice between routes.
-- [ ] Compare four agents with equal data and training budgets. Give the estimate to the action learner only, the stress regulator only, both or neither. Include a pooled learned regulator, automatic recovery, fixed and survival-only rewards as controls.
-- [ ] Change escape effectiveness without announcing it. Count all exploration and probe costs toward survival. Track the turns needed to notice a change, time to escape and time to resume feeding.
-- [ ] Require repeatable survival improvement over an equally trained learner without the estimate. Check successful variety and persistence against the original thresholds and report alternative categories and continuous action-share distances before claiming preservation.
+- [ ] Repeat the restricted recommendation and unrestricted agent on fresh training seeds. Compare with neither input, fixed rewards and survival alone. Retain the original survival and diversity criteria.
+- [ ] Vary reversal frequency, make route reliability asymmetric, and include periods when both or neither route works. Test whether the learner can detect changes from its own observations without an announcement.
+- [ ] Compare the one-outcome memory with a learned estimate of reliability and how recently the agent tried each route. Charge every exploratory move to survival.
+- [ ] Separate hunger-driven and danger-driven crossings. Measure time to the next feeding attempt and changes in starvation, injury and route variety after each kind of crossing.
 
 ## 2. Look for strategies that last
 

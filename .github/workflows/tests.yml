@@ -73,3 +73,9 @@ jobs:
         run: |
           python -B -m neurorl.forage.control
           git diff --exit-code -- results/control
+      - name: Replay unannounced escape route switches
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python -B -m neurorl.forage.routes
+          git diff --exit-code -- results/routes
