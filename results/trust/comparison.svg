@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 532" role="img">
+<title>Changes relative to always separating escape timing from route choice</title>
+<desc>The learned gate slightly reduced survival. In an exploratory replay, allowing only cancellations improved survival slightly and preserved variety.</desc>
+<rect width="1150" height="532" rx="18" fill="#f7fafb"/>
+<g font-family="Arial, sans-serif">
+<text x="34.00" y="48" font-size="29" font-weight="700" text-anchor="start" fill="#142f46">When should the forecast change the decision to flee?</text>
+<text x="34.00" y="83" font-size="20" font-weight="400" text-anchor="start" fill="#475f70">Difference from always separating timing and route choice, in percentage points</text>
+<text x="34.00" y="177" font-size="15" font-weight="700" text-anchor="start" fill="#475f70">PLANNED TEST</text>
+<text x="34.00" y="266" font-size="15" font-weight="700" text-anchor="start" fill="#475f70">EXPLORATORY REPLAY</text>
+<path d="M34.00 236 L1116.00 236" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="34.00" y="213" font-size="18" font-weight="600" text-anchor="start" fill="#142f46">Learn when to start or cancel</text>
+<text x="34.00" y="305" font-size="18" font-weight="600" text-anchor="start" fill="#142f46">Learn when to cancel</text>
+<text x="34.00" y="359" font-size="18" font-weight="600" text-anchor="start" fill="#142f46">Use confidence alone to cancel</text>
+<text x="34.00" y="413" font-size="18" font-weight="600" text-anchor="start" fill="#142f46">Accept all proposed cancellations</text>
+<text x="365.00" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#142f46">Survival</text>
+<text x="365.00" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">−0.08</text>
+<path d="M365.00 178 L365.00 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="441.62" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">−0.04</text>
+<path d="M441.62 178 L441.62 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="518.23" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">0</text>
+<path d="M518.23 178 L518.23 432" stroke="#475f70" stroke-width="2" stroke-linecap="round"/>
+<text x="594.85" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">+0.04</text>
+<path d="M594.85 178 L594.85 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<path d="M371.85 207 L482.43 207" stroke="#a63922" stroke-width="4" stroke-linecap="round"/>
+<circle cx="428.60" cy="207" r="7" fill="#a63922"/>
+<text x="695.00" y="213" font-size="19" font-weight="700" text-anchor="end" fill="#a63922">−0.047</text>
+<path d="M530.29 299 L580.46 299" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="554.03" cy="299" r="7" fill="#00695d"/>
+<text x="695.00" y="305" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.019</text>
+<path d="M533.33 353 L589.10 353" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="559.39" cy="353" r="7" fill="#00695d"/>
+<text x="695.00" y="359" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.021</text>
+<path d="M534.18 407 L601.53 407" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="567.19" cy="407" r="7" fill="#00695d"/>
+<text x="695.00" y="413" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.026</text>
+<text x="784.00" y="134" font-size="21" font-weight="700" text-anchor="start" fill="#142f46">Different successful patterns</text>
+<text x="800.60" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">−0.2</text>
+<path d="M800.60 178 L800.60 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="867.00" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">0</text>
+<path d="M867.00 178 L867.00 432" stroke="#475f70" stroke-width="2" stroke-linecap="round"/>
+<text x="933.40" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">+0.2</text>
+<path d="M933.40 178 L933.40 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="999.80" y="164" font-size="15" font-weight="400" text-anchor="middle" fill="#475f70">+0.4</text>
+<path d="M999.80 178 L999.80 432" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<path d="M800.91 207 L1016.03 207" stroke="#475f70" stroke-width="4" stroke-linecap="round"/>
+<circle cx="905.76" cy="207" r="7" fill="#475f70"/>
+<text x="1114.00" y="213" font-size="19" font-weight="700" text-anchor="end" fill="#475f70">+0.117</text>
+<path d="M878.54 299 L939.26 299" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="907.17" cy="299" r="7" fill="#00695d"/>
+<text x="1114.00" y="305" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.121</text>
+<path d="M875.37 353 L944.28 353" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="907.92" cy="353" r="7" fill="#00695d"/>
+<text x="1114.00" y="359" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.123</text>
+<path d="M891.07 407 L975.96 407" stroke="#00695d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="931.87" cy="407" r="7" fill="#00695d"/>
+<text x="1114.00" y="413" font-size="19" font-weight="700" text-anchor="end" fill="#00695d">+0.195</text>
+<path d="M34.00 453 L1116.00 453" stroke="#d3dfe5" stroke-width="1" stroke-linecap="round"/>
+<text x="34.00" y="483" font-size="17" font-weight="400" text-anchor="start" fill="#475f70">Lines show 98.75% paired intervals across 96 trained policies. The two panels use different scales.</text>
+<text x="34.00" y="509" font-size="17" font-weight="400" text-anchor="start" fill="#475f70">The replay uses new episodes with the same policies. Each veto still requires a forecast against crossing.</text>
+</g>
+</svg>

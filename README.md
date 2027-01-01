@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/confidence/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/trust/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -19,6 +19,30 @@ Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or 
 In this [worked example](docs/rewards.md), the agent gains two food units without injury. A hungry agent values food more and can afford less delay. The extra penalty for taking a risk is strongest when the agent has both recent experience of danger and enough energy to wait.
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
+
+## Can the agent learn when to trust an escape forecast?
+
+**The agent learned when to change its mind. The added context brought no survival advantage over keeping escape timing separate.** In Google Colab we trained 96 independent sets of policies. At 1.79 million disputed decisions we tried both choices in a simulator and recorded which agent lived. The new rule used confidence, hunger, recent danger and time since the last successful escape to decide whether to follow the forecast.
+
+| How the agent uses the forecast | Survival | Different successful patterns | Persistent differences |
+| --- | ---: | ---: | ---: |
+| Only to choose a route after deciding to flee | 85.19% | 42.54% | 4.61% |
+| To choose both when and where to flee | 83.42% | 46.23% | 4.78% |
+| **Learn when it should change escape timing** | **85.14%** | **42.65%** | **4.59%** |
+| Ignore route evidence altogether | 85.28% | 42.19% | 4.70% |
+
+Against the first rule, the learned agent preserved both measures of diversity and lost 0.047 percentage points of survival. Against the second, it gained 1.72 points of survival and lost 3.57 points of variety. We compare food and defense patterns among survivors from the same starting conditions. Persistent differences must last across both halves of each episode.
+
+**A narrower use looks promising.** In a follow-up on fresh episodes we let the forecast cancel an escape but never start one. The learned veto preserved diversity and gained about two survivors per 10,000 episodes over using the forecast for route choice alone. A simpler rule accepting every proposed cancellation performed at least as well. This exploratory result needs a repeat with fresh training seeds.
+
+![Forecast timing and cancellation effects on survival and variety](results/trust/comparison.svg)
+
+[Results and uncertainty](results/trust/) · [Study plan](docs/trust.md) · [Colab training notebook](notebooks/NeuroRL-Trust.ipynb)
+
+## Earlier experiments
+
+<details>
+<summary>Longer memory and how to tell bad luck from a route reversal</summary>
 
 ## Should route confidence decide when to flee?
 
@@ -41,7 +65,11 @@ The split agent made **1.22 fewer escape attempts** per episode and starved less
 
 [Results and uncertainty](results/confidence/) · [Study plan](docs/confidence.md) · [Colab training notebook](notebooks/NeuroRL-Confidence.ipynb)
 
-## Earlier test of which decisions should use escape information
+</details>
+
+<details>
+<summary>Which decisions should use escape information?</summary>
+
 
 The forager can take a food-rich ridge or a more sheltered path through the woods. The route more likely to shake off a predator changes twice without warning. The agent remembers the outcome of its last attempted escape. Every crossing costs a turn and energy.
 
@@ -60,7 +88,11 @@ The forager can take a food-rich ridge or a more sheltered path through the wood
 
 [Full results and uncertainty](results/routes/) · [Plan before training](docs/routes.md) · [Training notebook](notebooks/NeuroRL-Routes.ipynb)
 
-## Earlier experiment with a single escape route
+</details>
+
+<details>
+<summary>Learning to regulate stress with a single escape route</summary>
+
 
 **Learning when to clear stress improved survival. Estimating how much the agent could control danger added no practical benefit.** We trained 96 paired seeds in Google Colab. In two new settings, moving away from a predator improved the chance of escape by either 15 or 45 percentage points. The agent estimated those effects from its own trial outcomes.
 
@@ -77,7 +109,11 @@ Why so little difference? The regulator can keep or clear stress before consulti
 
 [Results, intervals and example decision](results/control/) · [Study plan](docs/control.md) · [Training notebook](notebooks/NeuroRL-Control.ipynb)
 
-## When stress costs a meal
+</details>
+
+<details>
+<summary>When stress costs a meal and what happens with other emotions</summary>
+
 
 **The agent often passed up food with energy to spare.** A skipped attempt means it chose shelter or movement where its own decision with recent stress set to zero would have been to gather or hunt. Just one situation accounted for **51.6% of all skips**. Food was plentiful, the agent had full health and four of six energy units, and a predator was nearby.
 
@@ -100,7 +136,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 [Full results and uncertainty](results/recovery/) · [How we tested skipped meals](docs/recovery.md) · [When to ignore past stress](docs/meal-window.md)
 
-## Earlier findings
+</details>
+
 
 - [Different ways to survive](results/strategies/) — When survival rates were matched, adaptive Q-learning varied its successful patterns more than tuned fixed rewards did. Fewer of those patterns persisted. Survival alone remained a strong control.
 - [When stress helps](results/timing/) — Agents trained with memory survived more often when they could ignore recent stress during play. Reading their own stress history still beat receiving randomly reassigned stress levels.
@@ -108,8 +145,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Test whether the time since a successful escape can help choose a route. Learn how much evidence to require before changing course.
-2. Test whether route confidence can guide the decision to flee selectively, especially when the agent needs a meal. Measure persistent strategies on unfamiliar maps.
+1. Repeat the cancellation test on new training seeds. Compare a simple veto against the learned veto, separate decisions and no route evidence.
+2. Test whether accounting for missed meals helps the agent decide when an extra escape is worth it. Measure persistent strategies on unfamiliar maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
 
@@ -122,7 +159,8 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.confidence
+python -B -m neurorl.forage.trust
+python -B -m neurorl.forage.trust_veto
 ```
 
-The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/confidence/#training-and-reproduction) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.
+The last two commands replay the main and exploratory tests from the saved Colab policies. See the [training and replay instructions](results/trust/#reproduction-and-data) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.

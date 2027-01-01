@@ -49,6 +49,12 @@
 !/results/confidence/runtime.json
 !/results/confidence/README.md
 !/results/confidence/comparison.svg
+!/results/trust/
+/results/trust/*
+!/results/trust/*.csv
+!/results/trust/runtime.json
+!/results/trust/README.md
+!/results/trust/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md

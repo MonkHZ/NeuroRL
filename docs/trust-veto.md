@@ -1,6 +1,6 @@
 # Exploratory test of a veto on escape attempts
 
-[Primary plan](trust.md) · [Previous study](../results/confidence/)
+[Results](../results/trust/#exploratory-replay-with-cancellations-only) · [Primary plan](trust.md) · [Previous study](../results/confidence/)
 
 This extension was prompted by the first differences between paired test paths in the main trust experiment. When the learned rule first started a crossing, the paired survival balance was −464 episodes. When the rule first cancelled one, it was +96. Subsequent decisions also contribute to these totals. This observation motivates a new check with independent random draws.
 

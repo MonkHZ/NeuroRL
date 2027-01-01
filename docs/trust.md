@@ -1,6 +1,6 @@
 # When should the agent trust its escape forecast?
 
-[Earlier evidence](../results/confidence/) · [Roadmap](roadmap.md)
+[Results](../results/trust/) · [Earlier evidence](../results/confidence/) · [Roadmap](roadmap.md)
 
 ## Planned test
 

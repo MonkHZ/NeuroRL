@@ -1,0 +1,5 @@
+first,other,survival,diversity,stable,passed
+full,split,False,True,True,False
+full,joint,True,False,True,False
+full,confidence,False,True,True,False
+full,neither,False,True,True,False

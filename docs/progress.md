@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/confidence/) asks whether a failed escape signals a changed route or bad luck, and whether the agent should use that judgment to decide when to flee. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/trust/) asks if an agent can learn when to use route confidence to change its mind about fleeing. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -12,7 +12,7 @@ The [latest study](../results/confidence/) asks whether a failed escape signals 
 | Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
 | Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
 | Can the agent learn to regulate stress? | Yes. It outperformed automatic recovery. Estimating escape effectiveness gave no additional survival advantage over pooled learning. |
-| Should route confidence decide when to flee? | Keeping those decisions separate improved survival over deciding jointly, with less varied successful behavior. Longer memory added little survival. |
+| Should route confidence decide when to flee? | Selective use preserved diversity but lost a little survival against separate decisions. Letting the forecast cancel escapes only gave a small exploratory gain. |
 
 ## 1. What the agent learns
 
@@ -204,7 +204,17 @@ In [96 new Colab fits](../results/confidence/), each agent learned how often a f
 
 [Full comparison and diagnostics](../results/confidence/) · [Study plan](confidence.md) · [Training notebook](../notebooks/NeuroRL-Confidence.ipynb)
 
-## 13. What is ready and what comes next?
+## 13. Learning when to trust an escape forecast
+
+We trained 96 sets of policies on Google Colab. The timing rule learned from 1,792,961 paired decisions in which the simulator tried accepting and rejecting the forecast's recommendation. The rule used hunger, recent danger, time since escape and forecast confidence. We tested it on the two unannounced reversal settings plus stable and frequent changes.
+
+- **The main test failed.** Learned timing preserved diversity relative to always deciding when to flee separately, with survival 85.139% versus 85.186%. Compared with using the forecast for both timing and route, survival rose by 1.72 points and variety fell by 3.57 points.
+- **The inputs affected behavior.** Omitting hunger, recent danger or elapsed time changed 4.10%, 3.05% and 4.12% of decisions where the two proposals disagreed. None of the three gave a clear survival advantage.
+- **Cancelling and starting an escape had different consequences.** First differences that started a crossing accounted for 464 fewer survivors across paired primary episodes. Cancellations accounted for 96 more. An exploratory test on new episodes letting confidence cancel escapes only improved survival by 0.019 points over split and preserved diversity. Accepting every proposed cancellation did at least as well. These policies shared the original 96 fits.
+
+[Results and uncertainty](../results/trust/) · [Main plan](trust.md) · [Follow-up plan](trust-veto.md) · [Notebook](../notebooks/NeuroRL-Trust.ipynb)
+
+## 14. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -212,7 +222,7 @@ The earlier foraging studies evaluated survival from transition probabilities. T
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **When should the agent trust a failure?** Test a simple estimate based on the gap since success, calibrate confidence on independent runs and examine when the agent can afford to flee.
+1. **When should the agent cancel a crossing?** Repeat the simple and learned vetoes with new training seeds. Check whether passing up a good meal explains the cost of extra escapes.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.
