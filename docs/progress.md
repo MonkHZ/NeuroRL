@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/routes/) tests how a forager uses escape information when routes change without warning. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/confidence/) asks whether a failed escape signals a changed route or bad luck, and whether the agent should use that judgment to decide when to flee. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -12,6 +12,7 @@ The [latest study](../results/routes/) tests how a forager uses escape informati
 | Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
 | Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
 | Can the agent learn to regulate stress? | Yes. It outperformed automatic recovery. Estimating escape effectiveness gave no additional survival advantage over pooled learning. |
+| Should route confidence decide when to flee? | Keeping those decisions separate improved survival over deciding jointly, with less varied successful behavior. Longer memory added little survival. |
 
 ## 1. What the agent learns
 
@@ -193,15 +194,25 @@ All three candidates preserved the planned diversity metrics. None improved surv
 
 Among policies matched on independently estimated survival, action selection increased overall variety by 5.04 points under the original categories. Alternative measures were inconclusive and the fraction of pairs with different dominant routes fell. In a separate exploratory replay, using a learned route choice only once the agent decided to flee gave a smaller +0.84-point variety gain with an uncertain −0.08-point survival difference. [Full report](../results/routes/) · [Training notebook](../notebooks/NeuroRL-Routes.ipynb)
 
-## 12. What is ready and what comes next?
+## 12. Longer memory and confidence after failed escapes
+
+In [96 new Colab fits](../results/confidence/), each agent learned how often a favored crossing changes and how reliable its outcomes are. It could use this estimate in a joint choice among five actions, or only to select a route after deciding to flee. We compared 11 policies across four environments in 12,976,128 simulated lives. The main comparison averaged two levels of noise with two unexpected reversals each.
+
+- **Decision structure mattered most.** Splitting raised survival from 83.71% to 85.42% with full history, mainly through fewer starvation deaths. Variety fell from 43.46% to 37.74% and persistent differences fell from 4.59% to 4.19%. Both diversity tests failed.
+- **Longer memory made a small difference.** Compared with remembering only the last outcome and its age, full history improved split survival by 0.022 points and passed both diversity tolerances. The agent without route history still survived slightly more often at 85.51%. Survival reward alone reached 94.75%.
+- **Elapsed time was informative.** On failures following a success on a truly favorable crossing, ranking real reversals versus unlucky failures improved from 0.500 AUC for the failure alone to 0.672 for full history. The previous success, elapsed time and failure reached 0.785. At the 50% cutoff this simpler estimate still classified every selected failure as a change. Its effect on actual behavior remains open.
+
+[Full comparison and diagnostics](../results/confidence/) · [Study plan](confidence.md) · [Training notebook](../notebooks/NeuroRL-Confidence.ipynb)
+
+## 13. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
-The earlier foraging studies evaluated survival from transition probabilities. The two-route study uses paired simulations with hidden reversal times. Successful behavior patterns come from simulated paths. Uncertainty intervals for paired differences use training seeds as the units of replication. Millions of simulated episodes in one small world give precise measurements there. They leave generalization to other worlds open.
+The earlier foraging studies evaluated survival from transition probabilities. The two-route studies use paired simulations with hidden reversal times. Successful behavior patterns come from simulated paths. Uncertainty intervals for paired differences use training seeds as the units of replication. Millions of simulated episodes in one small world give precise measurements there. They leave generalization to other worlds open.
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **When should the agent flee?** Retest the restricted route choice on new seeds and distinguish escaping danger from moving to find food.
+1. **When should the agent trust a failure?** Test a simple estimate based on the gap since success, calibrate confidence on independent runs and examine when the agent can afford to flee.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

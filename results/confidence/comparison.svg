@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" role="img">
+<title>Survival tradeoff and confidence after a failed crossing</title>
+<desc>Separating decisions raises survival while reducing variety. After short gaps the model overestimates how often noisy routes change.</desc>
+<rect width="1080" height="660" rx="18" fill="#f6f9fa"/>
+<g font-family="Arial, sans-serif">
+<text x="34.00" y="44" font-size="29" font-weight="700" fill="#132f45" text-anchor="start">Separating when to flee from where to go</text>
+<text x="34.00" y="77" font-size="19" font-weight="400" fill="#425e71" text-anchor="start">Split minus joint decision, both using full history. Changes in percentage points with 98.33% intervals.</text>
+<path d="M248.00 106 L248.00 268" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="248.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">−8</text>
+<path d="M358.00 106 L358.00 268" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="358.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">−6</text>
+<path d="M468.00 106 L468.00 268" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="468.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">−4</text>
+<path d="M578.00 106 L578.00 268" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="578.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">−2</text>
+<path d="M688.00 106 L688.00 268" stroke="#425e71" stroke-width="2" stroke-linecap="round"/>
+<text x="688.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">0</text>
+<path d="M798.00 106 L798.00 268" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="798.00" y="291" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">2</text>
+<text x="34.00" y="139" font-size="20" font-weight="600" fill="#132f45" text-anchor="start">Survival</text>
+<path d="M769.22 133 L795.11 133" stroke="#006d60" stroke-width="5" stroke-linecap="round"/>
+<circle cx="782.04" cy="133" r="6" stroke="#006d60" stroke-width="3" fill="#006d60"/>
+<text x="878.00" y="139" font-size="20" font-weight="700" fill="#006d60" text-anchor="end">+1.71</text>
+<text x="896.00" y="139" font-size="17" font-weight="400" fill="#425e71" text-anchor="start">[+1.48, +1.95]</text>
+<text x="34.00" y="193" font-size="20" font-weight="600" fill="#132f45" text-anchor="start">Successful variety</text>
+<path d="M271.53 187 L474.32 187" stroke="#ac3e27" stroke-width="5" stroke-linecap="round"/>
+<circle cx="373.16" cy="187" r="6" stroke="#ac3e27" stroke-width="3" fill="#ac3e27"/>
+<text x="878.00" y="193" font-size="20" font-weight="700" fill="#ac3e27" text-anchor="end">−5.72</text>
+<text x="896.00" y="193" font-size="17" font-weight="400" fill="#425e71" text-anchor="start">[−7.57, −3.89]</text>
+<text x="34.00" y="247" font-size="20" font-weight="600" fill="#132f45" text-anchor="start">Persistent variety</text>
+<path d="M651.04 241 L681.18 241" stroke="#ac3e27" stroke-width="5" stroke-linecap="round"/>
+<circle cx="665.98" cy="241" r="6" stroke="#ac3e27" stroke-width="3" fill="#ac3e27"/>
+<text x="878.00" y="247" font-size="20" font-weight="700" fill="#ac3e27" text-anchor="end">−0.40</text>
+<text x="896.00" y="247" font-size="17" font-weight="400" fill="#425e71" text-anchor="start">[−0.67, −0.12]</text>
+<path d="M34.00 316 L1046.00 316" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="34.00" y="360" font-size="27" font-weight="700" fill="#132f45" text-anchor="start">How often did a failure signal a reversal?</text>
+<text x="34.00" y="392" font-size="19" font-weight="400" fill="#425e71" text-anchor="start">Separate diagnostic on noisy routes, after a success on a crossing that was favorable at the time.</text>
+<text x="34.00" y="438" font-size="17" font-weight="600" fill="#425e71" text-anchor="start">Time since success</text>
+<text x="248.00" y="438" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">0%</text>
+<path d="M248.00 453 L248.00 625" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="385.50" y="438" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">25%</text>
+<path d="M385.50 453 L385.50 625" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="523.00" y="438" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">50%</text>
+<path d="M523.00 453 L523.00 625" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="660.50" y="438" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">75%</text>
+<path d="M660.50 453 L660.50 625" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="798.00" y="438" font-size="16" font-weight="400" fill="#425e71" text-anchor="middle">100%</text>
+<path d="M798.00 453 L798.00 625" stroke="#d5e0e6" stroke-width="1" stroke-linecap="round"/>
+<text x="905.00" y="438" font-size="17" font-weight="700" fill="#006d60" text-anchor="end">Actual</text>
+<text x="1038.00" y="438" font-size="17" font-weight="700" fill="#ac3e27" text-anchor="end">Predicted</text>
+<text x="34.00" y="478" font-size="19" font-weight="400" fill="#132f45" text-anchor="start">1–2 turns</text>
+<path d="M321.77 472 L540.15 472" stroke="#93a9b8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="321.77" cy="472" r="6" stroke="#006d60" stroke-width="3" fill="#006d60"/>
+<circle cx="540.15" cy="472" r="6" stroke="#ac3e27" stroke-width="3" fill="#f6f9fa"/>
+<text x="905.00" y="478" font-size="19" font-weight="700" fill="#006d60" text-anchor="end">13.4%</text>
+<text x="1038.00" y="478" font-size="19" font-weight="700" fill="#ac3e27" text-anchor="end">53.1%</text>
+<text x="34.00" y="524" font-size="19" font-weight="400" fill="#132f45" text-anchor="start">3–5 turns</text>
+<path d="M426.76 518 L590.16 518" stroke="#93a9b8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="426.76" cy="518" r="6" stroke="#006d60" stroke-width="3" fill="#006d60"/>
+<circle cx="590.16" cy="518" r="6" stroke="#ac3e27" stroke-width="3" fill="#f6f9fa"/>
+<text x="905.00" y="524" font-size="19" font-weight="700" fill="#006d60" text-anchor="end">32.5%</text>
+<text x="1038.00" y="524" font-size="19" font-weight="700" fill="#ac3e27" text-anchor="end">62.2%</text>
+<text x="34.00" y="570" font-size="19" font-weight="400" fill="#132f45" text-anchor="start">6–10 turns</text>
+<path d="M548.80 564 L631.60 564" stroke="#93a9b8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="548.80" cy="564" r="6" stroke="#006d60" stroke-width="3" fill="#006d60"/>
+<circle cx="631.60" cy="564" r="6" stroke="#ac3e27" stroke-width="3" fill="#f6f9fa"/>
+<text x="905.00" y="570" font-size="19" font-weight="700" fill="#006d60" text-anchor="end">54.7%</text>
+<text x="1038.00" y="570" font-size="19" font-weight="700" fill="#ac3e27" text-anchor="end">69.7%</text>
+<text x="34.00" y="616" font-size="19" font-weight="400" fill="#132f45" text-anchor="start">11+ turns</text>
+<path d="M697.91 610 L668.48 610" stroke="#93a9b8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="697.91" cy="610" r="6" stroke="#006d60" stroke-width="3" fill="#006d60"/>
+<circle cx="668.48" cy="610" r="6" stroke="#ac3e27" stroke-width="3" fill="#f6f9fa"/>
+<text x="905.00" y="616" font-size="19" font-weight="700" fill="#006d60" text-anchor="end">81.8%</text>
+<text x="1038.00" y="616" font-size="19" font-weight="700" fill="#ac3e27" text-anchor="end">76.5%</text>
+</g>
+</svg>

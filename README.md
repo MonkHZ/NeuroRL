@@ -4,11 +4,11 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/routes/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/confidence/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
-Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or the woods in the newest experiment). The environment tracks food, health, injury and danger. We choose how much each outcome matters. Reinforcement learning estimates the future value of each choice from experience. The agent gets no points for being diverse.
+Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or the woods in the two-route experiments). The environment tracks food, health, injury and danger. We choose how much each outcome matters. Reinforcement learning estimates the future value of each choice from experience. The agent gets no points for being diverse.
 
 | Same successful gathering action near a predator | Hungry | Well fed |
 | --- | ---: | ---: |
@@ -20,7 +20,28 @@ In this [worked example](docs/rewards.md), the agent gains two food units withou
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
 
-## Which decisions should use escape information?
+## Should route confidence decide when to flee?
+
+**Separating when to flee from where to go improved survival but reduced diversity.** The agent can escape over a food-rich ridge or through safer woods. The better escape route changes twice without warning. We trained 96 new sets of policies and confidence models in Google Colab. The models learned from observed outcomes, with no labels telling them when a route changed.
+
+| How the agent uses escape history | Survival | Different successful patterns | Distinct patterns lasting both halves |
+| --- | ---: | ---: | ---: |
+| Ignores route history | 85.51% | 37.05% | 4.19% |
+| Full history helps decide when and where to flee | 83.71% | 43.46% | 4.59% |
+| Full history chooses the route after deciding to flee | 85.42% | 37.74% | 4.19% |
+| Only the latest outcome and its age choose the route | 85.40% | 37.86% | 4.19% |
+| Fixed reward weights | 93.25% | 35.63% | 5.18% |
+| Survival reward alone | 94.75% | 29.10% | 3.92% |
+
+The split agent made **1.22 fewer escape attempts** per episode and starved less often. This accounted for most of its 1.71-point survival gain over the joint decision. Variety fell 5.72 points. We measure variation in food and defense patterns among survivors from the same starting conditions. Simply switching between ridge and woods earns no diversity credit.
+
+**Was a failure just bad luck?** In a separate test on noisy routes, a failure within two turns of a success on a genuinely favorable crossing meant the route had changed only 13% of the time. After eleven or more turns that rose to 82%. The full model frequently overestimated the risk after short gaps. In play, longer memory added only **0.022 percentage points** of survival over the last outcome and its age when both agents used split decisions.
+
+![Survival and diversity tradeoff, and predicted versus observed changes by time since success](results/confidence/comparison.svg)
+
+[Results and uncertainty](results/confidence/) · [Study plan](docs/confidence.md) · [Colab training notebook](notebooks/NeuroRL-Confidence.ipynb)
+
+## Earlier test of which decisions should use escape information
 
 The forager can take a food-rich ridge or a more sheltered path through the woods. The route more likely to shake off a predator changes twice without warning. The agent remembers the outcome of its last attempted escape. Every crossing costs a turn and energy.
 
@@ -35,7 +56,7 @@ The forager can take a food-rich ridge or a more sheltered path through the wood
 
 ![Effect of escape information on survival, variety and persistence](results/routes/comparison.svg)
 
-**Why did choosing better routes cost lives?** The action-informed agent attempted 1.39 more escapes per episode and starved more often. In an exploratory replay, we let the agent use its learned recommendation only after deciding to cross. Survival was within 0.08 points of the baseline and variety rose 0.84 points. The next test will repeat this comparison on new training seeds.
+**Why did choosing better routes cost lives?** The action-informed agent attempted 1.39 more escapes per episode and starved more often. In an exploratory replay, we let the agent use its learned recommendation only after deciding to cross. Survival was within 0.08 points of the baseline and variety rose 0.84 points. The [new study](results/confidence/) repeated the comparison on fresh seeds.
 
 [Full results and uncertainty](results/routes/) · [Plan before training](docs/routes.md) · [Training notebook](notebooks/NeuroRL-Routes.ipynb)
 
@@ -87,8 +108,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Retest choosing a route only after deciding to escape, using fresh training seeds and unseen reversal schedules.
-2. Compare recent outcomes with longer memory and test whether persistent strategies generalize to unfamiliar maps.
+1. Test whether the time since a successful escape can help choose a route. Learn how much evidence to require before changing course.
+2. Test whether route confidence can guide the decision to flee selectively, especially when the agent needs a meal. Measure persistent strategies on unfamiliar maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
 
@@ -101,7 +122,7 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.routes
+python -B -m neurorl.forage.confidence
 ```
 
-The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/routes/#5-training-and-reproduction) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.
+The last command evaluates the saved Google Colab policies. See the [training and replay instructions](results/confidence/#training-and-reproduction) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.

@@ -1,6 +1,6 @@
 # Longer memory and learned confidence under surprise route changes
 
-[Earlier experiment](../results/routes/) · [Roadmap](roadmap.md)
+[Results](../results/confidence/) · [Earlier experiment](../results/routes/) · [Roadmap](roadmap.md)
 
 ## Questions and decisions fixed before training
 

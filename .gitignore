@@ -43,6 +43,12 @@
 !/results/routes/runtime.json
 !/results/routes/README.md
 !/results/routes/comparison.svg
+!/results/confidence/
+/results/confidence/*
+!/results/confidence/*.csv
+!/results/confidence/runtime.json
+!/results/confidence/README.md
+!/results/confidence/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md

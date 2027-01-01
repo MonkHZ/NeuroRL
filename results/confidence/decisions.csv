@@ -1,0 +1,4 @@
+first,other,survival,diversity,stable,passed
+long_split,long_joint,True,False,False,False
+long_split,short_split,True,True,True,True
+long_split,neither,False,True,True,False
