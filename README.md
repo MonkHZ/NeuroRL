@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/trust/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/meals/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -20,6 +20,36 @@ In this [worked example](docs/rewards.md), the agent gains two food units withou
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
 
+## Should the agent cancel an escape to eat?
+
+**Sometimes.** Across 128 fresh Google Colab training seeds, letting the forecast cancel an escape saved about **2.5 lives per 10,000 episodes** relative to using it only to choose a route. The 99.5% interval was +0.44 to +5.08. A learned cancellation rule gave no clear advantage over accepting every proposed cancellation.
+
+| Rule in two environments with surprise route changes | Survival | Different successful patterns | Persistent differences |
+| --- | ---: | ---: | ---: |
+| Choose a route after deciding to flee | 85.629% | 39.073% | 4.084% |
+| **Also accept every proposed cancellation** | **85.653%** | **39.166%** | **4.070%** |
+| Learn which cancellations to accept | 85.650% | 39.112% | 4.074% |
+| Learn whether crossing improves survival directly | 85.570% | 39.044% | 4.070% |
+| Learn the value of a missed meal separately | 85.535% | 39.156% | 4.079% |
+| Ignore route history | 85.749% | 38.323% | 4.116% |
+| Fixed reward weights | 93.281% | 35.541% | 5.351% |
+| Survival reward alone | 94.678% | 28.818% | 3.949% |
+
+**What does a missed meal cost?** We replayed a feeding attempt with the food withheld, keeping the same attack and danger draws. A learner estimated how much the opportunity mattered for survival. A second learner used the same information to predict whether crossing was better than staying. Both could start or cancel an escape.
+
+The separate estimate cost **3.49 lives per 10,000** compared with learning directly. The agent passed up more gathering attempts and died of starvation more often. Restricting both learners to cancellations left no clear difference in survival. Both comparisons met the diversity limits.
+
+We compare pairs of survivors from the same policy and starting conditions. They differ if they use different food or defense patterns. Persistent differences must last through both halves of each life. We allowed a loss below one percentage point in overall variety and half a point in persistent differences. **The small survival gain from cancellation still left the agent behind one that ignored route history.**
+
+![Escape cancellation and the cost of missed meals across ten comparisons](results/meals/comparison.svg)
+
+[Results and uncertainty](results/meals/) · [Study plan](docs/meals.md) · [Colab training notebook](notebooks/NeuroRL-Meals.ipynb)
+
+## Earlier experiments
+
+<details>
+<summary>Learning when to trust an escape forecast</summary>
+
 ## Can the agent learn when to trust an escape forecast?
 
 **The agent learned when to change its mind. The added context brought no survival advantage over keeping escape timing separate.** In Google Colab we trained 96 independent sets of policies. At 1.79 million disputed decisions we tried both choices in a simulator and recorded which agent lived. The new rule used confidence, hunger, recent danger and time since the last successful escape to decide whether to follow the forecast.
@@ -33,13 +63,13 @@ The broader design proposes **alarm, stress, patience, attention, bond and likin
 
 Against the first rule, the learned agent preserved both measures of diversity and lost 0.047 percentage points of survival. Against the second, it gained 1.72 points of survival and lost 3.57 points of variety. We compare food and defense patterns among survivors from the same starting conditions. Persistent differences must last across both halves of each episode.
 
-**A narrower use looks promising.** In a follow-up on fresh episodes we let the forecast cancel an escape but never start one. The learned veto preserved diversity and gained about two survivors per 10,000 episodes over using the forecast for route choice alone. A simpler rule accepting every proposed cancellation performed at least as well. This exploratory result needs a repeat with fresh training seeds.
+**A narrower use looks promising.** In a follow-up on fresh episodes we let the forecast cancel an escape but never start one. The learned veto preserved diversity and gained about two survivors per 10,000 episodes over using the forecast for route choice alone. A simpler rule accepting every proposed cancellation performed at least as well. The [fresh-seed replication](results/meals/) above confirmed this small effect.
 
 ![Forecast timing and cancellation effects on survival and variety](results/trust/comparison.svg)
 
 [Results and uncertainty](results/trust/) · [Study plan](docs/trust.md) · [Colab training notebook](notebooks/NeuroRL-Trust.ipynb)
 
-## Earlier experiments
+</details>
 
 <details>
 <summary>Longer memory and how to tell bad luck from a route reversal</summary>
@@ -145,8 +175,8 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Repeat the cancellation test on new training seeds. Compare a simple veto against the learned veto, separate decisions and no route evidence.
-2. Test whether accounting for missed meals helps the agent decide when an extra escape is worth it. Measure persistent strategies on unfamiliar maps.
+1. Test whether requiring stronger evidence before starting an extra escape protects feeding opportunities. Keep simple cancellation and ignoring route history as controls.
+2. Compare persistent strategies on unfamiliar maps after matching survival on separate validation maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
 
@@ -159,8 +189,8 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.trust
-python -B -m neurorl.forage.trust_veto
+python -B -m neurorl.forage.meal_cost --workers 2
+python -B tools/plot_meals.py
 ```
 
-The last two commands replay the main and exploratory tests from the saved Colab policies. See the [training and replay instructions](results/trust/#reproduction-and-data) to repeat the experiment. The [earlier stress study](results/recovery/) has its own replay instructions.
+The last two commands replay the saved Colab policies and redraw the figure. The [training and replay instructions](results/meals/#reproduction-and-data) include the notebook, inputs and results. See also the [earlier timing test](results/trust/#reproduction-and-data) and [stress study](results/recovery/).

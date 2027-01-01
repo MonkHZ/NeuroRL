@@ -1,0 +1,11 @@
+first,other,survival,diversity,stable,passed
+simple_veto,split,True,True,True,True
+learned_veto,split,True,True,True,True
+confidence_veto,split,True,True,True,True
+simple_veto,neither,False,True,True,False
+learned_veto,simple_veto,False,True,True,False
+meal_veto,simple_veto,False,True,True,False
+meal_veto,direct_veto,False,True,True,False
+meal,direct,False,True,True,False
+meal,full,False,True,True,False
+meal,simple_veto,False,True,True,False

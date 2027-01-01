@@ -55,6 +55,12 @@
 !/results/trust/runtime.json
 !/results/trust/README.md
 !/results/trust/comparison.svg
+!/results/meals/
+/results/meals/*
+!/results/meals/*.csv
+!/results/meals/runtime.json
+!/results/meals/README.md
+!/results/meals/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md

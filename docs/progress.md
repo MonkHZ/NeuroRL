@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/trust/) asks if an agent can learn when to use route confidence to change its mind about fleeing. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/meals/) repeats the escape cancellation test with 128 fresh training seeds and measures the value of a missed meal. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -12,7 +12,8 @@ The [latest study](../results/trust/) asks if an agent can learn when to use rou
 | Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
 | Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
 | Can the agent learn to regulate stress? | Yes. It outperformed automatic recovery. Estimating escape effectiveness gave no additional survival advantage over pooled learning. |
-| Should route confidence decide when to flee? | Selective use preserved diversity but lost a little survival against separate decisions. Letting the forecast cancel escapes only gave a small exploratory gain. |
+| Should route confidence decide when to flee? | Accepting proposed cancellations saved 2.50 lives per 10,000 over using forecasts for route choice alone. Ignoring route history still gave better survival. |
+| Did learning the cost of a missed meal help? | It preserved measured diversity but cost 3.49 lives per 10,000 relative to learning directly from the same paired survival outcomes. |
 
 ## 1. What the agent learns
 
@@ -214,7 +215,17 @@ We trained 96 sets of policies on Google Colab. The timing rule learned from 1,7
 
 [Results and uncertainty](../results/trust/) · [Main plan](trust.md) · [Follow-up plan](trust-veto.md) · [Notebook](../notebooks/NeuroRL-Trust.ipynb)
 
-## 14. What is ready and what comes next?
+## 14. Replicating cancellation and learning the cost of missed meals
+
+We trained 128 fresh policy sets in Colab and replayed 14 rules across four environments. The [plan](meals.md) specified ten comparisons. All three cancellation rules passed against using a forecast only to select a route. The simple veto saved 2.50 lives per 10,000 (99.5% interval +0.44 to +5.08). Variety rose 0.093 percentage points while persistent differences fell 0.014 points, within the planned limits.
+
+At 2.72 million disputed training decisions the simulator compared crossing, staying and staying without food on that turn. One learner estimated the value of food separately. Another fit the survival difference directly using the same features. The food estimate was close on average in separate probes, with a predicted benefit of 1.31 points and an observed 1.35. The agent undervalued food when very hungry.
+
+With freedom to start and cancel escapes, the meal learner passed up roughly 302 more feeding attempts per 10,000 lives. It lost 3.49 survivors per 10,000 against direct learning (−6.24 to −1.05) while staying inside both diversity limits. With cancellations only the estimate was −0.36 (−1.37 to +0.30). The adaptive agent without route evidence survived 85.749% of lives, ahead of simple cancellation at 85.653%. Survival reward alone reached 94.678%.
+
+[Results and analysis](../results/meals/) · [Training notebook](../notebooks/NeuroRL-Meals.ipynb)
+
+## 15. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -222,7 +233,7 @@ The earlier foraging studies evaluated survival from transition probabilities. T
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **When should the agent cancel a crossing?** Repeat the simple and learned vetoes with new training seeds. Check whether passing up a good meal explains the cost of extra escapes.
+1. **When is an additional crossing justified?** Require stronger evidence for starting an escape, compare with simple cancellation and no route history, and check the food estimates on low-energy decisions.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

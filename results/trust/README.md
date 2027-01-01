@@ -122,7 +122,7 @@ We [recorded the follow-up](https://github.com/MonkHZ/NeuroRL/blob/eb85d9244ce3a
 
 The learned veto added about **two survivors per 10,000 episodes** relative to split. Its variety difference was +0.121 points [+0.035, +0.218] and persistent differences changed by +0.0002 points [−0.0145, +0.0154]. Both stayed within the planned tolerances. Accepting every proposed cancellation reached a slightly higher survival estimate. The learned veto's survival difference from that simple rule was −0.0069 points [−0.0170, +0.0027]. The adaptive agent without route evidence still survived more often than the learned veto.
 
-Intervals in this section are descriptive. We chose the intervention after examining the main results and reused the same trained policies. The next test needs fresh training seeds, with a simple veto specified in advance.
+Intervals in this section are descriptive. We chose the intervention after examining the main results and reused the same trained policies. The [subsequent replication](../meals/) specified the simple veto in advance and repeated the test on 128 fresh training seeds.
 
 ## Reproduction and data
 

@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/trust/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/meals/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The [learned timing study](../results/trust/) found that letting confidence cancel a crossing deserves a fresh test. Letting the same rule initiate extra escapes cost lives. The cancellation result was exploratory and a simple rule performed at least as well as the learned one.
+The [128-seed replication](../results/meals/) confirmed a small survival gain from allowing an escape forecast to cancel a crossing. Estimating meal costs separately led to more skipped gathers and lower survival than a matched learner trained directly on survival differences. Ignoring route history remains a strong control.
 
 ## Completed
 
@@ -21,14 +21,15 @@ The [learned timing study](../results/trust/) found that letting confidence canc
 - [x] [Check whether failures signal changes](../results/confidence/#can-the-agent-tell-bad-luck-from-a-change). Tested a failure alone, the gap from a previous success and the entire history. Included stable and frequently changing routes during play. The full filter still flagged about 80% of unlucky failures as reversals.
 - [x] [Learn when to trust an escape forecast](../results/trust/). Compared hunger, recent danger, time since escape and confidence alone. The full rule changed decisions but failed the joint survival and diversity test.
 - [x] [Trace the first differing decision and test cancellation alone](../results/trust/#exploratory-replay-with-cancellations-only). The learned veto gained 0.019 survival points over separate decisions. A simple veto gained 0.026 points in the same exploratory replay.
+- [x] [Repeat the cancellation test on fresh Colab seeds](../results/meals/#ten-planned-comparisons). All three vetoes improved survival relative to using forecasts only for route choice and passed both diversity limits. Learning which cancellations to accept gave no clear extra gain.
+- [x] [Estimate the cost of passing up a meal](../results/meals/#where-were-lives-lost). The separate estimate lost 3.49 lives per 10,000 against direct learning. Restricting both learners to cancellations showed no clear advantage. We tracked later meals, injuries, starvation and the first decision that differed.
 
 ## 1. Can the agent act on uncertainty without sacrificing variety?
 
-- [ ] **Replicate cancellation first.** Use fresh Colab training seeds and new switch schedules. Compare a simple veto, a learned veto and a confidence-only veto against always split and no route history. Keep the survival and diversity criteria, report effect sizes per 10,000 lives and test whether the gain justifies another learner.
-
+- [ ] **Require stronger evidence to initiate an escape.** Keep the simple cancellation rule. Test an additional crossing only when the estimated survival benefit clears a threshold chosen on separate validation seeds. Compare with never adding a crossing, direct learning and ignoring route information entirely. Freeze the rule before testing and report survival per 10,000 lives, both diversity limits and skipped gathers.
+- [ ] **Check where the food estimate fails.** Collect more low-energy examples during training and vary abundance independently of the proposed action. Measure prediction error where a policy actually recommends crossing. Compare one-change replays with following the learned policy for the rest of the episode.
 - [ ] **Start with a simple timing control.** Compare the last outcome, a success–failure pair with its time gap, a three-attempt vote and the full filter on common observations. Test the pair in play, defining a fallback when no preceding success exists. It has only been tested on selected failures so far.
 - [ ] **Learn when to trust the estimate.** Use independent training and validation runs for calibration. Include all observed failures alongside the selected subset. Check short and long gaps separately, then freeze thresholds before testing. Compare false alarms at matched rates of missed changes. Keep hidden route labels out of the playing agent.
-- [ ] **Measure the cost of leaving a meal.** Separate extra crossings that replace gathering, hunting and shelter. Test whether the value of the missed opportunity improves decisions beyond energy and confidence alone. Track time to the next meal, starvation, injury and continuous differences, including fixed and survival-only controls.
 - [ ] **Relax the environment assumptions.** Let the two routes have independent, unequal reliabilities, including periods when both or neither works. Vary the timing of changes outside the original windows. Charge every exploratory crossing to survival.
 
 ## 2. Look for strategies that last

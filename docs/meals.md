@@ -1,6 +1,6 @@
 # Replication of escape cancellation and a test of missed meals
 
-[Earlier results](../results/trust/) · [Roadmap](roadmap.md)
+[Completed study](../results/meals/) · [Earlier results](../results/trust/) · [Roadmap](roadmap.md)
 
 ## Questions fixed before fitting
 
