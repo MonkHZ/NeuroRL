@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/meals/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/threshold/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -19,6 +19,34 @@ Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or 
 In this [worked example](docs/rewards.md), the agent gains two food units without injury. A hungry agent values food more and can afford less delay. The extra penalty for taking a risk is strongest when the agent has both recent experience of danger and enough energy to wait.
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
+
+## Should a forecast be allowed to start an extra escape?
+
+**Requiring stronger evidence helped. Cancellation alone still did better.** A forager that would normally stay sometimes sees a promising escape route. We tested whether it should flee only when it predicts a large enough improvement in its chance of surviving to turn 60. Every rule in the first three rows accepts all proposed cancellations.
+
+We trained 160 new policy sets on Google Colab. The first 32 selected a cutoff of **more than 1 percentage point** of predicted survival gain. We published that choice before testing the other 128.
+
+| Rule for using the forecast | Survival | Different successful patterns | Persistent differences |
+| --- | ---: | ---: | ---: |
+| Start an extra crossing for any positive gain | 85.295% | 40.095% | 4.220% |
+| Start one only above the 1-point cutoff | 85.357% | 39.876% | 4.189% |
+| **Allow cancellations only** | **85.371%** | **39.901%** | **4.186%** |
+| Ignore route evidence | 85.432% | 39.141% | 4.228% |
+| Fixed reward weights | 93.236% | 36.644% | 5.274% |
+| Survival reward alone | 94.748% | 28.994% | 3.960% |
+
+The cutoff saved **6.23 lives per 10,000** compared with accepting any positive estimate. The agent passed up 93.5% fewer feeding attempts. Compared with cancellation alone, it lost **1.33 lives per 10,000**. Many remaining extra crossings replaced shelter.
+
+Both diversity measures stayed within the preset limits. Variety fell 0.218 percentage points against the zero cutoff and persistent differences fell 0.031 points. We allow losses below 1 and 0.5 points respectively. Variety compares food and defense patterns between survivors from the same policy and starting conditions. Persistent differences must last across both halves of each life.
+
+![Survival and behavior as the threshold for starting an escape rises](results/threshold/comparison.svg)
+
+[Results and uncertainty](results/threshold/) · [Study plan](docs/threshold.md) · [Colab training notebook](notebooks/NeuroRL-Threshold.ipynb)
+
+## Earlier experiments
+
+<details>
+<summary>Escape cancellation and the cost of a missed meal</summary>
 
 ## Should the agent cancel an escape to eat?
 
@@ -45,7 +73,7 @@ We compare pairs of survivors from the same policy and starting conditions. They
 
 [Results and uncertainty](results/meals/) · [Study plan](docs/meals.md) · [Colab training notebook](notebooks/NeuroRL-Meals.ipynb)
 
-## Earlier experiments
+</details>
 
 <details>
 <summary>Learning when to trust an escape forecast</summary>
@@ -175,7 +203,7 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Test whether requiring stronger evidence before starting an extra escape protects feeding opportunities. Keep simple cancellation and ignoring route history as controls.
+1. Test when route history helps. Compare the simple cancellation rule with ignoring route history across different levels of noise and change. Check the predicted gains on separate data.
 2. Compare persistent strategies on unfamiliar maps after matching survival on separate validation maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
@@ -189,8 +217,9 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.meal_cost --workers 2
-python -B tools/plot_meals.py
+python -B -m neurorl.forage.threshold --workers 2
+python -B -m neurorl.forage.threshold_followup --workers 2
+python -B tools/plot_threshold.py
 ```
 
-The last two commands replay the saved Colab policies and redraw the figure. The [training and replay instructions](results/meals/#reproduction-and-data) include the notebook, inputs and results. See also the [earlier timing test](results/trust/#reproduction-and-data) and [stress study](results/recovery/).
+The last three commands repeat threshold selection, held-out testing and the exploratory replay from saved fits, then redraw the chart. See the [reproduction guide](results/threshold/#reproduction-and-data), [previous meal study](results/meals/) and [stress study](results/recovery/).

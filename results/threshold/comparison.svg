@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 598" role="img" aria-labelledby="title description">
+<title id="title">Survival by minimum evidence for starting an extra escape</title>
+<desc id="description">Stronger thresholds reduce skipped meals. All finite thresholds have lower estimated survival than cancellation alone. The chosen one-point threshold cost 1.33 lives per 10,000 compared with cancellation alone.</desc>
+<rect width="1130" height="598" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif">
+<text x="25" y="40" fill="#132f45" font-size="29" font-weight="bold" text-anchor="start">Cancellation alone had the highest survival in the sweep</text>
+<text x="25" y="72" fill="#435e72" font-size="18" font-weight="normal" text-anchor="start">Held-out results across 128 training seeds  /  All rules accept the same proposed cancellations.</text>
+<text x="25" y="114" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">Minimum gain</text>
+<text x="25" y="138" fill="#435e72" font-size="15" font-weight="normal" text-anchor="start">to start an escape</text>
+<text x="211" y="114" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">Survivors per 10,000 vs cancellation alone</text>
+<text x="705" y="114" fill="#132f45" font-size="16" font-weight="bold" text-anchor="middle">Extra starts</text>
+<text x="705" y="138" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">per 10,000</text>
+<text x="814" y="114" fill="#132f45" font-size="16" font-weight="bold" text-anchor="middle">Skipped feeds</text>
+<text x="814" y="138" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">per 10,000</text>
+<text x="933" y="114" fill="#132f45" font-size="16" font-weight="bold" text-anchor="middle">Variety</text>
+<text x="933" y="138" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">among pairs</text>
+<text x="1057" y="114" fill="#132f45" font-size="16" font-weight="bold" text-anchor="middle">Persistent</text>
+<text x="1057" y="138" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">differences</text>
+<rect x="14" y="157" width="1102" height="47" fill="#ffffff"/>
+<rect x="14" y="205" width="1102" height="47" fill="#eef3f6"/>
+<rect x="14" y="253" width="1102" height="47" fill="#ffffff"/>
+<rect x="14" y="301" width="1102" height="47" fill="#d9f2ea"/>
+<rect x="14" y="349" width="1102" height="47" fill="#ffffff"/>
+<rect x="14" y="397" width="1102" height="47" fill="#eef3f6"/>
+<rect x="14" y="445" width="1102" height="47" fill="#ffffff"/>
+<text x="203" y="144" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">−12</text>
+<path d="M203 152V492" stroke="#c4d4dd" stroke-width="1.3"/>
+<text x="281" y="144" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">−9</text>
+<path d="M281 152V492" stroke="#c4d4dd" stroke-width="1.3"/>
+<text x="359" y="144" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">−6</text>
+<path d="M359 152V492" stroke="#c4d4dd" stroke-width="1.3"/>
+<text x="437" y="144" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">−3</text>
+<path d="M437 152V492" stroke="#c4d4dd" stroke-width="1.3"/>
+<text x="515" y="144" fill="#435e72" font-size="14" font-weight="normal" text-anchor="middle">0</text>
+<path d="M515 152V492" stroke="#132f45" stroke-width="1.3"/>
+<text x="25" y="186" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">0 pp</text>
+<path d="M245.47 180H389.78" stroke="#132f45" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="318.62" cy="180" r="5.8" fill="#132f45"/>
+<text x="613" y="186" fill="#132f45" font-size="17" font-weight="bold" text-anchor="end">−7.55</text>
+<text x="705" y="186" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">2,033.1</text>
+<text x="814" y="186" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">722.8</text>
+<text x="933" y="186" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">40.095%</text>
+<text x="1057" y="186" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.220%</text>
+<text x="25" y="234" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">0.25 pp</text>
+<path d="M372.67 228H466.65" stroke="#132f45" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="420.28" cy="228" r="5.8" fill="#132f45"/>
+<text x="613" y="234" fill="#132f45" font-size="17" font-weight="bold" text-anchor="end">−3.64</text>
+<text x="705" y="234" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">1,134.1</text>
+<text x="814" y="234" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">257.4</text>
+<text x="933" y="234" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">39.990%</text>
+<text x="1057" y="234" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.208%</text>
+<text x="25" y="282" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">0.5 pp</text>
+<path d="M409.87 276H491.94" stroke="#132f45" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="452.27" cy="276" r="5.8" fill="#132f45"/>
+<text x="613" y="282" fill="#132f45" font-size="17" font-weight="bold" text-anchor="end">−2.41</text>
+<text x="705" y="282" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">671.6</text>
+<text x="814" y="282" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">114.1</text>
+<text x="933" y="282" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">39.911%</text>
+<text x="1057" y="282" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.196%</text>
+<text x="25" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="start">1 pp   selected</text>
+<path d="M449.79 324H507.81" stroke="#006958" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="480.53" cy="324" r="5.8" fill="#006958"/>
+<text x="613" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="end">−1.33</text>
+<text x="705" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="middle">283.9</text>
+<text x="814" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="middle">46.8</text>
+<text x="933" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="middle">39.876%</text>
+<text x="1057" y="330" fill="#006958" font-size="17" font-weight="bold" text-anchor="middle">4.189%</text>
+<text x="25" y="378" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">2 pp</text>
+<path d="M475.33 372H520.95" stroke="#132f45" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="500.12" cy="372" r="5.8" fill="#132f45"/>
+<text x="613" y="378" fill="#132f45" font-size="17" font-weight="bold" text-anchor="end">−0.57</text>
+<text x="705" y="378" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">49.7</text>
+<text x="814" y="378" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">14.9</text>
+<text x="933" y="378" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">39.886%</text>
+<text x="1057" y="378" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.189%</text>
+<text x="25" y="426" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">4 pp</text>
+<path d="M483.26 420H519.96" stroke="#132f45" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="504.34" cy="420" r="5.8" fill="#132f45"/>
+<text x="613" y="426" fill="#132f45" font-size="17" font-weight="bold" text-anchor="end">−0.41</text>
+<text x="705" y="426" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">9.2</text>
+<text x="814" y="426" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">3.3</text>
+<text x="933" y="426" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">39.895%</text>
+<text x="1057" y="426" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.186%</text>
+<text x="25" y="474" fill="#132f45" font-size="17" font-weight="bold" text-anchor="start">Cancellation only</text>
+<text x="613" y="474" fill="#435e72" font-size="16" font-weight="normal" text-anchor="end">Reference</text>
+<text x="705" y="474" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">0.0</text>
+<text x="814" y="474" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">0.0</text>
+<text x="933" y="474" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">39.901%</text>
+<text x="1057" y="474" fill="#132f45" font-size="17" font-weight="normal" text-anchor="middle">4.186%</text>
+<text x="25" y="529" fill="#006958" font-size="18" font-weight="bold" text-anchor="start">The selected rule requires more than a 1 percentage point (pp) predicted survival gain.</text>
+<text x="25" y="558" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">Lines show 98⅓% paired intervals. The sweep is descriptive outside the planned comparisons.</text>
+<text x="25" y="581" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">A skipped attempt is a gather or hunt replaced by an extra crossing. Finding food was never guaranteed.</text>
+</g>
+</svg>

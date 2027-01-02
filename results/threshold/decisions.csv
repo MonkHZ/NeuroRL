@@ -1,0 +1,4 @@
+first,other,survival,diversity,stable,passed
+bp100,zero,True,True,True,True
+bp100,simple_veto,False,True,True,False
+bp100,neither,False,True,True,False

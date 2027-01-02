@@ -1,6 +1,6 @@
 # How much evidence should start an extra escape?
 
-[Previous results](../results/meals/) · [Roadmap](roadmap.md)
+[Completed study](../results/threshold/) · [Previous results](../results/meals/) · [Roadmap](roadmap.md)
 
 ## Question and decision rule
 

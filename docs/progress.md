@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/meals/) repeats the escape cancellation test with 128 fresh training seeds and measures the value of a missed meal. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/threshold/) measures how much evidence the agent should require before starting an extra escape. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -14,6 +14,7 @@ The [latest study](../results/meals/) repeats the escape cancellation test with 
 | Can the agent learn to regulate stress? | Yes. It outperformed automatic recovery. Estimating escape effectiveness gave no additional survival advantage over pooled learning. |
 | Should route confidence decide when to flee? | Accepting proposed cancellations saved 2.50 lives per 10,000 over using forecasts for route choice alone. Ignoring route history still gave better survival. |
 | Did learning the cost of a missed meal help? | It preserved measured diversity but cost 3.49 lives per 10,000 relative to learning directly from the same paired survival outcomes. |
+| Does stronger evidence help? | A one-point cutoff saved 6.23 lives per 10,000 over accepting any positive estimate but lost 1.33 against cancellation alone. The diversity limits passed. |
 
 ## 1. What the agent learns
 
@@ -225,7 +226,17 @@ With freedom to start and cancel escapes, the meal learner passed up roughly 302
 
 [Results and analysis](../results/meals/) · [Training notebook](../notebooks/NeuroRL-Meals.ipynb)
 
-## 15. What is ready and what comes next?
+## 15. How strong should the evidence be before fleeing?
+
+We trained 32 validation and 128 test policy sets in Colab. Validation selected a predicted survival gain above 1 percentage point before a forecast could initiate a crossing. We kept the simple cancellation mechanism and tested 13 policies across four environments. The [threshold study](../results/threshold/) covers 20,447,232 scored agent episodes.
+
+- **Better than accepting every positive prediction.** Survival improved from 85.295% to 85.357%, up 6.23 lives per 10,000 [3.71, 8.87]. Skipped feeding attempts fell 93.5%. Variety fell 0.218 points and persistent differences fell 0.031 points. Both stayed within tolerance.
+- **Cancellation alone still led.** It saved another 1.33 lives per 10,000 [0.28, 2.51]. Of the 139 net losses on matched episodes, 100 came from lives where the first difference replaced shelter. A [fresh exploratory replay](../results/threshold/#exploratory-replay-on-fresh-episodes) recovered part of the loss by protecting shelter. Neither restriction beat cancellation alone.
+- **The estimate was optimistic.** In 7,660 separate probes above the cutoff the agent predicted an average gain of 1.64 points. The measured gain was 0.026 points. Relative to ignoring route evidence, the selected rule lost 7.49 lives per 10,000 overall. The direction differed between the clearer and noisier two-change settings.
+
+[Full analysis](../results/threshold/) · [Plan](threshold.md) · [Training notebook](../notebooks/NeuroRL-Threshold.ipynb)
+
+## 16. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -233,7 +244,7 @@ The earlier foraging studies evaluated survival from transition probabilities. T
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **When is an additional crossing justified?** Require stronger evidence for starting an escape, compare with simple cancellation and no route history, and check the food estimates on low-energy decisions.
+1. **When should the agent rely on route history?** Compare selective use against simple cancellation and ignoring route evidence. Check calibration on held-out observations and avoid using hidden route labels in play.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.
