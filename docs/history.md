@@ -1,6 +1,6 @@
 # When should the forager follow its route history?
 
-[Previous result](../results/threshold/) · [Roadmap](roadmap.md)
+[Completed study](../results/history/) · [Previous result](../results/threshold/) · [Roadmap](roadmap.md)
 
 ## Question fixed before fitting
 

@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/threshold/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/history/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -19,6 +19,34 @@ Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or 
 In this [worked example](docs/rewards.md), the agent gains two food units without injury. A hungry agent values food more and can afford less delay. The extra penalty for taking a risk is strongest when the agent has both recent experience of danger and enough energy to wait.
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
+
+## Can the agent learn when to trust route history?
+
+**It adjusted to changing conditions and survived more often than agents that always followed or always ignored the forecast.** The survival and diversity criteria passed together only against ignoring history. A simpler learner that saw the recommendation and the agent's immediate situation had the highest survival among the adaptive policies.
+
+We trained 32 validation and 128 test policy sets on Google Colab. Eight environments varied how reliable the two escape routes were and how often the safer route reversed. Four changed both conditions midlife without warning. The agent could use its forecast to choose a route or cancel an escape. It never saw the true change times or reliability.
+
+| How the agent responds to a recommendation | Survival | Successful variety | Persistent differences |
+| --- | ---: | ---: | ---: |
+| **Learn from context and route history** | **85.773%** | **38.529%** | **3.974%** |
+| Learn from context and the proposed actions | 85.813% | 38.370% | 3.974% |
+| Always follow | 85.594% | 39.258% | 3.973% |
+| Ignore route history | 85.598% | 38.887% | 4.031% |
+| Fixed reward weights | 93.233% | 35.181% | 5.011% |
+| Survival reward alone | 94.751% | 29.481% | 3.999% |
+
+Against ignoring history, the full learner saved **17.48 lives per 10,000**. Both diversity measures declined slightly, within the allowed losses of 1 percentage point for variety and 0.5 points for persistence. Against always following, it saved **17.92 lives per 10,000**, but the uncertainty interval allowed a variety loss of 1.03 points.
+
+The comparison with the context learner isolates the extra history inputs. They increased successful variety by 0.160 percentage points and cost 4.04 lives per 10,000. Variety compares food and defense patterns among survivors of one policy from the same starting conditions. Persistent differences must last through both halves of each life.
+
+![How often route advice was accepted and whether each comparison passed](results/history/comparison.svg)
+
+[Results and uncertainty](results/history/) · [Plan](docs/history.md) · [Run in Colab](https://colab.research.google.com/github/MonkHZ/NeuroRL/blob/main/notebooks/NeuroRL-History.ipynb)
+
+## Earlier experiments
+
+<details>
+<summary>How much evidence should it take to start an extra escape?</summary>
 
 ## Should a forecast be allowed to start an extra escape?
 
@@ -43,7 +71,7 @@ Both diversity measures stayed within the preset limits. Variety fell 0.218 perc
 
 [Results and uncertainty](results/threshold/) · [Study plan](docs/threshold.md) · [Colab training notebook](notebooks/NeuroRL-Threshold.ipynb)
 
-## Earlier experiments
+</details>
 
 <details>
 <summary>Escape cancellation and the cost of a missed meal</summary>
@@ -203,7 +231,7 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Test when route history helps. Compare the simple cancellation rule with ignoring route history across different levels of noise and change. Check the predicted gains on separate data.
+1. Test whether route history still adds successful variety at matched survival. Compare the context learner with and without extra history observations, including a control that uses advice equally often.
 2. Compare persistent strategies on unfamiliar maps after matching survival on separate validation maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
@@ -217,9 +245,9 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.threshold --workers 2
-python -B -m neurorl.forage.threshold_followup --workers 2
-python -B tools/plot_threshold.py
+python -B -m neurorl.forage.history --workers 2
+python -B -m neurorl.forage.history_analysis
+python -B tools/plot_history.py
 ```
 
-The last three commands repeat threshold selection, held-out testing and the exploratory replay from saved fits, then redraw the chart. See the [reproduction guide](results/threshold/#reproduction-and-data), [previous meal study](results/meals/) and [stress study](results/recovery/).
+The last three commands reproduce validation, testing and the analysis of changing conditions from saved fits, then redraw the chart. See the [reproduction guide](results/history/#reproduction-and-data), [escape threshold study](results/threshold/) and [stress study](results/recovery/).

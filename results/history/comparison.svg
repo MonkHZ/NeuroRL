@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 666" role="img" aria-labelledby="title desc">
+<title id="title">How often did the agent trust route history?</title>
+<desc id="desc">Acceptance rises when routes become reliable and falls when they become noisy. The full learner passes all criteria against ignoring history only.</desc>
+<rect width="1120" height="666" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif">
+<text x="28" y="40" fill="#132e41" font-size="29" font-weight="bold" text-anchor="start">The agent changed how often it followed route advice</text>
+<text x="28" y="72" fill="#435e72" font-size="18" font-weight="normal" text-anchor="start">Share of disputed decisions accepted on separate, matched histories in two opposite transitions</text>
+<text x="78" y="304" fill="#435e72" font-size="15" font-weight="normal" text-anchor="end">52%</text>
+<path d="M93 299L750 299" stroke="#d9e3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="259" fill="#435e72" font-size="15" font-weight="normal" text-anchor="end">53%</text>
+<path d="M93 254L750 254" stroke="#d9e3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="214" fill="#435e72" font-size="15" font-weight="normal" text-anchor="end">54%</text>
+<path d="M93 209L750 209" stroke="#d9e3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="169" fill="#435e72" font-size="15" font-weight="normal" text-anchor="end">55%</text>
+<path d="M93 164L750 164" stroke="#d9e3e9" stroke-width="1" stroke-linecap="round"/>
+<text x="78" y="124" fill="#435e72" font-size="15" font-weight="normal" text-anchor="end">56%</text>
+<path d="M93 119L750 119" stroke="#d9e3e9" stroke-width="1" stroke-linecap="round"/>
+<path d="M790 142L822 142" stroke="#006956" stroke-width="4" stroke-linecap="round"/>
+<circle cx="806" cy="142" r="5" fill="#006956"/>
+<text x="790" y="171" fill="#006956" font-size="18" font-weight="bold" text-anchor="start">Routes became easier to predict</text>
+<text x="790" y="195" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">Noisy, fast flips → clear, slow flips</text>
+<path d="M145 242.95L415 210.31" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M415 210.31L685 188.96" stroke="#006956" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="145" cy="242.95" r="6" fill="#006956"/>
+<text x="145" y="263.95" fill="#006956" font-size="16" font-weight="bold" text-anchor="middle">53.25%</text>
+<circle cx="415" cy="210.31" r="6" fill="#006956"/>
+<text x="415" y="231.31" fill="#006956" font-size="16" font-weight="bold" text-anchor="middle">53.97%</text>
+<circle cx="685" cy="188.96" r="6" fill="#006956"/>
+<text x="685" y="176.96" fill="#006956" font-size="16" font-weight="bold" text-anchor="middle">54.45%</text>
+<path d="M790 237L822 237" stroke="#ad4424" stroke-width="4" stroke-linecap="round"/>
+<circle cx="806" cy="237" r="5" fill="#ad4424"/>
+<text x="790" y="266" fill="#ad4424" font-size="18" font-weight="bold" text-anchor="start">Routes became harder to predict</text>
+<text x="790" y="290" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">Clear, slow flips → noisy, fast flips</text>
+<path d="M145 135.03L415 164.78" stroke="#ad4424" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M415 164.78L685 283.77" stroke="#ad4424" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="145" cy="135.03" r="6" fill="#ad4424"/>
+<text x="145" y="123.03" fill="#ad4424" font-size="16" font-weight="bold" text-anchor="middle">55.64%</text>
+<circle cx="415" cy="164.78" r="6" fill="#ad4424"/>
+<text x="415" y="152.78" fill="#ad4424" font-size="16" font-weight="bold" text-anchor="middle">54.98%</text>
+<circle cx="685" cy="283.77" r="6" fill="#ad4424"/>
+<text x="685" y="305.77" fill="#ad4424" font-size="16" font-weight="bold" text-anchor="middle">52.34%</text>
+<text x="145" y="341" fill="#132e41" font-size="17" font-weight="bold" text-anchor="middle">Before change</text>
+<text x="415" y="341" fill="#132e41" font-size="17" font-weight="bold" text-anchor="middle">First 10 turns</text>
+<text x="685" y="341" fill="#132e41" font-size="17" font-weight="bold" text-anchor="middle">Later turns</text>
+<path d="M28 370L1092 370" stroke="#aec2cc" stroke-width="1" stroke-linecap="round"/>
+<text x="28" y="408" fill="#132e41" font-size="24" font-weight="bold" text-anchor="start">Survival and diversity across all eight settings</text>
+<text x="28" y="443" fill="#435e72" font-size="16" font-weight="bold" text-anchor="start">Full learner compared with</text>
+<text x="330" y="443" fill="#435e72" font-size="16" font-weight="bold" text-anchor="start">Net survivors per 10,000</text>
+<text x="799" y="443" fill="#435e72" font-size="16" font-weight="bold" text-anchor="middle">Variety (pp)</text>
+<text x="924" y="443" fill="#435e72" font-size="16" font-weight="bold" text-anchor="middle">Persistent (pp)</text>
+<text x="1051" y="443" fill="#435e72" font-size="16" font-weight="bold" text-anchor="middle">Passed</text>
+<path d="M402 456L402 581" stroke="#435e72" stroke-width="1" stroke-linecap="round"/>
+<text x="28" y="481" fill="#132e41" font-size="17" font-weight="bold" text-anchor="start">Ignoring route history</text>
+<path d="M505.47 475L616.19 475" stroke="#006956" stroke-width="4" stroke-linecap="round"/>
+<circle cx="559.33" cy="475" r="6" fill="#006956"/>
+<text x="715" y="481" fill="#006956" font-size="18" font-weight="bold" text-anchor="end">+17.48</text>
+<text x="799" y="481" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">−0.358</text>
+<text x="924" y="481" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">−0.058</text>
+<text x="1051" y="481" fill="#006956" font-size="17" font-weight="bold" text-anchor="middle">Yes</text>
+<text x="28" y="524" fill="#132e41" font-size="17" font-weight="bold" text-anchor="start">Always using history</text>
+<path d="M528.0 518L597.87 518" stroke="#006956" stroke-width="4" stroke-linecap="round"/>
+<circle cx="563.28" cy="518" r="6" fill="#006956"/>
+<text x="715" y="524" fill="#006956" font-size="18" font-weight="bold" text-anchor="end">+17.92</text>
+<text x="799" y="524" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">−0.729</text>
+<text x="924" y="524" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">+0.001</text>
+<text x="1051" y="524" fill="#ad4424" font-size="17" font-weight="bold" text-anchor="middle">No</text>
+<text x="28" y="567" fill="#132e41" font-size="17" font-weight="bold" text-anchor="start">Using immediate context</text>
+<path d="M347.63 561L383.07 561" stroke="#ad4424" stroke-width="4" stroke-linecap="round"/>
+<circle cx="365.61" cy="561" r="6" fill="#ad4424"/>
+<text x="715" y="567" fill="#ad4424" font-size="18" font-weight="bold" text-anchor="end">−4.04</text>
+<text x="799" y="567" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">+0.160</text>
+<text x="924" y="567" fill="#132e41" font-size="17" font-weight="normal" text-anchor="middle">−0.000</text>
+<text x="1051" y="567" fill="#ad4424" font-size="17" font-weight="bold" text-anchor="middle">No</text>
+<text x="28" y="612" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">Lines in the lower panel show 98⅓% paired survival intervals. Diversity differences are in percentage points (pp).</text>
+<text x="28" y="638" fill="#435e72" font-size="16" font-weight="normal" text-anchor="start">A pass requires a survival gain and both diversity limits. The upper panel is descriptive.</text>
+</g>
+</svg>

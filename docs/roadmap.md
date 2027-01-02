@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/threshold/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/history/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The [escape threshold study](../results/threshold/) kept every proposed cancellation. Requiring a predicted survival gain above 1 point improved on accepting any positive estimate but fell short of cancellation alone. Forecasts above the cutoff were overoptimistic on separate probes. The adaptive agent ignoring route history remains a strong control.
+The [route-history study](../results/history/) found that the agent adjusted to changes in uncertainty. It improved survival over always following advice, but we could not rule out a loss of successful variety beyond our limit. Compared with a simpler context learner, extra history raised variety at a small cost to survival.
 
 ## Completed
 
@@ -25,10 +25,12 @@ The [escape threshold study](../results/threshold/) kept every proposed cancella
 - [x] [Estimate the cost of passing up a meal](../results/meals/#where-were-lives-lost). The separate estimate lost 3.49 lives per 10,000 against direct learning. Restricting both learners to cancellations showed no clear advantage. We tracked later meals, injuries, starvation and the first decision that differed.
 - [x] [Test stronger evidence before initiating an escape](../results/threshold/). We selected a one-point threshold with 32 validation fits before testing 128 more. Both diversity limits passed, but the survival criterion passed only against the zero threshold.
 - [x] [Check the costs of replacing shelter or feeding](../results/threshold/#exploratory-replay-on-fresh-episodes). Protecting shelter recovered some survival on new episodes from the same fits. Neither restriction clearly beat simple cancellation.
+- [x] [Train a rule for when to trust history](../results/history/#three-planned-comparisons). Across eight uncertainty settings the learned rule saved about 17–18 lives per 10,000 over the fixed trust rules. Only the comparison against ignoring history passed the survival and diversity criteria together.
+- [x] [Check behavior after unannounced changes](../results/history/#does-trust-change-when-uncertainty-changes). Acceptance shifted in opposite directions when both changes helped or both hurt predictability. The extra response beyond the context control was clearer later than in the first ten turns.
 
 ## 1. Can the agent act on uncertainty without sacrificing variety?
 
-- [ ] **Test when route history is worth using.** Vary reliability and change frequency independently. Use separate validation data to choose when to fall back to ignoring history. Compare with always using simple cancellation, always ignoring history and using the last outcome. Keep the same paired survival and diversity limits.
+- [ ] **Match survival before comparing learned trust rules.** Select operating points on separate validation policies, then freeze them. Compare context, confidence and full history on fresh seeds. Include a control that follows advice at random at the same rate for each proposed action. Test persistent patterns, continuous distance and dominant routes. Report unmatched results and any failure to find comparable survival.
 - [ ] **Check the estimated survival gain on the decisions that actually get made.** Fit calibration on independent policies and score fresh examples by predicted gain and displaced action. Compare split continuations with following the deployed policy. Retest shelter protection on new training seeds if it improves on cancellation during validation.
 - [ ] **Check where the food estimate fails.** Collect more low-energy examples during training and vary abundance independently of the proposed action. Measure prediction error where a policy actually recommends crossing. Compare one-change replays with following the learned policy for the rest of the episode.
 - [ ] **Start with a simple timing control.** Compare the last outcome, a success–failure pair with its time gap, a three-attempt vote and the full filter on common observations. Test the pair in play, defining a fallback when no preceding success exists. It has only been tested on selected failures so far.

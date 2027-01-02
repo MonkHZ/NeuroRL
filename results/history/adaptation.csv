@@ -1,0 +1,17 @@
+start_a,start_b,phase,arm,difference,low,high
+change_noisy_fast,change_clear_slow,first10,history,0.013866727,0.0018313433,0.0260231236
+change_noisy_fast,change_clear_slow,first10,context,0.0139873562,0.0036721249,0.0242322451
+change_noisy_fast,change_clear_slow,first10,confidence,0.0132547883,0.0028119608,0.0232715301
+change_noisy_fast,change_clear_slow,first10,history_minus_context,-0.0001206292,-0.0108903857,0.0109304095
+change_noisy_fast,change_clear_slow,later,history,0.0450526897,0.028450642,0.061626486
+change_noisy_fast,change_clear_slow,later,context,0.0199560349,0.0106142822,0.0291626782
+change_noisy_fast,change_clear_slow,later,confidence,0.0347263031,0.0215268283,0.0480878486
+change_noisy_fast,change_clear_slow,later,history_minus_context,0.0250966548,0.009155434,0.041337061
+change_noisy_slow,change_clear_fast,first10,history,-0.0009915179,-0.0110822949,0.0092106646
+change_noisy_slow,change_clear_fast,first10,context,-0.0075743939,-0.0174495224,0.0020123691
+change_noisy_slow,change_clear_fast,first10,confidence,-0.0017965501,-0.0116732267,0.0082652192
+change_noisy_slow,change_clear_fast,first10,history_minus_context,0.006582876,-0.0025788602,0.0158921938
+change_noisy_slow,change_clear_fast,later,history,0.0077389576,-0.0011195203,0.0164033882
+change_noisy_slow,change_clear_fast,later,context,0.010949533,0.002522035,0.0193947466
+change_noisy_slow,change_clear_fast,later,confidence,0.0089138056,0.0003554922,0.0174042955
+change_noisy_slow,change_clear_fast,later,history_minus_context,-0.0032105754,-0.0124128679,0.0056898075

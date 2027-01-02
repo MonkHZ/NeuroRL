@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/threshold/) measures how much evidence the agent should require before starting an extra escape. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/history/) tests when the agent should rely on route history as its environment changes. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
@@ -15,6 +15,7 @@ The [latest study](../results/threshold/) measures how much evidence the agent s
 | Should route confidence decide when to flee? | Accepting proposed cancellations saved 2.50 lives per 10,000 over using forecasts for route choice alone. Ignoring route history still gave better survival. |
 | Did learning the cost of a missed meal help? | It preserved measured diversity but cost 3.49 lives per 10,000 relative to learning directly from the same paired survival outcomes. |
 | Does stronger evidence help? | A one-point cutoff saved 6.23 lives per 10,000 over accepting any positive estimate but lost 1.33 against cancellation alone. The diversity limits passed. |
+| Can the agent adjust its trust in history? | Yes, with mixed benefits. It survived more often than both fixed trust rules. Only the comparison with ignoring history also passed both diversity limits. |
 
 ## 1. What the agent learns
 
@@ -236,7 +237,17 @@ We trained 32 validation and 128 test policy sets in Colab. Validation selected 
 
 [Full analysis](../results/threshold/) · [Plan](threshold.md) · [Training notebook](../notebooks/NeuroRL-Threshold.ipynb)
 
-## 16. What is ready and what comes next?
+## 16. Learning when to follow route history
+
+We trained 160 sets of policies on Google Colab. The first 32 selected regularization strengths before 128 held-out fits were evaluated in eight settings. In half of them both reliability and the chance of a route reversal changed without warning. The main test covered 16,777,216 agent episodes.
+
+- **Survival increased over fixed trust rules.** The full learner gained 17.48 survivors per 10,000 over ignoring history and 17.92 over always accepting the forecast. It passed both diversity limits against ignoring history. Against always following, the lower bound for variety was −1.030 percentage points, just outside the −1 limit.
+- **A simpler learner survived more often.** The context learner sees the recommended and base actions but no extra history features. Adding those features cost 4.04 lives per 10,000 and raised successful variety by 0.160 points. Persistent differences barely changed.
+- **The agent adjusted gradually.** On independent probes, acceptance rose from 53.25% to 54.45% when conditions became clearer and slower to reverse. In the opposite transition it fell from 55.64% to 52.34%. The full learner was more responsive than the context control later in the episode. It overestimated the impact of its decisions.
+
+[Results and probes](../results/history/) · [Plan](history.md) · [Colab notebook](../notebooks/NeuroRL-History.ipynb)
+
+## 17. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -244,7 +255,7 @@ The earlier foraging studies evaluated survival from transition probabilities. T
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **When should the agent rely on route history?** Compare selective use against simple cancellation and ignoring route evidence. Check calibration on held-out observations and avoid using hidden route labels in play.
+1. **Does history offer more variety at similar survival?** Match survival on validation data, test on fresh seeds and compare with the simpler context learner and a rule matching how often the agent uses advice.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

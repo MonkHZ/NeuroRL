@@ -1,0 +1,4 @@
+first,other,survival,diversity,stable,passed
+history,context,False,True,True,False
+history,always,True,False,True,False
+history,ignore,True,True,True,True
