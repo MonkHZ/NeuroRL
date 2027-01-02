@@ -1,0 +1,10 @@
+model,penalty,survival,selected
+context,32,0.8521347046,False
+context,128,0.8521347046,False
+context,512,0.8521766663,True
+confidence,32,0.8516769409,True
+confidence,128,0.8515853882,False
+confidence,512,0.851650238,False
+history,32,0.8515167236,False
+history,128,0.8516807556,False
+history,512,0.85181427,True
