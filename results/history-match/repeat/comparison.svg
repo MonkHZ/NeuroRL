@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 780" role="img" aria-labelledby="title desc">
+<title id="title">What changes when the agent uses route history?</title>
+<desc id="desc">Differences from context in survival, successful variety and persistent differences. Bars show 95% intervals across 512 training seeds. Shading marks the allowed survival gap.</desc>
+<rect width="1060" height="780" fill="#f7fafb"/>
+<g font-family="Arial, sans-serif">
+<text x="34" y="41" fill="#112e3b" font-size="28" font-weight="bold" text-anchor="start">What changes when the agent uses route history?</text>
+<text x="34" y="74" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">History minus context at the cutoff chosen on validation lives. Dots show averages and bars show 95% intervals.</text>
+<text x="34" y="126" fill="#112e3b" font-size="21" font-weight="bold" text-anchor="start">Survival</text>
+<text x="1026" y="126" fill="#40586a" font-size="16" font-weight="normal" text-anchor="end">Difference in lives per 10,000  [95% interval]</text>
+<rect x="290.28" y="145" width="363.45" height="102" fill="#d8efe5"/>
+<path d="M472 145v102" stroke="#748b99" stroke-width="1.5"/>
+<text x="34" y="168" fill="#112e3b" font-size="17" font-weight="bold" text-anchor="start">All settings</text>
+<line x1="507.17" x2="646.17" y1="162" y2="162" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="576.34" cy="162" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="168" fill="#112e3b" font-size="18" font-weight="bold" text-anchor="end">+1.72   [+0.58, +2.88]</text>
+<text x="34" y="202" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Steady conditions</text>
+<line x1="487.16" x2="661.48" y1="196" y2="196" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="574.11" cy="196" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="202" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">+1.69   [+0.25, +3.13]</text>
+<text x="34" y="236" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Changing conditions</text>
+<line x1="488.89" x2="670.00" y1="230" y2="230" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="578.58" cy="230" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="236" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">+1.76   [+0.28, +3.27]</text>
+<text x="274" y="267" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Lower</text>
+<text x="472" y="267" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">0</text>
+<text x="670" y="267" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Higher</text>
+<text x="1026" y="267" fill="#006c65" font-size="15" font-weight="normal" text-anchor="end">Shading marks the ±3 margin</text>
+<line x1="34.00" x2="1026.00" y1="285" y2="285" stroke="#cfdae1" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="318" fill="#112e3b" font-size="21" font-weight="bold" text-anchor="start">Successful variety</text>
+<text x="1026" y="318" fill="#40586a" font-size="16" font-weight="normal" text-anchor="end">Difference in percentage points  [95% interval]</text>
+<path d="M472 337v136" stroke="#748b99" stroke-width="1.5"/>
+<text x="34" y="360" fill="#112e3b" font-size="17" font-weight="bold" text-anchor="start">All settings</text>
+<line x1="337.68" x2="644.45" y1="354" y2="354" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="491.41" cy="354" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="360" fill="#112e3b" font-size="18" font-weight="bold" text-anchor="end">+0.011   [−0.074, +0.095]</text>
+<text x="34" y="394" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Steady conditions</text>
+<line x1="350.55" x2="670.00" y1="388" y2="388" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="510.77" cy="388" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="394" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">+0.021   [−0.067, +0.109]</text>
+<text x="34" y="428" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Changing conditions</text>
+<line x1="314.96" x2="627.25" y1="422" y2="422" stroke="#006c65" stroke-width="4" stroke-linecap="round"/>
+<circle cx="472.05" cy="422" r="6.5" fill="#006c65" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="428" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">+0.000   [−0.086, +0.085]</text>
+<text x="34" y="462" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Shared survivors only</text>
+<line x1="304.58" x2="606.58" y1="456" y2="456" stroke="#a54921" stroke-width="4" stroke-linecap="round"/>
+<circle cx="455.78" cy="456" r="6.5" fill="#a54921" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="462" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">−0.009   [−0.092, +0.074]</text>
+<text x="274" y="493" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Lower</text>
+<text x="472" y="493" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">0</text>
+<text x="670" y="493" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Higher</text>
+<line x1="34.00" x2="1026.00" y1="511" y2="511" stroke="#cfdae1" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="541" fill="#112e3b" font-size="21" font-weight="bold" text-anchor="start">Distinct strategies lasting both halves</text>
+<text x="1026" y="541" fill="#40586a" font-size="16" font-weight="normal" text-anchor="end">Difference in percentage points  [95% interval]</text>
+<path d="M472 560v136" stroke="#748b99" stroke-width="1.5"/>
+<text x="34" y="583" fill="#112e3b" font-size="17" font-weight="bold" text-anchor="start">All settings</text>
+<line x1="307.49" x2="413.06" y1="577" y2="577" stroke="#a54921" stroke-width="4" stroke-linecap="round"/>
+<circle cx="361.14" cy="577" r="6.5" fill="#a54921" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="583" fill="#112e3b" font-size="18" font-weight="bold" text-anchor="end">−0.029   [−0.043, −0.015]</text>
+<text x="34" y="617" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Steady conditions</text>
+<line x1="324.36" x2="446.34" y1="611" y2="611" stroke="#a54921" stroke-width="4" stroke-linecap="round"/>
+<circle cx="385.34" cy="611" r="6.5" fill="#a54921" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="617" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">−0.023   [−0.039, −0.007]</text>
+<text x="34" y="651" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Changing conditions</text>
+<line x1="274.00" x2="398.06" y1="645" y2="645" stroke="#a54921" stroke-width="4" stroke-linecap="round"/>
+<circle cx="336.93" cy="645" r="6.5" fill="#a54921" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="651" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">−0.035   [−0.052, −0.019]</text>
+<text x="34" y="685" fill="#40586a" font-size="17" font-weight="normal" text-anchor="start">Shared survivors only</text>
+<line x1="306.46" x2="410.20" y1="679" y2="679" stroke="#a54921" stroke-width="4" stroke-linecap="round"/>
+<circle cx="358.85" cy="679" r="6.5" fill="#a54921" stroke="white" stroke-width="1.5"/>
+<text x="1026" y="685" fill="#112e3b" font-size="18" font-weight="normal" text-anchor="end">−0.030   [−0.043, −0.016]</text>
+<text x="274" y="716" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Lower</text>
+<text x="472" y="716" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">0</text>
+<text x="670" y="716" fill="#40586a" font-size="15" font-weight="normal" text-anchor="middle">Higher</text>
+<line x1="34.00" x2="1026.00" y1="734" y2="734" stroke="#cfdae1" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="764" fill="#40586a" font-size="16" font-weight="normal" text-anchor="start">512 independent test fits  ·  8 settings  ·  8,388,608 paired lives  ·  Only the pooled comparison was primary.</text>
+</g>
+</svg>

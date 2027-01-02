@@ -1,6 +1,6 @@
 # Does route history increase successful variety at matched survival?
 
-[Previous study](../results/history/) · [Roadmap](roadmap.md)
+[Results](../results/history-match/) · [Replication](history-repeat.md) · [Previous study](../results/history/) · [Roadmap](roadmap.md)
 
 ## Question and controls
 

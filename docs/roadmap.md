@@ -1,8 +1,8 @@
 # NeuroRL roadmap
 
-[Home](../README.md) · [Latest evidence](../results/history/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
+[Home](../README.md) · [Latest evidence](../results/history-match/) · [Reward design](rewards.md) · [Signal hypotheses](signals.md)
 
-The [route-history study](../results/history/) found that the agent adjusted to changes in uncertainty. It improved survival over always following advice, but we could not rule out a loss of successful variety beyond our limit. Compared with a simpler context learner, extra history raised variety at a small cost to survival.
+The [matched-survival replication](../results/history-match/) found no clear overall variety gain with history. Food choices varied more, defense and route choices varied less, and persistent differences declined slightly. The largest survival gain occurred with reliable routes and rare reversals.
 
 ## Completed
 
@@ -27,10 +27,12 @@ The [route-history study](../results/history/) found that the agent adjusted to 
 - [x] [Check the costs of replacing shelter or feeding](../results/threshold/#exploratory-replay-on-fresh-episodes). Protecting shelter recovered some survival on new episodes from the same fits. Neither restriction clearly beat simple cancellation.
 - [x] [Train a rule for when to trust history](../results/history/#three-planned-comparisons). Across eight uncertainty settings the learned rule saved about 17–18 lives per 10,000 over the fixed trust rules. Only the comparison against ignoring history passed the survival and diversity criteria together.
 - [x] [Check behavior after unannounced changes](../results/history/#does-trust-change-when-uncertainty-changes). Acceptance shifted in opposite directions when both changes helped or both hurt predictability. The extra response beyond the context control was clearer later than in the first ten turns.
+- [x] [Compare successful strategies at matched survival](../results/history-match/). The first 192-seed test missed the survival margin. A 512-seed replication at frozen cutoffs met it. Overall variety changed by +0.011 percentage points and persistence by −0.029. We checked common survivors, a randomized control, alternative boundaries, continuous distance and dominant routes.
 
 ## 1. Can the agent act on uncertainty without sacrificing variety?
 
-- [ ] **Match survival before comparing learned trust rules.** Select operating points on separate validation policies, then freeze them. Compare context, confidence and full history on fresh seeds. Include a control that follows advice at random at the same rate for each proposed action. Test persistent patterns, continuous distance and dominant routes. Report unmatched results and any failure to find comparable survival.
+- [ ] **Learn when to fall back to context.** History gained 13.37 lives per 10,000 in the steady, clear, slow setting and lost 5.31 in the steady, noisy, fast setting in the replication. Test whether recent forecast errors can predict when context is safer. Hide the true regime. Compare with both original and matched context rules, full history and a randomized fallback. Check survival by setting on new seeds. Include a test where the mix of predictable and noisy settings changes.
+- [ ] **Separate food variety from lasting strategy differences.** Replay the first disagreement with only the feeding decision changed or only the route changed. Test whether early differences last after danger subsides. Keep the primary food and defense categories fixed and report continuous distances alongside them.
 - [ ] **Check the estimated survival gain on the decisions that actually get made.** Fit calibration on independent policies and score fresh examples by predicted gain and displaced action. Compare split continuations with following the deployed policy. Retest shelter protection on new training seeds if it improves on cancellation during validation.
 - [ ] **Check where the food estimate fails.** Collect more low-energy examples during training and vary abundance independently of the proposed action. Measure prediction error where a policy actually recommends crossing. Compare one-change replays with following the learned policy for the rest of the episode.
 - [ ] **Start with a simple timing control.** Compare the last outcome, a success–failure pair with its time gap, a three-attempt vote and the full filter on common observations. Test the pair in play, defining a fallback when no preceding success exists. It has only been tested on selected failures so far.

@@ -167,11 +167,14 @@ def calibrate(tallies):
     return np.divide(yes, offers, out=np.full(8, fallback), where=offers > 0)
 
 
-def test_seed(row, *, choice, trials=256):
-    seed, design = int(row["seed"]), arms(choice)
+def test_seed(row, *, choice, trials=256, repeat=False):
+    seed = int(row["seed"])
+    design = arms(choice)[:4] if repeat else arms(choice)
     names = [a for a, _, _ in design]
-    calibration = sum(simulate(row, w, 64, design[:1], "calibration")[2][:, 0] for w in SETTINGS)
-    rates = calibrate(calibration)
+    rates = None
+    if not repeat:
+        calibration = sum(simulate(row, w, 64, design[:1], "calibration")[2][:, 0] for w in SETTINGS)
+        rates = calibrate(calibration)
     totals = np.zeros((2, len(names), 8), np.int64)
     scores, common, checks = [], [], []
     for w in SETTINGS:
@@ -190,6 +193,8 @@ def test_seed(row, *, choice, trials=256):
                 common.append(dict(seed=seed, world=w, arm=name, lives=len(live),
                                    shared=int(both.sum()), exclusive=int((live & ~both).sum()),
                                    **successful(counts[:, i], both, trials)))
+    if repeat:
+        return scores, common, checks
     for j, label in enumerate(PAIRS):
         rec = dict(seed=seed, proposal=label, offers=int(calibration[0, j]),
                    followed=int(calibration[1, j]), target=float(rates[j]))
@@ -206,9 +211,9 @@ def decision(low, high, variety_low, stable_low):
                 more_persistent=matched and stable_low > 0)
 
 
-def summarize(folder, scores, common):
-    n = len(MATCH_TEST)
-    draws = np.random.default_rng(21931).integers(n, size=(12000, n))
+def summarize(folder, scores, common, seeds=MATCH_TEST, bootstrap_seed=21931):
+    n = len(seeds)
+    draws = np.random.default_rng(bootstrap_seed).integers(n, size=(12000, n))
     boot = np.array([np.bincount(x, minlength=n) for x in draws], dtype=float)/n
     means, contrasts, decisions = [], [], []
     for cohort, records in (("all", scores), ("shared", common)):
@@ -221,7 +226,7 @@ def summarize(folder, scores, common):
         for group, worlds in h.GROUPS.items():
             sample = {}
             for name in names:
-                values = np.array([[data[s, w, name] for w in worlds] for s in MATCH_TEST])
+                values = np.array([[data[s, w, name] for w in worlds] for s in seeds])
                 sample[name] = values.mean(axis=1)
                 means.extend(dict(cohort=cohort, group=group, arm=name, metric=k, mean=float(x))
                              for k, x in zip(fields, sample[name].mean(axis=0)))
@@ -243,28 +248,43 @@ def summarize(folder, scores, common):
     save(folder/"decisions.csv", decisions)
 
 
-def test(folder, workers):
+def test(folder, workers, repeat=False):
     choice = locked(folder)
-    rows = load(folder, False)
+    if repeat:
+        from .match_repeat_train import REPEAT_TEST
+        if choice != dict(history=0, context=40, opposite=-40, confidence=30):
+            raise ValueError("Replication requires the published selection")
+        folder = folder/"repeat"
+        seeds, bootstrap_seed = REPEAT_TEST, 22931
+        rows = read(folder, "policies")
+        if [int(r["seed"]) for r in rows] != list(seeds):
+            raise ValueError("Unexpected replication seeds")
+    else:
+        seeds, bootstrap_seed = MATCH_TEST, 21931
+        rows = load(folder, False)
     scores, common, rates = [], [], []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for i, (a, b, c) in enumerate(pool.map(partial(test_seed, choice=choice), rows), 1):
+        run = partial(test_seed, choice=choice, repeat=repeat)
+        for i, (a, b, c) in enumerate(pool.map(run, rows), 1):
             scores.extend(a)
             common.extend(b)
             rates.extend(c)
             if i % 32 == 0:
                 print("Tested", i, "of", len(rows), flush=True)
     for key, records in (("scores", scores), ("common", common), ("rates", rates)):
-        save(folder/(key+".csv"), records)
-    summarize(folder, scores, common)
+        if records:
+            save(folder/(key+".csv"), records)
+    summarize(folder, scores, common, seeds, bootstrap_seed)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("validation", "test", "all"), default="all")
+    parser.add_argument("--stage", choices=("validation", "test", "repeat", "all"), default="all")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
-    if args.stage != "test":
+    if args.stage in ("all", "validation"):
         validate(FOLDER, args.workers)
-    if args.stage != "validation":
+    if args.stage in ("all", "test"):
         test(FOLDER, args.workers)
+    if args.stage in ("all", "repeat"):
+        test(FOLDER, args.workers, repeat=True)

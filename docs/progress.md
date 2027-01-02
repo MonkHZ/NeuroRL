@@ -2,12 +2,12 @@
 
 [Home](../README.md) · [Reward equations](rewards.md) · [Signal guide](signals.md) · [Next experiments](roadmap.md)
 
-The [latest study](../results/history/) tests when the agent should rely on route history as its environment changes. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
+The [latest study](../results/history-match/) compares the variety of successful strategies under route history and simple context at comparable survival. The long-term goal is a developmental Minecraft agent that can explore, learn from a caregiver and eventually connect language to experience. The first test is smaller. **Does changing what the agent values as its needs change help it discover several successful ways to live?**
 
 | Question | Best evidence so far |
 | --- | --- |
-| Does the adaptive reward improve survival? | A simple survival objective remains the strongest benchmark in the latest comparison. |
-| At similar survival, does the same agent succeed in more varied ways? | Yes against fixed weights, mostly through different food choices. The comparison with survival alone is inconclusive. |
+| Does the adaptive reward improve survival? | A simple survival objective remains the strongest benchmark in the earlier head-to-head reward comparison. |
+| At similar survival, does the same agent succeed in more varied ways? | Adaptive rewards beat fixed weights on this measure, mostly through food choices. The comparison with survival alone is inconclusive. |
 | Do the different strategies last? | Fewer successful pairs kept distinct patterns across both halves under adaptive rewards than under tuned fixed weights. |
 | Does stress matter? | Yes. Immediate alarm changed defense. Remembered danger changed feeding, sometimes at a cost to survival. |
 | Can we reduce that cost? | Faster recovery gave a small repeatable gain while preserving measured diversity. A selective rule for good feeding opportunities helped more. |
@@ -16,6 +16,7 @@ The [latest study](../results/history/) tests when the agent should rely on rout
 | Did learning the cost of a missed meal help? | It preserved measured diversity but cost 3.49 lives per 10,000 relative to learning directly from the same paired survival outcomes. |
 | Does stronger evidence help? | A one-point cutoff saved 6.23 lives per 10,000 over accepting any positive estimate but lost 1.33 against cancellation alone. The diversity limits passed. |
 | Can the agent adjust its trust in history? | Yes, with mixed benefits. It survived more often than both fixed trust rules. Only the comparison with ignoring history also passed both diversity limits. |
+| Does access to more route history increase variety at matched survival? | No clear overall gain. The 512-seed replication found more variety in feeding, less in defense and a small decrease in lasting differences. |
 
 ## 1. What the agent learns
 
@@ -247,7 +248,19 @@ We trained 160 sets of policies on Google Colab. The first 32 selected regulariz
 
 [Results and probes](../results/history/) · [Plan](history.md) · [Colab notebook](../notebooks/NeuroRL-History.ipynb)
 
-## 17. What is ready and what comes next?
+## 17. Comparing successful strategies at matched survival
+
+The context learner can use the recommendation without seeing the forecast's confidence, reliability, sample count, recency or recent consistency. Both policies have the same adaptive reward. We selected the simplest survival match using only the survival counts from 96 fresh validation fits. The context learner needed to predict a survival gain above 0.40 percentage points to follow advice, while full history kept the original zero threshold. We published that choice before the independent replay.
+
+In the first 192 test fits, history saved 1.33 lives per 10,000 [−0.50, +3.17]. That interval missed the prespecified ±3 margin, and the variety difference remained uncertain. A randomized policy followed advice at nearly the same rate as history and showed similar variety but worse survival.
+
+We then ran a separate replication with another 512 trained policy sets and no changes to the thresholds. All 800 policy sets were trained in Google Colab. The replication gave **+1.72 survivors per 10,000** [+0.58, +2.88], inside the margin. Successful variety changed by **+0.011 percentage points** [−0.074, +0.095] and persistent differences by **−0.029 points** [−0.043, −0.015]. On the 7,112,428 lives both agents survived, the same pattern held. History gave more variation in food choices and less in defense and dominant routes. Different category boundaries and a continuous measure showed small gains. There is no clear overall advantage on the primary definition.
+
+The original unadjusted context rule survived more often than history. Within the matched comparison, reliable routes with rare reversals favored history, while unreliable routes with frequent reversals favored context in the replication. Matching survival on average leaves these setting-specific differences open.
+
+[Results and controls](../results/history-match/) · [Initial plan](history-match.md) · [Replication plan](history-repeat.md) · [First notebook](../notebooks/NeuroRL-Match.ipynb) · [Replication](../notebooks/NeuroRL-Repeat.ipynb)
+
+## 18. What is ready and what comes next?
 
 The repository contains study plans, training code, saved policies, aggregate results, offline replays, an interactive policy explorer and [automated checks](../.github/workflows/tests.yml) on Python 3.11 and 3.12. The saved representations allow CPU reproduction of the RL comparisons. Local model weights, raw replies and the original blueprint stay outside Git. [Reproduction commands](earlier-studies.md) · [Latest replay](../README.md#run-the-latest-experiment)
 
@@ -255,7 +268,7 @@ The earlier foraging studies evaluated survival from transition probabilities. T
 
 The [roadmap](roadmap.md) puts the following questions first.
 
-1. **Does history offer more variety at similar survival?** Match survival on validation data, test on fresh seeds and compare with the simpler context learner and a rule matching how often the agent uses advice.
+1. **When is history worth using?** Test whether recent forecast errors can tell the agent when to rely on context. Measure gains in predictable settings and losses in noisy ones. Trace which feeding and route differences persist.
 2. **Can distinct strategies last on unseen maps?** Add multiple viable routes, cover and hazards. Compare against survival alone, tuned fixed weights and matched exploration. Measure routes, responses to disruption and continuous differences as well as categories.
 3. **Are the new incentives helping?** Check for repeated danger seeking, test gentler frustration and curiosity, and separate liking from the value of restoring energy.
 4. **Which signals can be learned reliably?** Complete the 300-event agreement study before using model labels, then test separate learned values for each reward component and the remaining internal signals.

@@ -1,6 +1,8 @@
 # Independent replication at frozen survival cutoffs
 
-The [initial test](../results/history-match/) did not establish a survival match. The upper 95% bound was +3.17 lives per 10,000 against a +3 limit. The estimated successful variety difference was +0.076 percentage points [−0.041, +0.196]. That result stands.
+[Replication results](../results/history-match/#independent-replication-with-512-fresh-fits) · [Roadmap](roadmap.md)
+
+The [initial test](../results/history-match/#initial-test-with-192-independent-fits) did not establish a survival match. The upper 95% bound was +3.17 lives per 10,000 against a +3 limit. The estimated successful variety difference was +0.076 percentage points [−0.041, +0.196]. That result stands.
 
 ## Decision before replication
 

@@ -7,8 +7,10 @@ from xml.sax.saxutils import escape
 FOLDER = Path(__file__).resolve().parents[1]/"results/history-match"
 
 
-def render():
-    with (FOLDER/"contrasts.csv").open(encoding="utf8") as f:
+def render(repeat=False):
+    folder = FOLDER/"repeat" if repeat else FOLDER
+    n = 512 if repeat else 192
+    with (folder/"contrasts.csv").open(encoding="utf8") as f:
         data = {(r["group"], r["cohort"], r["metric"]): r
                 for r in csv.DictReader(f) if r["comparator"] == "context"}
     ink, sub, teal, brown = "#112e3b", "#40586a", "#006c65", "#a54921"
@@ -16,7 +18,7 @@ def render():
              'role="img" aria-labelledby="title desc">',
              '<title id="title">What changes when the agent uses route history?</title>',
              '<desc id="desc">Differences from context in survival, successful variety '
-             'and persistent differences. Bars show 95% intervals across 192 training seeds. '
+             f'and persistent differences. Bars show 95% intervals across {n} training seeds. '
              'Shading marks the allowed survival gap.</desc>',
              '<rect width="1060" height="780" fill="#f7fafb"/>',
              '<g font-family="Arial, sans-serif">']
@@ -66,10 +68,12 @@ def render():
         if metric == "survival":
             label(1026, top+height+54, "Shading marks the ±3 margin", 15, teal, anchor="end")
         segment(34, 1026, top+height+72, "#cfdae1", 1)
-    label(34, 764, "192 independent test fits  ·  8 settings  ·  3,145,728 paired lives  ·  "
+    label(34, 764, f"{n} independent test fits  ·  8 settings  ·  {n*16384:,} paired lives  ·  "
           "Only the pooled comparison was primary.", 16, sub)
     return "\n".join(lines+["</g>", "</svg>", ""])
 
 
 if __name__ == "__main__":
-    (FOLDER/"comparison.svg").write_text(render(), encoding="utf8", newline="\n")
+    for repeat in (False, True):
+        path = (FOLDER/"repeat" if repeat else FOLDER)/"comparison.svg"
+        path.write_text(render(repeat), encoding="utf8", newline="\n")

@@ -1,0 +1,17 @@
+{
+  "runtime": "Google Colab",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "source_sha256": "7417ee0baada7065c0252b19d215fe4db56f1abcf11a292aa70f83731d8d86e2",
+  "started_utc": "2027-01-02T10:19:15.174393+00:00",
+  "ended_utc": "2027-01-02T10:23:05.836783+00:00",
+  "workers": 2,
+  "validation_seeds": 0,
+  "test_seeds": 512,
+  "training_paths_per_seed": 8192,
+  "penalties": [
+    32,
+    128,
+    512
+  ]
+}

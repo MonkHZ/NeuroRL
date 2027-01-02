@@ -4,7 +4,7 @@
 
 A hungry forager may risk hunting near a predator. A well-fed one can wait in shelter. After an injury, it might stay cautious even when the predator leaves. NeuroRL tests whether giving these situations different rewards helps an agent learn useful behavior.
 
-[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/history/) · [Next steps](docs/roadmap.md)
+[Full project summary](docs/progress.md) · [How rewards change](docs/rewards.md) · [Emotions and neurotransmitters](docs/signals.md) · [Latest results](results/history-match/) · [Next steps](docs/roadmap.md)
 
 ## What the agent learns
 
@@ -19,6 +19,30 @@ Each turn the agent chooses **gather, hunt, shelter or move** (via the ridge or 
 In this [worked example](docs/rewards.md), the agent gains two food units without injury. A hungry agent values food more and can afford less delay. The extra penalty for taking a risk is strongest when the agent has both recent experience of danger and enough energy to wait.
 
 The broader design proposes **alarm, stress, patience, attention, bond and liking**. Each has a different job. The [signal guide](docs/signals.md) explains why we chose them, their biological inspirations, how we would learn them and which predictions remain untested. The forager learns its action values. A second learner now decides whether to keep or clear accumulated stress. The underlying stress dynamics are hand-designed.
+
+## Does route history add variety at matched survival?
+
+**We found no clear gain in overall variety.** With extra route history, survivors varied their food choices more, but their defenses and dominant escape routes varied less. Slightly fewer pairs sustained distinct strategies across both halves of life.
+
+Both learners can switch routes or cancel an escape. The simpler one sees the recommendation and its current situation. The other also sees how reliable, recent and consistent the route evidence has been. They share the same adaptive reward.
+
+| Independent replication | Survival | Successful variety | Persistent differences |
+| --- | ---: | ---: | ---: |
+| Context and route history | 85.5996% | 40.1170% | 4.3344% |
+| Context at the selected cutoff | 85.5823% | 40.1064% | 4.3633% |
+
+We chose the context cutoff by survival alone on 96 validation fits. The first 192 test fits narrowly missed our survival criterion. We kept the cutoff and ran a separate 512-fit replication on Google Colab. History gained **1.72 survivors per 10,000** [95% interval +0.58 to +2.88], within our ±3 margin across settings. The original, unadjusted context rule still had higher survival than either policy.
+
+Variety is the chance that two survivors from the same policy and start differ in their food or defense pattern. It changed by **+0.011 percentage points** [−0.074 to +0.095]. Requiring each survivor to keep its distinct pattern across both halves gave **−0.029 points** [−0.043 to −0.015]. Some alternative measures of variety rose slightly. The [full results](results/history-match/) show why the definition matters.
+
+![Survival and strategy differences across 512 independently trained policy sets](results/history-match/repeat/comparison.svg)
+
+[Initial plan](docs/history-match.md) · [Replication plan](docs/history-repeat.md) · [Run the first study in Colab](https://colab.research.google.com/github/MonkHZ/NeuroRL/blob/main/notebooks/NeuroRL-Match.ipynb) · [Run the replication](https://colab.research.google.com/github/MonkHZ/NeuroRL/blob/main/notebooks/NeuroRL-Repeat.ipynb)
+
+## Earlier experiments
+
+<details>
+<summary>When should the agent trust route history?</summary>
 
 ## Can the agent learn when to trust route history?
 
@@ -43,7 +67,7 @@ The comparison with the context learner isolates the extra history inputs. They 
 
 [Results and uncertainty](results/history/) · [Plan](docs/history.md) · [Run in Colab](https://colab.research.google.com/github/MonkHZ/NeuroRL/blob/main/notebooks/NeuroRL-History.ipynb)
 
-## Earlier experiments
+</details>
 
 <details>
 <summary>How much evidence should it take to start an extra escape?</summary>
@@ -231,7 +255,7 @@ We added each signal separately. Frustration discouraged retrying a failed meal.
 
 ## Next steps
 
-1. Test whether route history still adds successful variety at matched survival. Compare the context learner with and without extra history observations, including a control that uses advice equally often.
+1. Test whether the agent can rely on history in predictable conditions and fall back to simple context when routes are noisy and reverse often. Track survival separately in both conditions.
 2. Compare persistent strategies on unfamiliar maps after matching survival on separate validation maps.
 3. Check whether rewarding relief encourages agents to seek danger. Test gentler frustration and curiosity signals against the strongest simple rewards.
 4. Validate learned event ratings before starting the developmental Minecraft learner.
@@ -245,9 +269,8 @@ Use Python 3.11 or later from the repository root. The saved policies run offlin
 ```powershell
 python -m pip install -r requirements-rl.txt
 python -B -m unittest discover -s tests
-python -B -m neurorl.forage.history --workers 2
-python -B -m neurorl.forage.history_analysis
-python -B tools/plot_history.py
+python -B -m neurorl.forage.history_match --workers 3
+python -B tools/plot_history_match.py
 ```
 
-The last three commands reproduce validation, testing and the analysis of changing conditions from saved fits, then redraw the chart. See the [reproduction guide](results/history/#reproduction-and-data), [escape threshold study](results/threshold/) and [stress study](results/recovery/).
+The last two commands select cutoffs on the validation policies, replay both independent tests from saved fits and redraw the figures. See the [reproduction guide](results/history-match/#reproduction-and-data), [route-history study](results/history/) and [stress study](results/recovery/).
