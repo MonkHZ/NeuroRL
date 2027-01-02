@@ -73,6 +73,12 @@
 !/results/history/runtime.json
 !/results/history/README.md
 !/results/history/comparison.svg
+!/results/history-match/
+/results/history-match/*
+!/results/history-match/*.csv
+!/results/history-match/runtime.json
+!/results/history-match/README.md
+!/results/history-match/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md
