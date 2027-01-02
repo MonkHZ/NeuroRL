@@ -67,6 +67,12 @@
 !/results/threshold/runtime.json
 !/results/threshold/README.md
 !/results/threshold/comparison.svg
+!/results/history/
+/results/history/*
+!/results/history/*.csv
+!/results/history/runtime.json
+!/results/history/README.md
+!/results/history/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md
