@@ -112,7 +112,10 @@ def probe_choices(data, params, cell):
                        cross_gain=int((data["crossed"]-data["normal"])[keep].sum()))
 
 
-def evaluate(row, mode, trials, first=None):
+def evaluate(row, mode, trials, first=None, *, gates=GATES, choose=choices,
+             compare=first_differences):
+    """Replay one set of timing rules alongside the same five reference policies."""
+    arms = (*gates, *ARMS[len(GATES):])
     if trials < 2 or trials % 2:
         raise ValueError("Need balanced initial routes")
     params, table, model = frozen(row), decode(row), Model.read(row)
@@ -120,14 +123,14 @@ def evaluate(row, mode, trials, first=None):
     n = len(STARTS)*trials
     flips, rng = schedule(int(row["seed"]), mode, n)
     favored = np.tile(np.repeat([True, False], trials//2), len(STARTS))
-    shape = (len(ARMS), n)
+    shape = (len(arms), n)
     state = np.broadcast_to(np.repeat(STARTS, trials).astype(np.int16), shape)
     z, recent, elapsed = np.zeros((3, *shape), dtype=np.int16)
     memory = Belief(model, shape)
     history = np.empty((HORIZON, *shape), dtype=np.int8)
     skipped, fed = np.zeros((2, HORIZON, *shape), dtype=bool)
-    visits = np.zeros((11, len(ARMS)), dtype=np.int64)
-    g = len(GATES)
+    visits = np.zeros((11, len(arms)), dtype=np.int64)
+    g = len(gates)
     for t in range(HORIZON):
         favored ^= flips[t+1]
         live = state < N
@@ -138,7 +141,7 @@ def evaluate(row, mode, trials, first=None):
         disputed = split != joint
         i, j = np.nonzero(disputed[:g])
         code = context(physical[i, j], forecast[i, j], recent[i, j], elapsed[i, j])
-        decisions = choices(params, code, physical[i, j], split[i, j], joint[i, j])
+        decisions = choose(params, code, physical[i, j], split[i, j], joint[i, j])
         act = split.copy()
         act[i, j] = np.where(decisions[i, np.arange(len(i))], joint[i, j], split[i, j])
         act[g+1] = joint[g+1]
@@ -162,11 +165,11 @@ def evaluate(row, mode, trials, first=None):
         recent, elapsed = advance_history(recent, elapsed, near, cleared)
     if first is not None:
         first.extend(dict(seed=int(row["seed"]), world=mode, **r)
-                     for r in first_differences(history, state))
+                     for r in compare(history, state))
     halves = history.reshape(2, HORIZON//2, *shape)
     counts = np.stack([(halves == a).sum(axis=1, dtype=np.int16) for a in range(A)], axis=-1)
     scores = {}
-    for i, name in enumerate(ARMS):
+    for i, name in enumerate(arms):
         live = state[i] < N
         near_n, attempts, right, feed, disputes, starts, cancels, restored, gather, hunt, shelter = (
             map(int, visits[:, i]))
@@ -183,14 +186,18 @@ def evaluate(row, mode, trials, first=None):
     return scores, delay_counts(skipped[:, :g+2], fed[:, :g+2])
 
 
-def probes(row, mode, trials=128, selected=None):
+def probe_data(row, mode, trials=128):
     """Separate split trajectories in the same test law. Outcomes never reach policies."""
     n = len(STARTS)*trials
     flips, rng = schedule(int(row["seed"]), mode, n, probes=True)
     initial = np.tile(np.repeat([True, False], trials//2), len(STARTS))
     favored = initial ^ (np.cumsum(flips[1:], axis=0) % 2 == 1)
     world = (np.full(n, RELIABILITY[mode]), favored, rng.random((HORIZON, 4, n)))
-    data = paired_meals(row, world)
+    return paired_meals(row, world)
+
+
+def probes(row, mode, trials=128, selected=None):
+    data = probe_data(row, mode, trials)
     params = frozen(row)
     cost = params[0]
     cell = meal_cell(data["physical"], data["stay"])
@@ -221,32 +228,33 @@ def score_seed(row):
     return metrics, delays, checks, first, selected
 
 
-def decisions(intervals):
+def decisions(intervals, planned=PLANNED):
     lower = {(r["first"], r["other"], r["metric"]): r["low"] for r in intervals
              if r["world"] == "primary"}
-    for a, b in PLANNED:
+    for a, b in planned:
         flags = {m: lower[a, b, m] > threshold for m, threshold in MARGINS.items()}
         yield dict(first=a, other=b, **flags, passed=all(flags.values()))
 
 
-def summarize(folder, scores):
-    n = len(MEAL_SEEDS)
-    draws = np.random.default_rng(18931).integers(n, size=(12000, n))
+def summarize(folder, scores, *, seeds=MEAL_SEEDS, arms=ARMS, planned=PLANNED,
+              extra=EXTRA, bootstrap_seed=18931):
+    n = len(seeds)
+    draws = np.random.default_rng(bootstrap_seed).integers(n, size=(12000, n))
     weights = np.array([np.bincount(x, minlength=n) for x in draws], dtype=float)/n
-    q = .05/(2*len(PLANNED))
-    fields = list(scores[MEAL_SEEDS.start, PRIMARY[0], ARMS[0]])
+    q = .05/(2*len(planned))
+    fields = list(scores[seeds.start, PRIMARY[0], arms[0]])
     means, intervals = [], []
     for world in ("primary", *TRIALS):
         selected = PRIMARY if world == "primary" else [world]
         values = {}
-        for arm in ARMS:
-            sample = scores[MEAL_SEEDS.start, PRIMARY[0], arm]
+        for arm in arms:
+            sample = scores[seeds.start, PRIMARY[0], arm]
             values[arm] = {k: np.mean([[scores[s, w, arm][k] for w in selected]
-                                       for s in MEAL_SEEDS], axis=1) for k in sample}
+                                       for s in seeds], axis=1) for k in sample}
             means.append(dict(world=world, arm=arm,
                               **{k: float(values[arm][k].mean()) if k in sample else ""
                                  for k in fields}))
-        for first, other in (*PLANNED, *EXTRA):
+        for first, other in (*planned, *extra):
             keys = list(values[other])
             diff = np.stack([values[first][k]-values[other][k] for k in keys], axis=1)
             lo, hi = np.quantile(weights@diff, [q, 1-q], axis=0)
@@ -255,7 +263,7 @@ def summarize(folder, scores):
                                       difference=float(d), low=float(l), high=float(h)))
     save(folder/"summary.csv", means)
     save(folder/"contrasts.csv", intervals)
-    save(folder/"decisions.csv", list(decisions(intervals)))
+    save(folder/"decisions.csv", list(decisions(intervals, planned)))
 
 
 def replay(folder=FOLDER, workers=1):

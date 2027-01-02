@@ -61,6 +61,12 @@
 !/results/meals/runtime.json
 !/results/meals/README.md
 !/results/meals/comparison.svg
+!/results/threshold/
+/results/threshold/*
+!/results/threshold/*.csv
+!/results/threshold/runtime.json
+!/results/threshold/README.md
+!/results/threshold/comparison.svg
 /models/
 /.runtime/
 /LOCAL.md
